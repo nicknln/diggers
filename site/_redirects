@@ -2,3 +2,25 @@
 /rippa-r06-pro.html /rippa-r06-eco 301
 /huawai-hb-18e /huawai-he-18b 301
 /huawai-hb-18e.html /huawai-he-18b 301
+
+# Pages from the old Google Sites website, still listed in Google
+/home / 301
+/excavators /machines#diggers 301
+/excavators/huawai-micro-excavator /huawai-he-10b 301
+/excavators/huawai-mini-excavator /huawai-he-18b 301
+/excavators/rippa-ro6-pro-kubota-z482 /rippa-r06-eco 301
+/excavators/rippa-r10-eco-1ton-mini-excavator /rippa-r10-eco 301
+/excavators/rippa-r10-kubota-z482-mini-excavator /rippa-r10-kubota 301
+/excavators/rippa-r13-pro-kubota-d722-mini-excavator-1-2-ton /rippa-r13-pro 301
+/tractors /titan-504 301
+/skip-loaders /machines#loaders 301
+/skip-loaders/dozer-r480 /dozer-r480 301
+/skip-loaders/dozer-r420 /dozer-r420 301
+/skid-steer-dumperbarrow /dumper 301
+/titan-2-5-ton-forklift /forklift 301
+/15kw-silent-generator /generator 301
+/rock-buckets /hardox-rock-bucket 301
+/rock-buckets/hardox /hardox-rock-bucket 301
+/contact/about /about 301
+# Used machines change often, so people are sent to ask what is in stock
+/used-excavators /enquire?about=Used%20excavator 302
