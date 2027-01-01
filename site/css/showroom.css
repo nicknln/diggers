@@ -378,8 +378,8 @@ select { appearance: none; -webkit-appearance: none; padding-right: 3rem !import
 .picked { display: flex; flex-wrap: wrap; align-items: center; gap: 0 1rem; min-height: 2.75rem; margin-top: 0.75rem; font-weight: 600; } .picked button { min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; font-weight: 400; text-decoration: underline; cursor: pointer; }
 
 /* ==== The Machines menu: every machine, in groups. Phones get the same as a folding list ==== */
-.groups { display: grid; grid-template-columns: 2fr 1fr 1fr; gap: 1rem var(--col); } .groups h3 { padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); font-size: 1rem; } .groups h3 a { text-decoration: none; }
-.groups .g-diggers { grid-column: 1; grid-row: 1; } .groups .g-diggers ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; } .groups .g-loaders { grid-column: 2; grid-row: 1; } .groups .g-other { grid-column: 3; grid-row: 1; } .groups .g-tractors { grid-column: 2; } .groups .g-buckets { grid-column: 3; } .groups > p { display: flex; flex-wrap: wrap; gap: 0 1.5rem; grid-column: 1; grid-row: 2; align-self: end; }
+.groups { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem var(--col); } .groups h3 { padding-bottom: 0.5rem; border-bottom: 1px solid var(--line); font-size: 1rem; } .groups h3 a { text-decoration: none; }
+.groups .g-diggers { grid-area: 1 / 1 / 2 / 3; } .groups .g-loaders { grid-area: 1 / 3 / 2 / 5; } .groups :is(.g-diggers, .g-loaders) ul { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 0 1rem; } .groups > p { display: flex; flex-wrap: wrap; gap: 0 1.5rem; grid-column: 1 / -1; }
 :is(.groups, .drop details) li a { display: grid; grid-template-columns: 4.25rem minmax(0, 1fr); align-items: center; column-gap: 0.75rem; min-height: 3.75rem; padding-block: 0.25rem; text-decoration: none; } :is(.groups, .drop) .face { grid-row: span 2; } :is(.groups, .drop) li b { align-self: end; font-weight: 600; line-height: 1.3; } :is(.groups, .drop) li a > span:not(.face) { align-self: start; font-size: 0.9375rem; line-height: 1.3; color: var(--muted); }
 .groups li a:hover { background: var(--tint); } .top .groups li a:hover { text-decoration: none; }
 .drop { padding-top: 0; } .drop details { border-bottom: 1px solid var(--line); } .drop details ul { padding-bottom: 0.75rem; } .drop summary { display: flex; align-items: center; gap: 0.5rem; min-height: 3.25rem; font-weight: 600; font-size: 1.0625rem; cursor: pointer; list-style: none; } .drop summary::-webkit-details-marker { display: none; } .drop summary span { color: var(--muted); font-weight: 400; } .drop summary svg { width: 0.875rem; margin-left: auto; fill: none; stroke: currentColor; stroke-width: 1.75; } .drop [open] summary svg { rotate: 180deg; }
@@ -433,7 +433,7 @@ h1, h2, h3, .lines, .legal :is(th, td), .foot a, .ways a, .ask-card a { overflow
 .btn { padding-inline: 1.5rem; } :is(.bar, .dock, .post-row) .btn { padding-inline: 1rem; } .bar .btn.ring-us { padding: 0; } .small { align-items: center; }
 /* ==== The grid: 12 columns, 24 apart, on computers. Everything starts on one of its lines ==== */
 @media (min-width: 64.01rem) {
-  .groups { grid-template-columns: repeat(4, minmax(0, 1fr)); } .groups .g-diggers { grid-column: 1 / 3; } .groups .g-diggers ul { column-gap: var(--col); } .groups :is(.g-loaders, .g-tractors) { grid-column: 3; } .groups :is(.g-other, .g-buckets) { grid-column: 4; } .groups > p { grid-column: 1 / 3; }
+  .groups :is(.g-diggers, .g-loaders) ul { column-gap: var(--col); }
   .cols { grid-template-columns: repeat(4, minmax(0, 1fr)); } .cols > nav { grid-column: span 3; } .foot nav { gap: var(--col); }
   .legal { grid-template-columns: repeat(12, minmax(0, 1fr)); column-gap: var(--col); } .legal nav { grid-column: 1 / 4; } .legal > div { grid-column: 4 / 12; }
   .cards:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); }  /* home page: four machines, so every row shares the same columns */
@@ -600,3 +600,8 @@ html:not(.flat) .spin:not(.live, .no-3d) :is(.turn-bar, .turn-moves)[hidden] { d
 /* Phone numbers stay on one line, and so do the sizes and prices in the options table when there is room */
 a[href^="tel:"] { white-space: nowrap; }
 @media (min-width: 22.5rem) and (max-width: 40rem) { .opts td { white-space: nowrap; } .opts :is(th, td):last-child { padding-right: 0; } }
+/* Machines with photos but no 3D model yet: the whole machine on white, never cropped */
+.shots.whole .big { border: 1px solid #c3cbd3; background: #fff; } .shots.whole #shot, .shots.whole .six img { object-fit: contain; background: #fff; }
+
+/* Whose photos they are, under the pictures */
+.credit { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; } .shots:has(.spin) .credit { order: 5; }

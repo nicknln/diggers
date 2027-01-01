@@ -10,7 +10,7 @@ import legal
 
 SITE = Path(__file__).resolve().parent.parent / "site"  # photos, fonts and 3D machines
 URL = "https://www.minidiggersforsale.co.uk/"
-SECTIONS = {k: f"machines.html#{k}" for k in ("diggers", "loaders", "tractors", "buckets", "other", "used")}
+SECTIONS = {k: f"machines.html#{k}" for k in ("diggers", "small", "loaders", "tractors", "buckets", "other", "used")}
 ICONS = {  # small pictures for the dark bar
     "truck": '<path d="M2 6h12v11H2zM14 10h4l4 4v3h-8z"/><circle cx="7" cy="18" r="2"/><circle cx="17.5" cy="18" r="2"/>',
     "shield": '<path d="M12 3l8 3v6c0 4.5-3.5 7.5-8 9-4.5-1.5-8-4.5-8-9V6z"/><path d="M8.5 12l2.5 2.5 4.5-5"/>',
@@ -48,10 +48,10 @@ MODELS = {  # 3D model, still picture, what it shows
     "generator": ("generator", "generator-still", "Orange generator opening its control panel, starting up and lighting a site light"),
 }
 OTHERS = (("other", "forklift", "Forklift"), ("dumper", "dumper", "Tracked Dumper"), ("generator", "generator", "Generator"))  # 3D model, machine and short name. The home page heading adds an s
-FACTS = {"diggers": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Lift and tip", "Width", "Warranty"], "used": ["Year", "Hours", "Weight"]}
+FACTS = {"diggers": ["Width", "Weight", "Digs to"], "small": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Lift and tip", "Width", "Warranty"], "used": ["Year", "Hours", "Weight"]}
 OTHER_LINES = {"forklift": "Titan 2.5 ton diesel lift truck.", "dumper": "Loads itself, then lifts and tips. 700 mm wide.", "generator": "15 kW diesel in a quiet, closed cabinet."}
 SHORT = {"Operating weight": "Weight", "Maximum unloading height": "Unloads at", "Lift and tip": "Lifts to", "Four-wheel drive": "4x4"}
-SEARCH_WORDS = {"diggers": "mini excavator digger", "loaders": "skid steer loader tracked", "tractors": "tractor", "buckets": "rock bucket"}  # other words people type
+SEARCH_WORDS = {"diggers": "mini excavator digger", "small": "small excavator digger", "loaders": "skid steer loader tracked", "tractors": "tractor", "buckets": "rock bucket"}  # other words people type
 LAZY, HEAD = ' loading="lazy"', '<th scope="col">Pin</th>'
 LOGO = (Path(__file__).parent / "logo.svg").read_text().strip().replace("<svg ", '<svg class="mark" aria-hidden="true" ', 1)  # the digger and name. Its colours are set in the styles
 # The two faces of the See it in action button: start and stop
@@ -63,8 +63,22 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
     "huawai-he-18b": ("he18b", "Turquoise and black Huawai HE-18B with a four-post roof, seat with side controls, black bucket and front blade."),
     "rippa-r10-kubota": ("r10", "Blue and grey Rippa R10 Kubota with a four-post roof, work lights, seat with headrest, bucket, thumb and front blade."),
     "rippa-r13-pro": ("r13", "Blue and grey Rippa R13 Pro with a front mesh guard, roof, work lights, steel tracks, bucket and thumb."),
+    "rippa-r15-eco": ("r15", "Blue and black Rippa R15 Eco with a four-post roof, front mesh guard, seat with headrest, bucket, thumb and front blade."),
+    "rippa-r18-pro": ("r18", "Blue and grey Rippa R18 Pro with a four-post roof, front mesh guard, work lights, bucket, thumb and front blade."),
+    "rippa-r22-pro": ("r22", "Blue and grey Rippa R22 Pro with a closed cab, bucket, thumb, front blade and rubber tracks."),
+    "rippa-r32-pro": ("r32", "Blue and black Rippa R32 Pro with a closed cab, bucket, thumb, front blade and rubber tracks."),
+    "rippa-r57-pro": ("r57", "Blue and black Rippa R57 Pro with a closed cab, rounded engine cover, bucket, thumb and front blade."),
+    "rippa-r65-pro": ("r65", "Blue and black Rippa R65 Pro with a closed cab, bucket, blue thumb and front blade."),
+    "rippa-r82-pro": ("r82", "Blue and grey Rippa R82 Pro with a closed cab, large bucket, blue thumb and front blade."),
     "dozer-r480": ("r480", "Black Huawai Dozer R480 tracked loader with its bucket lowered in front."),
     "dozer-r420": ("r420", "Yellow Huawai Dozer R420 tracked loader with a black bucket lowered in front."),
+    "rippa-rs03": ("rs03", "Blue and grey Rippa RS03 stand-on loader with rubber tracks and a wide bucket lowered in front."),
+    "rippa-rs04": ("rs04", "Blue and grey Rippa RS04 stand-on loader with a mesh engine cover, rubber tracks and a wide bucket."),
+    "rippa-rs05": ("rs05", "Blue and grey Rippa RS05 stand-on loader with a rounded blue bonnet, rubber tracks and a bucket."),
+    "rippa-rs06": ("rs06", "Blue and grey Rippa RS06 stand-on loader with a rounded blue bonnet, tall levers, rubber tracks and a bucket."),
+    "rippa-rs07": ("rs07", "Blue and grey Rippa RS07 tracked loader with a mesh-sided cab, roof lights and a bucket."),
+    "rippa-rs10": ("rs10", "Blue Rippa RS10 loader with a black cab, four chunky tyres and a blue bucket."),
+    "rippa-rs20": ("rs20", "Blue and black Rippa RS20 tracked loader with a rounded cab, mirrors and a large bucket."),
     "titan-504": ("titan504", "Green Titan 504 Tractor with a roll bar, white wheels and front weights."),
     "hardox-rock-bucket": ("rockbucket", "Black rock bucket with yellow teeth and side cutters."),
     "forklift": ("titan25", "Red Titan forklift with a roof guard, mast and two forks."),
@@ -74,7 +88,7 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
 DIG = [("boom", "Lower boom", "Raise boom", 2, ""), ("arm", "Reach out", "Pull in", 2, ""), ("bucket", "Open bucket", "Curl bucket", 1.6, ""), ("slew", "Turn body", "Turn back", 2, "")]
 LOAD = [("lift", "Lift arms", "Lower arms", 2.4, ""), ("tip", "Tip bucket", "Level bucket", 1.6, "")]
 MOVES = {  # what each 3D model can do: movement, button to start it, button to undo it, seconds, and which way to turn first
-    "he10b": [("boom", "Raise boom", "Lower boom", 2, ""), *DIG[1:]], "r06": DIG, "r10eco": DIG, "he18b": DIG, "r10": DIG, "r13": DIG, "r480": LOAD, "r420": LOAD,
+    "he10b": [("boom", "Raise boom", "Lower boom", 2, ""), *DIG[1:]], "r06": DIG, "r10eco": DIG, "he18b": DIG, "r10": DIG, "r13": DIG, **{k: DIG for k in ("r15", "r18", "r22", "r32", "r57", "r65", "r82")}, "r480": LOAD, "r420": LOAD, **{k: LOAD for k in ("rs03", "rs04", "rs05", "rs06", "rs07", "rs10", "rs20")},
     "titan504": [("lift", "Lift linkage", "Lower linkage", 2, "148"), ("steer", "Steer", "Straighten up", 1.6, "-48")],
     "rockbucket": [],
     "titan25": [("lift", "Lift forks", "Lower forks", 3, ""), ("tilt", "Tilt back", "Tilt level", 1.3, "")],
@@ -100,7 +114,7 @@ FORM_END = '<button class="btn yellow" type="submit">Write my email</button><p c
 GROUPS = [  # long specifications are split into these, in this order
     ("Size and weight", {"Width", "Track width", "Weight", "Machine weight", "Operating weight", "Rear weight", "Height", "Length", "Transport height", "Transport length", "Track length", "Ground clearance", "Tracks"}),
     ("Digging and lifting", {"Digs to", "Reach", "Reaches up to", "Tips at", "Dumping height", "Blade digs to", "Boom", "Digging force", "Standard bucket", "Bucket load", "Maximum unloading height", "Hydraulic flow", "Hydraulics"}),
-    ("Engine and driving", {"Engine", "Engine type", "Fuel", "Cooling", "Front roll bar", "Maximum power", "Start", "Speeds", "Top speed", "Slopes", "Climbs"}),
+    ("Engine and driving", {"Engine", "Engine type", "Fuel", "Fuel tank", "Cooling", "Front roll bar", "Maximum power", "Start", "Speeds", "Top speed", "Slopes", "Climbs"}),
     ("Everything else", set())]
 UNIT, NBSP = re.compile(r"(?<=\d) (?=(?:kW|kg|mm|m|ton)\b)"), "&nbsp;"  # keeps a number and its unit on one line
 
@@ -190,8 +204,9 @@ class Site:
 
     def face(self, slug):
         """A machine's 3D picture for the menus."""
-        if slug not in SPINS:
-            return ""
+        if slug not in SPINS:  # no 3D model yet, so its first photo
+            shot = next((m["photos"][0] for m in self.all if m["slug"] == slug and m["photos"]), None)
+            return f'<span class="face"><img src="{e(shot["src"])}" alt="" width="480" height="360" style="object-fit:contain"{LAZY}></span>' if shot else ""
         small = f"img/{SPINS[slug][0]}-3d-s.webp"
         return f'<span class="face"><img src="{small if (SITE / small).exists() else small.replace("-s.webp", ".webp")}" alt="" width="480" height="360"{LAZY}></span>'
 
@@ -437,7 +452,7 @@ class Site:
                             tiles += f'<li><a href="{slug}.html"><div class="name"><h3>{n}</h3>{ARROW}</div><img src="img/{boxed(MODELS[k][1])}.webp" alt=""{LAZY}><p class="from">{pounds(min(prices(m)))} + VAT</p><p>{OTHER_LINES[slug]}</p></a></li>'
                     continue
                 low, to = self.lowest(s), SECTIONS[s] if self.by[s] else "enquire.html?about=Used%20excavator"
-                picture = f'<img src="img/{boxed(MODELS[s][1])}.webp" alt=""{LAZY}>' if s in MODELS else f'<img class="fill" src="img/used.webp" alt=""{LAZY}>'
+                picture = f'<img src="img/r82-3d.webp" alt=""{LAZY}>' if s == "small" else f'<img src="img/{boxed(MODELS[s][1])}.webp" alt=""{LAZY}>' if s in MODELS else f'<img class="fill" src="img/used.webp" alt=""{LAZY}>'
                 line = e(self.c["types"][s]["line"])
                 tiles += f'<li><a href="{to}"><div class="name"><h3>{self.name[s]}</h3>{ARROW}</div>{picture}<p class="from">{f"From {low}" if low else "Ask what’s in stock" if s == "used" else "Ask for the price"}</p><p>{line}</p></a></li>'
             return f'<section class="wrap block types"><div class="faq-top"><div>{title}{self.prose(b["text"])}</div><a class="more-link" href="machines.html">See all machines{ARROW}</a></div><ul class="tiles">{tiles}</ul></section>'
@@ -558,7 +573,8 @@ class Site:
         strip = "".join(f'<li><a href="{e(p["src"])}">{e(p["text"])}</a></li>' for p in every)
         theirs = "".join(f'<li><button type="button" aria-pressed="false" data-n="{len(photos) + i}"><img src="{e(p["src"])}" alt="{e(p["text"])}"{LAZY}></button></li>' for i, p in enumerate(maker))
         theirs = f'<p class="maker" id="maker">{e(name.split()[0])}’s own pictures</p><ul class="six theirs" aria-labelledby="maker">{theirs}</ul>' if maker else ""
-        shots = f'''<div class="shots"><div class="big"><img id="shot" src="{e(photos[0]["src"])}" alt="{e(photos[0]["text"])}"><button class="btn line" id="open" type="button">{f"See all {len(every)} photos" if len(every) > 1 else "See the photo larger"}</button></div><ul aria-label="Photos"{"" if len(photos) > 1 else " hidden"}>{thumbs}</ul>{theirs}</div>{self.viewer(name + " photos", "", strip)}''' if photos else "<p>Photos to follow.</p>"
+        credit = '<p class="credit">Pictures: Rippa</p>' if any("Rippa’s picture" in p["text"] for p in every) and not maker else ""  # say whose photos they are
+        shots = f'''<div class="shots"><div class="big"><img id="shot" src="{e(photos[0]["src"])}" alt="{e(photos[0]["text"])}"><button class="btn line" id="open" type="button">{f"See all {len(every)} photos" if len(every) > 1 else "See the photo larger"}</button></div><ul aria-label="Photos"{"" if len(photos) > 1 else " hidden"}>{thumbs}</ul>{theirs}{credit}</div>{self.viewer(name + " photos", "", strip)}''' if photos else "<p>Photos to follow.</p>"
         cost = self.cost(m)
         if m["options"] and not sold:
             pin = any(o["detail"] for o in m["options"])
@@ -595,6 +611,8 @@ class Site:
         paper = BROCHURES.get(m["slug"]) if not sold else None
         paper = f'''<p class="paper"><a href="{paper[2]}" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6v18h12V7zM14 3v4h4M9 12h6M9 16h6"/></svg><span>{paper[0]}<span class="vh"> (opens in a new tab)</span></span></a><span>{paper[1]}</span></p>''' if paper else ""
         spin = self.spin(m)
+        if not spin and photos:  # photos only, shown whole
+            shots = shots.replace('<div class="shots">', '<div class="shots whole">', 1).replace('<ul aria-label="Photos"', '<ul class="six" aria-label="Photos"', 1)
         if spin:  # its own 3D model is the main picture
             shots = shots.replace("</button></div><ul", f'</button></div><p class="note-3d">{e(self.c["item_page"]["note_3d"])}</p><ul', 1)
             shots = shots.replace('<img id="shot"', spin + '<img id="shot" hidden loading="lazy"', 1).replace('aria-pressed="true"', 'aria-pressed="false"', 1)

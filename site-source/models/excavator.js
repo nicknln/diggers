@@ -1,4 +1,4 @@
-// The five other excavators, modelled from the yard photos. Parts they share are here once; each machine is a short list of differences at the end.
+// Twelve excavators: five modelled from the yard photos, and seven from Rippa's pictures and measurements. Parts they share are here once; each machine is a short list of differences at the end.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
@@ -14,6 +14,7 @@ const B = mat(o.paint, 0.42, paint), IRON = o.frame === 'black' ? BLACK : GREY, 
   RED = mat('#d3222a', 0.4, { clean: true }), PIN = o.body === 'huawai10' ? BLACK : S, TEETH = o.teeth ? mat(o.teeth, 0.5) : BK, STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true }), ARROW = o.arrow === 'yellow' ? mat('#e6e000', 0.4, { clean: true }) : RED, DARK = mat('#0b0d0f', 0.9, { clean: true }), LID = mat('#1d2126', 0.55, { clean: true, clearcoat: 0.25, clearcoatRoughness: 0.5 });
 const PAD = mat('#1d1f22', 0.85), SCUFFED = mat('#35363a', 0.9, { clean: true });
 if (o.fine) { SEAT.color.set('#1a1d21'); SEAT.roughness = 0.4; SEAT.map = null; }
+const OURS = o.body === 'rippa' || o.body === 'cab'; // the Rippas
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); root.add(mover);
 const BW = 2 * (o.tz ?? 0.52) + (o.tw ?? 0.3), FX = o.foot?.[0] ?? 1.1, FY = o.foot?.[1] ?? 0.8;
@@ -44,7 +45,7 @@ for (const s of [-1, 1]) {
   // red arrow on the track cover, pointing to the front
   const arrow = o.arrow === 'none' ? new THREE.Group() : ext(poly([[-0.17, -0.03], [-0.13, 0.0], [-0.17, 0.03], [0.03, 0.03], [0.02, 0.075], [0.17, 0.0], [0.02, -0.075], [0.03, -0.03]]), 0.008, ARROW, t, s * (TW / 2 - 0.023), 0.001); arrow.position.x = o.arrow === 'yellow' ? -0.5 : o.fine ? 0.5 : 0.22; if (o.arrow === 'yellow') arrow.scale.set(1.3, 1.25, 1); if (o.fine) arrow.position.z = s * (TW / 2 - 0.004);
   for (const x of o.fine ? [-0.4, 0.04, 0.26] : [-0.42, 0.5]) cyl(0.014, 0.014, S, t, x, 0.07, s * (TW / 2 - (o.fine ? 0.002 : 0.02)), 6);
-  if (o.body !== 'rippa') { for (const x of [-0.36, 0.1, 0.5]) { cyl(0.05, 0.012, IRON, t, x, -0.1, s * (TW / 2 - 0.002), 20); cyl(0.024, 0.016, S, t, x, -0.1, s * (TW / 2 + 0.002), 6); } } else if (o.fine) box(0.045, 0.045, 0.004, PAPER, t, -0.18, 0.02, s * (TW / 2 - 0.004), 0.001).rotation.z = 0.785; else box(0.1, 0.05, 0.006, PAPER, t, -0.24, 0.02, s * (TW / 2 - 0.02), 0.001);
+  if (!OURS) { for (const x of [-0.36, 0.1, 0.5]) { cyl(0.05, 0.012, IRON, t, x, -0.1, s * (TW / 2 - 0.002), 20); cyl(0.024, 0.016, S, t, x, -0.1, s * (TW / 2 + 0.002), 6); } } else if (o.fine) box(0.045, 0.045, 0.004, PAPER, t, -0.18, 0.02, s * (TW / 2 - 0.004), 0.001).rotation.z = 0.785; else box(0.1, 0.05, 0.006, PAPER, t, -0.24, 0.02, s * (TW / 2 - 0.02), 0.001);
 }
 box(0.86, 0.16, 2 * TZ - 0.1, IRON, mover, 0, 0.42); cyl(0.36, 0.1, G, mover, 0, 0.545).rotation.x = 0; cyl(0.4, 0.035, IRON, mover, 0, 0.6).rotation.x = 0;
 for (let i = 0; i < 18; i++) cyl(0.013, 0.025, S, mover, 0.33 * Math.cos(i * Math.PI / 9), 0.62, 0.33 * Math.sin(i * Math.PI / 9), 6).rotation.x = 0;
@@ -58,13 +59,14 @@ for (const z of [-0.52, 0.52]) { const o = box(0.02, 0.05, 0.13, T, mover, 1.256
 for (const z of [-0.24, 0.24]) ext(poly([[1.1, 0.1], [1.2, 0.08], [1.2, 0.42], [1.17, 0.42]]), 0.025, IRON, mover, z, 0.005);
 
 // ---- Upper body
+const boot = (p, x, y, z, r, h, n = 5) => { for (let i = 0; i < n; i++) add(new THREE.CylinderGeometry(r * (1 - 0.62 * (i + 0.9) / n), r * (1 - 0.62 * i / n), h / n * 0.96, 24), T, p, x, y + h * (i + 0.5) / n, z); };
 const upper = new THREE.Group(); mover.add(upper);
-if (o.body === 'huawai10') engrave(upper, 0.44, -0.62, 0.9, 0.475); else if (o.body === 'huawai18') engrave(upper, 0.72, -0.1, 0.83, 0.58, { steel: true }); else engrave(upper, 0.7, -0.33, 0.86, 0.6, { steel: true });
+if (o.body === 'huawai10') engrave(upper, 0.44, -0.62, 0.9, 0.475); else if (o.body === 'huawai18') engrave(upper, 0.72, -0.1, 0.83, 0.58, { steel: true }); else engrave(upper, 0.7, -0.33, 0.86, o.wide ?? 0.6, { steel: !o.cab?.skirt });
 const tail = (x0, x1, w, r) => poly([[x1, -w], [x1, w], [x0 + r, w], [x0, w, x0 - 0.02, w * 0.45], [x0 - 0.05, 0, x0 - 0.02, -w * 0.45], [x0, -w, x0 + r, -w]]); // seen from above, with a rounded back
 const label = (x, y, z, s, w = 0.09, h = 0.09, m = STICK) => { box(w, h, 0.005, m, upper, x, y, s * z, 0.001); if (m === STICK) { box(w * 0.55, h * 0.12, 0.006, T, upper, x, y - h * 0.25, s * z, 0.0005); box(w * 0.38, h * 0.38, 0.0065, T, upper, x, y + h * 0.12, s * z, 0.0005).rotation.z = 0.785; } };
 const deckMat = (x0, x1, w) => { box(x1 - x0, 0.03, w, T, upper, (x0 + x1) / 2, 1.012, 0, 0.01); for (const s of [-1, 1]) for (let i = 0; i < 7; i++) for (const a of [0.7, -0.7]) { const q = box(0.2, 0.004, 0.006, SEAT, upper, x0 + 0.09 + i * (x1 - x0 - 0.18) / 6, 1.029, s * w * 0.36, 0.001); q.rotation.y = a; } };
 if (o.body === 'rippa' || o.body === 'huawai18') {
-  const W2 = o.wide ?? 0.6, low = o.body === 'rippa' ? GREY : BLACK, top = 1.5;
+  const W2 = o.wide ?? 0.6, low = o.body === 'rippa' && o.frame !== 'black' ? GREY : BLACK, top = 1.5;
   plan(tail(-1.08, 0.72, W2, 0.34), 0.31, low, upper, 0.69, 0.035);
   box(1.3, 0.06, 0.8, K, upper, -0.1, 0.665);
   plan(tail(-1.04, o.hood ?? -0.18, W2 - 0.035, 0.32), top - 1.0, B, upper, 1.0, o.fine ? 0.085 : 0.045);
@@ -98,6 +100,44 @@ if (o.body === 'rippa' || o.body === 'huawai18') {
     for (const z of [-0.42, 0.42]) box(0.02, 0.05, 0.13, RED, upper, -1.075, 0.86, z, 0.004);
   }
 }
+if (o.body === 'cab') { // a closed cab, with the engine behind it and a cover down the right-hand side
+  const c = o.cab, W2 = o.wide ?? 0.66, big = c.big, [x0, x1] = c.x, [z0, z1] = c.z, y0 = 1.0, y1 = c.y, H = c.hood, FRAME = mat('#25292e', 0.38, { clearcoat: 0.6, clearcoatRoughness: 0.15 }), SHELL = c.grey ? GREY : FRAME, COVER = mat('#16191c', 0.3, { clearcoat: 0.7, clearcoatRoughness: 0.15 });
+  const PANE = mat('#9fb4bd', 0.04, { clean: true, transparent: true, opacity: 0.2, depthWrite: false, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, side: THREE.DoubleSide });
+  const pane = (q) => { q.castShadow = false; q.renderOrder = 3; return q; };
+  plan(tail(-1.1, 0.72, W2, 0.34), 0.31, c.skirt ? B : c.grey ? GREY : BLACK, upper, 0.69, 0.035); box(1.3, 0.06, 0.8, K, upper, -0.1, 0.665);
+  plan(tail(-1.07, x0 - 0.02, W2 - 0.03, 0.32), H - 1.0, B, upper, 1.0, c.soft ?? 0.08); // engine cover
+  plan(poly([[x0 - 0.05, z1 + 0.02], [0.62, z1 + 0.02], [0.66, W2 - 0.1], [0.56, W2 - 0.03], [x0 - 0.05, W2 - 0.03]].map(([x, z]) => [x, -z])), 0.1, c.grey ? GREY : BLACK, upper, 0.98, 0.02);
+  { // the cover beside the cab slopes down to the front
+    const end = c.side ?? 0.3, deep = W2 - 0.03 - z1 - 0.02, mid = (W2 - 0.03 + z1 + 0.02) / 2;
+    round(poly([[x0 - 0.12, 1.0], [end, 1.0], [end + 0.03, 1.08], [end - 0.06, 1.16, x0 + 0.28, H - 0.06], [x0 + 0.12, H, x0 - 0.12, H]]), deep, c.box && !c.blue ? (c.grey ? GREY : BLACK) : B, upper, mid, c.blue ? 0.09 : 0.045);
+    if (!c.box) round(poly([[x0 - 0.1, H - 0.1], [x0 + 0.16, H - 0.13], [end - 0.1, 1.13], [end - 0.02, 1.13], [end - 0.06, 1.185, x0 + 0.28, H - 0.03], [x0 + 0.12, H + 0.025, x0 - 0.1, H + 0.02]]), deep + 0.02, COVER, upper, mid, 0.03); }
+  for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const y = 1.0 + (H - 1.0) * (0.34 + i * 0.34), z = W2 - 0.03; box(0.24, 0.085, 0.012, DARK, upper, -0.74, y, s * (z + 0.001), 0.003); for (let k = 0; k < 4; k++) box(0.23, 0.007, 0.016, B, upper, -0.74, y - 0.03 + k * 0.02, s * (z + 0.002), 0.001); }
+  onSide(print(0.085, 0.1, danger, upper), -0.5, 1.0 + (H - 1) * 0.4, W2 - 0.026, 1); onSide(print(0.1, 0.1, fuel, upper), -0.38, 1.0 + (H - 1) * 0.4, W2 - 0.026, 1);
+  for (const s of [-1, 1]) for (const [x, y] of [[0.62, 0.78], [0.62, 0.92], [-0.1, 0.76], [-0.84, 0.76]]) cyl(0.014, 0.014, S, upper, x, y, s * (W2 + 0.001), 6);
+  { const q = print(0.52, 0.12, words('RIPPA', '#eef2f6', 0.84), upper); q.position.set(-1.1585, 0.86, 0); q.rotation.y = -Math.PI / 2; }
+  for (let i = 0; i < 5; i++) box(0.02, 0.014, 0.5, DARK, upper, -1.115, 1.07 + i * 0.035, 0, 0.003);
+  if (c.cap) { cyl(0.045, 0.12, K, upper, -0.72, H + 0.05, W2 - 0.24, 24).rotation.x = 0; cyl(0.075, 0.05, K, upper, -0.72, H + 0.12, W2 - 0.24, 28).rotation.x = 0; cyl(0.05, 0.03, S, upper, -0.72, H + 0.15, W2 - 0.24, 24).rotation.x = 0; } // air intake
+  // the cab: two side frames with windows, glass front and back, and a roof
+  const tall = y1 - y0, waist = y0 + tall * (big ? 0.36 : 0.42), lean = c.lean ?? 0.12, wide = z1 - z0, mid = (z0 + z1) / 2, f = (y) => x1 - Math.max(0, (y - waist) / (y1 - waist)) * lean, b = (y) => x0 + Math.max(0, (y - waist) / (y1 - waist)) * 0.05, t = 0.055;
+  const side = (z) => { const shape = poly([[x0, y0], [x1, y0], [x1, waist], [f(y1 - 0.05), y1 - 0.05], [f(y1) - 0.04, y1, f(y1) - 0.1, y1], [b(y1) + 0.1, y1], [b(y1) + 0.02, y1, b(y1 - 0.06), y1 - 0.08], [x0, waist]]);
+    const wins = [[[b(waist) + t, waist + 0.03], [x1 - t * 1.3, waist + 0.03], [f(y1 - 0.1) - t * 1.2, y1 - 0.1], [b(y1 - 0.1) + t, y1 - 0.1]]]; if (z < mid) wins.push([[x0 + 0.34, y0 + 0.1], [x1 - t * 1.3, y0 + 0.1], [x1 - t * 1.3, waist - 0.03], [x0 + 0.34, waist - 0.03]]);
+    for (const w of wins) { const h = new THREE.Path(); w.forEach(([x, y], i) => i ? h.lineTo(x, y) : h.moveTo(x, y)); h.closePath(); shape.holes.push(h); pane(ext(poly(w), 0.012, PANE, upper, z, 0)); }
+    ext(shape, 0.045, SHELL, upper, z, 0.008); const m = (b(waist) + x1) / 2 - 0.02; box(0.022, y1 - waist - 0.13, 0.05, FRAME, upper, m, (waist + y1) / 2 - 0.035, z, 0.004); };
+  side(z0 + 0.0225); side(z1 - 0.0225);
+  const sheet = (xa, ya, xb, yb, m, d, w = wide - 0.08) => { const q = box(Math.hypot(xb - xa, yb - ya), d, w, m, upper, (xa + xb) / 2, (ya + yb) / 2, mid, d > 0.02 ? 0.006 : 0); q.rotation.z = Math.atan2(yb - ya, xb - xa); return q; };
+  pane(sheet(x1 - 0.02, y0 + 0.14, x1 - 0.02, waist, PANE, 0.01)); pane(sheet(x1 - 0.02, waist, f(y1 - 0.08) - 0.02, y1 - 0.08, PANE, 0.01)); pane(sheet(b(waist) + 0.02, waist + 0.02, b(y1) + 0.02, y1 - 0.1, PANE, 0.01));
+  for (const [x, y, h] of [[x1 - 0.025, y0 + 0.07, 0.14], [x1 - 0.025, waist, 0.035], [f(y1 - 0.06) - 0.03, y1 - 0.06, 0.07], [b(y1) + 0.03, y1 - 0.06, 0.07]]) box(0.045, h, wide - 0.05, SHELL, upper, x, y, mid, 0.008);
+  box(0.04, waist - y0, wide - 0.05, SHELL, upper, x0 + 0.02, (waist + y0) / 2, mid, 0.008); box(x1 - x0, 0.04, wide - 0.04, K, upper, (x0 + x1) / 2, y0 + 0.02, mid, 0.008);
+  plan(poly([[x0 + 0.05, z0 - 0.015], [f(y1) - 0.06, z0 - 0.015], [f(y1) + 0.03, z0 - 0.01, f(y1) + 0.035, z0 + 0.1], [f(y1) + 0.035, z1 - 0.1], [f(y1) + 0.03, z1 + 0.01, f(y1) - 0.06, z1 + 0.015], [x0 + 0.05, z1 + 0.015], [x0 - 0.005, z1 + 0.01, x0, z1 - 0.1], [x0, z0 + 0.1], [x0 - 0.005, z0 - 0.01, x0 + 0.05, z0 - 0.015]].map(([x, z]) => [x, -z])), 0.07, c.grey ? GREY : FRAME, upper, y1 - 0.02, 0.022);
+  // inside: levers and screen. Outside: lamps, beacon, wiper, handles and mirror
+  for (const z of [-0.07, 0.07]) { boot(upper, x1 - 0.2, y0 + 0.04, mid + z, 0.04, 0.07); tube([V(x1 - 0.2, y0 + 0.1, mid + z), V(x1 - 0.2, y0 + 0.28, mid + z), V(x1 - 0.24, waist + 0.08, mid + z)], 0.012, K, upper); }
+  { const q = box(0.03, 0.15, 0.2, K, upper, x1 - 0.12, waist + 0.1, z1 - 0.17, 0.01); q.rotation.z = 0.2; box(0.012, 0.12, 0.17, mat('#27527d', 0.2, { clean: true, emissive: '#27527d', emissiveIntensity: 0.35 }), upper, x1 - 0.138, waist + 0.1, z1 - 0.17, 0.002).rotation.z = 0.2; }
+  for (const s of [-1, 1]) { const z = mid + s * (wide / 2 - 0.12), x = f(y1) - 0.02; cyl(0.011, 0.08, S, upper, x, y1 + 0.07, z, 12).rotation.x = 0; box(0.06, 0.11, 0.11, K, upper, x, y1 + 0.14, z, 0.01); box(0.012, 0.085, 0.088, LAMP, upper, x + 0.034, y1 + 0.14, z, 0.002); }
+  { const x = x0 + 0.1, z = z1 - 0.1; cyl(0.04, 0.03, K, upper, x, y1 + 0.06, z).rotation.x = 0; cyl(0.034, 0.1, AMBER, upper, x, y1 + 0.12, z).rotation.x = 0; cyl(0.036, 0.015, K, upper, x, y1 + 0.175, z).rotation.x = 0; }
+  tube([V(x1 + 0.01, waist + 0.06, mid + 0.05), V((x1 + f(y1)) / 2 + 0.012, (waist + y1) / 2, mid - 0.04), V(f(y1 - 0.12) + 0.01, y1 - 0.12, mid - 0.1)], 0.008, K, upper);
+  tube([V(x1 - 0.01, y0 + 0.2, z0 - 0.01), V(x1 + 0.03, y0 + 0.24, z0 - 0.03), V(x1 + 0.03, waist + 0.1, z0 - 0.03), V(x1 - 0.03, waist + 0.16, z0 - 0.01)], 0.011, K, upper);
+  for (const [z, s] of [[z0, -1], [z1, 1]]) { const y = y1 - tall * 0.3, x = f(y); tube([V(x - 0.01, y + 0.08, z), V(x + 0.09, y + 0.07, z + s * 0.06), V(x + 0.1, y, z + s * 0.08)], 0.009, K, upper); box(0.025, 0.17, 0.1, K, upper, x + 0.1, y - 0.03, z + s * 0.09, 0.012); box(0.006, 0.145, 0.08, SILVER, upper, x + 0.086, y - 0.03, z + s * 0.09, 0.002); }
+}
 if (o.body === 'huawai10') {
   // Open frame: black base, yellow side plates at the back, engine and tank behind the seat
   box(1.72, 0.08, 0.86, BLACK, upper, -0.16, 0.68); box(0.62, 0.02, 0.8, T, upper, 0.12, 0.735, 0, 0.005);
@@ -121,7 +161,7 @@ if (o.body === 'huawai10') {
 }
 
 // ---- Seat: cushion, shaped back with bolsters, headrest, belt
-const seat = new THREE.Group(); seat.position.set(...o.seat, 0); upper.add(seat);
+const seat = new THREE.Group(); seat.position.set(...o.seat, o.seatZ ?? 0); if (o.seatSize) seat.scale.setScalar(o.seatSize); upper.add(seat);
 box(0.36, 0.05, 0.36, K, seat, 0, 0.02);
 round(poly([[-0.24, 0.05], [0.2, 0.04], [0.31, 0.06, 0.3, 0.13], [0.28, 0.19, 0.16, 0.18], [-0.05, 0.15], [-0.24, 0.17]]), 0.58, SEAT, seat, 0, 0.055);
 for (const s of [-1, 1]) round(poly([[-0.2, 0.12], [0.2, 0.14], [0.24, 0.2, 0.14, 0.215], [-0.18, 0.205]]), 0.13, SEAT, seat, s * 0.22, 0.045);
@@ -135,7 +175,6 @@ box(0.05, 0.06, 0.035, RED, seat, -0.1, 0.24, 0.32, 0.008); tube([V(-0.14, 0.1, 
 tube([V(0.2, 0.05, -0.12), V(0.33, 0.02, -0.12), V(0.33, 0.02, 0.12), V(0.2, 0.05, 0.12)], 0.01, K, seat);
 
 // ---- Levers
-const boot = (p, x, y, z, r, h, n = 5) => { for (let i = 0; i < n; i++) add(new THREE.CylinderGeometry(r * (1 - 0.62 * (i + 0.9) / n), r * (1 - 0.62 * i / n), h / n * 0.96, 24), T, p, x, y + h * (i + 0.5) / n, z); };
 const stick = (p, x, y, z, h, lean = 0, knob = SEAT) => { const g = new THREE.Group(); g.position.set(x, y, z); g.rotation.z = lean; p.add(g); boot(g, 0, 0, 0, 0.065, 0.14); cyl(0.012, h * 0.5, S, g, 0, 0.12 + h * 0.2, 0, 12).rotation.x = 0; const k = add(new THREE.CapsuleGeometry(0.027, 0.09, 6, 16), knob, g, 0, 0.14 + h * 0.5, 0); return k; };
 if (o.body === 'rippa') { // moulded console in front of the driver, with a grab rail round it
   const pod = new THREE.Group(); pod.position.set(0.5, 1.02, 0); upper.add(pod);
@@ -149,7 +188,7 @@ if (o.body === 'rippa') { // moulded console in front of the driver, with a grab
   else tube([V(0.04, 0.0, -0.5), V(0.05, 0.35, -0.5), V(0.1, 0.66, -0.47), V(0.14, 0.76, -0.38), V(0.15, 0.78, 0), V(0.14, 0.76, 0.38), V(0.1, 0.66, 0.47), V(0.05, 0.35, 0.5), V(0.04, 0.0, 0.5)], 0.022, BLACK, pod);
 }
 if (o.pods) for (const s of [-1, 1]) { // joystick pods each side of the seat
-  const g = new THREE.Group(); g.position.set(o.seat[0] + 0.1, o.seat[1] - 0.02, s * (o.podZ ?? 0.43)); upper.add(g);
+  const g = new THREE.Group(); g.position.set(o.seat[0] + 0.1, o.seat[1] - 0.02, (o.seatZ ?? 0) + s * (o.podZ ?? 0.43)); if (o.seatSize) g.scale.setScalar(o.seatSize); upper.add(g);
   round(poly(o.pods === 'tall' ? [[-0.14, 0], [0.12, 0], [0.2, 0.18], [0.16, 0.36], [0.02, 0.42], [-0.14, 0.38], [-0.2, 0.2]] : [[-0.16, 0], [0.16, 0], [0.2, 0.1], [0.16, 0.17], [-0.12, 0.2], [-0.2, 0.12]]), 0.17, o.pods === 'pale' ? PALE : SEAT, g, 0, 0.035);
   const y = o.pods === 'tall' ? 0.39 : 0.17; if (o.pods === 'tall') ext(poly([[-0.1, 0.05], [0.1, 0.05], [0.15, 0.18], [0.12, 0.3], [-0.12, 0.3], [-0.15, 0.18]]), 0.012, PALE, g, s * 0.085, 0.003);
   stick(g, 0.05, y, 0, 0.26, -0.12); { const a = round(poly([[-0.24, 0.24], [0.02, 0.24], [0.02, 0.29], [-0.24, 0.29]]), 0.09, SEAT, g, -s * 0.03, 0.02); a.position.y = o.pods === 'tall' ? 0.16 : 0.03; a.position.x = -0.12; }
@@ -206,7 +245,7 @@ if (o.boom === 'knee') { // R13 Pro: two straight runs with a knee between them,
   ext(poly([[0.03, -0.055], [0.49, 0.125], [0.64, 0.225], [0.735, 0.285, 0.88, 0.245], [1.35, 0.085], [BL - 0.02, -0.066], [BL + 0.08, -0.05, BL + 0.07, 0.01], [BL + 0.06, 0.07, BL - 0.02, 0.085], [1.43, 0.325], [0.83, 0.515], [0.62, 0.58, 0.5, 0.48], [0.33, 0.36], [-0.05, 0.055], [-0.09, -0.03, 0.03, -0.055]]), 0.16, B, boom, 0, 0.012);
   for (const s of [-1, 1]) { ext(poly([[0.43, 0.38], [0.92, 0.42], [0.86, 0.52], [0.84, 0.6, 0.76, 0.62], [0.68, 0.63], [0.58, 0.66], [0.5, 0.66, 0.48, 0.58]]), 0.03, B, boom, s * 0.07, 0.006); ext(poly([[BL - 0.34, 0.05], [BL - 0.02, -0.075], [BL + 0.09, -0.06, BL + 0.08, 0.02], [BL + 0.06, 0.085, BL - 0.03, 0.09], [BL - 0.3, 0.14]]), 0.018, B, boom, s * 0.086, 0.004); }
   pinAt([[0, 0, 0.19, 0.055], [BL, 0, 0.23, 0.05], [0.77, 0.56, 0.19, 0.034], [0.55, 0.59, 0.19, 0.034]]); warn(0.33, 0.2, 0.0808, 0.52);
-  for (const s of [-1, 1]) { const q = onSide(print(0.52, 0.112, words('R13 PRO', '#ffffff', 0.92), boom), 1.15, 0.29, 0.0816, s); q.rotation.z = s * -0.29;
+  for (const s of [-1, 1]) { const q = onSide(print(0.52, 0.112, o.name ? badged(o.name, s) : words('R13 PRO', '#ffffff', 0.92), boom), 1.15, 0.29, 0.0816, s); q.rotation.z = s * -0.29;
     for (const [k, y] of [[0, 0], [1, 0.03]]) hose([V(0.3, 0.33 + y, s * (0.05 + k * 0.028)), V(0.52, 0.5 + y, s * (0.05 + k * 0.028)), V(0.84, 0.55 + y, s * (0.045 + k * 0.028)), V(1.2, 0.43 + y, s * (0.05 + k * 0.028)), V(1.6, 0.33 + y * 1.4, s * (0.07 + k * 0.028)), V(BL - 0.14, 0.3 + y * 2, s * (0.105 + k * 0.025)), V(BL + 0.1, 0.2 + y, s * (0.125 + k * 0.02)), V(BL + 0.14, 0.02, s * (0.125 + k * 0.02))], 0.0125, boom, k === 0);
     for (const [x, y] of [[1.0, 0.475], [1.42, 0.345]]) box(0.03, 0.02, 0.1, K, boom, x, y, s * 0.065, 0.004).rotation.z = -0.3; }
 }
@@ -239,7 +278,7 @@ if (o.boom === 'plain') { // Huawai 1 ton: a deep plate at the foot, tapering to
 widen(boom, o.stout ?? 1.45);
 // ---- Dipper
 const dip = new THREE.Group(); dip.position.x = BL; dip.rotation.z = rad(o.dip ?? -131); boom.add(dip);
-const HU = o.fine && o.body !== 'rippa'; // the Huawais have one broad plate at the top of the dipper
+const HU = o.fine && !OURS; // the Huawais have one broad plate at the top of the dipper
 ext(poly(HU ? [[-0.31, 0.04], [-0.1, -0.1], [0.06, -0.12], [0.34, -0.085], [D, -0.05], [D + 0.05, 0], [D, 0.05], [0.42, 0.1], [0.19, 0.215], [0.1, 0.225], [-0.02, 0.215, -0.16, 0.185], [-0.29, 0.14]] : [[-0.3, 0.05], [-0.08, -0.075], [0.04, -0.075], [D, -0.05], [D + 0.05, 0], [D, 0.05], [0.14, 0.13], [-0.27, 0.14]]), 0.13, B, dip, 0, 0.012);
 for (const s of [-1, 1]) ext(poly([[0.05, 0.1], [0.22, 0.09], [0.18, 0.21], [0.09, 0.21]]), 0.022, B, dip, s * 0.055, 0.005);
 for (const [x, y, w] of [[-0.255, 0.095, 0.18], [0.135, 0.17, 0.18], [D - 0.2, 0, 0.19], [D, 0, 0.2]]) { cyl(0.034, w, B, dip, x, y); cyl(0.022, w + 0.025, PIN, dip, x, y, 0, 20); }
@@ -247,7 +286,7 @@ for (const s of [-1, 1]) hose([V(-0.14, 0.0, s * 0.1), V(-0.2, 0.12, s * 0.1), V
 if (o.fine) { for (const s of [-1, 1]) { hose([V(-0.1, 0.02, s * 0.12), V(0.06, 0.11, s * 0.115), V(0.3, 0.1, s * 0.1), V(0.52 * D, 0.06, s * 0.098), V(0.72 * D, 0.075, s * 0.1), V(0.86 * D, 0.13, s * 0.08), V(0.94 * D, 0.06, s * 0.1)], 0.0115, dip); nut(-0.1, 0.02, s * 0.12, 0.018, dip, 'x'); nut(0.94 * D, 0.055, s * 0.1, 0.018, dip, 'x'); } }
 
 if (o.thumb) { // black gripping thumb and its bracket on the inside of the dipper
-  for (const s of [-1, 1]) ext(poly([[0.36, -0.05], [0.44, -0.2], [0.52, -0.27], [0.6, -0.2], [0.68, -0.25], [0.76, -0.185], [0.84, -0.22], [0.92, -0.15], [1.0, -0.17], [1.03, -0.1], [0.98, -0.06], [0.6, -0.09]].map(([x, y]) => [x * D, y])), 0.022, BLACK, dip, s * 0.075, 0.004);
+  for (const s of [-1, 1]) ext(poly([[0.36, -0.05], [0.44, -0.2], [0.52, -0.27], [0.6, -0.2], [0.68, -0.25], [0.76, -0.185], [0.84, -0.22], [0.92, -0.15], [1.0, -0.17], [1.03, -0.1], [0.98, -0.06], [0.6, -0.09]].map(([x, y]) => [x * D, y])), 0.022, o.grip ? B : BLACK, dip, s * 0.075, 0.004);
   for (const x of [0.5, 0.92]) { cyl(0.03, 0.18, S, dip, x * D, -0.13, 0, 18); } box(0.4, 0.02, 0.15, BLACK, dip, 0.74 * D, -0.12, 0, 0.004);
   box(0.09, 0.07, 0.06, SILVER, dip, 0.42 * D, 0.03, 0.095, 0.006); tube([V(0.36 * D, 0.03, 0.1), V(0.25 * D, 0.06, 0.13), V(0.12 * D, 0.1, 0.12), V(-0.02, 0.2, 0.11)], 0.014, T, dip); tube([V(0.48 * D, 0.03, 0.1), V(0.56 * D, 0.0, 0.13), V(0.52 * D, -0.08, 0.12)], 0.012, T, dip); cyl(0.02, 0.06, RED, dip, 0.54 * D, -0.02, 0.13, 14);
 }
@@ -291,3 +330,15 @@ export const createR10Kubota = (c, scene) => excavator(c, { ...RIPPA, scene, hea
 export const createR13 = (c, scene) => excavator(c, { ...RIPPA, scene, paint: '#0b69c4', headrest: true, steel: true, vents: true, pods: 'tall', podZ: 0.44, tw: 0.33, tz: 0.62, reach: 2.1, boom: 'knee', lift: 50, dip: -130, curl: 102, bucketW: 0.42, ramTo: [0.55, 0.59], crowd: [0.77, 0.56], roof: { x: [-1.08, 0.66], y: 3.02, w: 0.66, post: 'grey', posts: [[[0.42, 1.1, 0.4], [0.46, 1.4, 0.5], [0.5, 2.0], [0.42, 3.05]]], mesh: [0.52, 1.85, 0.47, 2.95], lights: true, beacon: [-0.84, 3.1, 0.36] } });
 export const createHE18B = (c, scene) => excavator(c, { scene, fine: true, arrow: 'none', teeth: '#d9771c', paint: '#0a9fd0', frame: 'black', bucket: 'black', body: 'huawai18', wide: 0.58, tz: 0.62, tw: 0.32, seat: [-0.5, 1.5], headrest: true, pods: 'pale', podZ: 0.42, swing: true, boom: 'elbow', reach: 2.15, lift: 60, dip: -152, dipper: 1.5, curl: 114, ramFrom: [1.2, 0.76], ramTo: [0.955, 0.235], crowd: [0.88, 0.63], arm: true, roof: { hump: 0.08, x: [-1.1, 0.72], y: 3.05, posts: [[[0.6, 1.0, 0.53], [0.6, 2.0, 0.53], [0.56, 3.05, 0.53]], [[-0.7, 1.42, 0.48], [-0.98, 1.55, 0.52], [-1.02, 2.0, 0.53], [-0.88, 3.05, 0.53]]], z: 0.53 } });
 export const createHE10B = (c, scene) => excavator(c, { scene, fine: true, paint: '#f79c00', frame: 'black', bucket: 'black', arrow: 'yellow', body: 'huawai10', tz: 0.5, tw: 0.27, seat: [-0.42, 1.25], boom: 'plain', foot: [0.98, 0.92], reach: 1.85, lift: 46, dip: -128, dipper: 1.12, curl: 104, low: 52, out: -72, ramFrom: [1.06, 0.6], ramTo: [0.62, 0.02], crowd: [0.5, 0.36], arm: true, roof: { flat: true, x: [-1.2, -0.1], y: 2.92, w: 0.56, z: 0.5, posts: [[[-0.72, 0.95, 0.49], [-0.86, 1.3, 0.5], [-1.06, 2.4, 0.5], [-1.12, 2.92, 0.5]], [[-1.03, 2.3, 0.5], [-0.9, 2.26, 0.5], [-0.78, 2.42, 0.5], [-0.62, 2.92, 0.5]]], bars: [[-1.05, 2.4], [-1.0, 1.9]] } });
+// The bigger Rippas, from Rippa's pictures and measurements
+const MESH = { mesh: [0.56, 1.85, 0.52, 2.93], lights: true, beacon: [-0.9, 2.72, 0.6] };
+export const createR15 = (c, scene) => excavator(c, { ...RIPPA, scene, name: 'R15 ECO', frame: 'black', headrest: true, tz: 0.61, reach: 2.05, dipper: 1.15, roof: { ...FOUR, ...MESH } });
+const KNEE = { ...RIPPA, boom: 'knee', headrest: true, lift: 54, dip: -136, curl: 102, ramTo: [0.55, 0.59], crowd: [0.77, 0.56] };
+export const createR18 = (c, scene) => excavator(c, { ...KNEE, scene, name: 'R18 PRO', vents: true, pods: 'tall', podZ: 0.44, tz: 0.64, tw: 0.31, reach: 2.25, dipper: 1.38, roof: { ...FOUR, hump: 0.07, w: 0.6, ...MESH } });
+const CAB = { ...KNEE, body: 'cab', bucketW: 0.54, seat: [-0.14, 1.12], seatSize: 0.78, podZ: 0.3 };
+export const createR22 = (c, scene) => excavator(c, { ...CAB, scene, name: 'R22 PRO', tz: 0.64, tw: 0.32, wide: 0.62, reach: 2.15, dipper: 1.38, seatZ: -0.06, cab: { grey: true, x: [-0.5, 0.56], z: [-0.56, 0.42], y: 2.5, hood: 1.42, side: 0.36, lean: 0.1 } });
+export const createR32 = (c, scene) => excavator(c, { ...CAB, scene, name: 'R32 PRO', tz: 0.66, tw: 0.33, wide: 0.66, reach: 2.25, dipper: 1.52, seatZ: -0.1, cab: { x: [-0.5, 0.58], z: [-0.62, 0.38], y: 2.4, hood: 1.38, side: 0.38, lean: 0.2, soft: 0.11 } });
+const SMALL = { ...CAB, seatSize: 0.66, podZ: 0.26, seat: [-0.1, 1.08], bucketW: 0.56 };
+export const createR57 = (c, scene) => excavator(c, { ...SMALL, scene, name: 'R57 PRO', tz: 0.62, tw: 0.34, wide: 0.68, reach: 2.4, dipper: 1.32, seatZ: -0.3, cab: { big: true, cap: true, box: true, blue: true, x: [-0.42, 0.56], z: [-0.65, 0.06], y: 2.16, hood: 1.42, side: 0.16, lean: 0.14, soft: 0.14 } });
+export const createR65 = (c, scene) => excavator(c, { ...SMALL, scene, name: 'R65 PRO', grip: true, tz: 0.64, tw: 0.34, wide: 0.68, reach: 2.45, dipper: 1.35, seatZ: -0.28, cab: { big: true, cap: true, skirt: true, x: [-0.42, 0.56], z: [-0.65, 0.1], y: 2.18, hood: 1.4, side: 0.48, lean: 0.14, soft: 0.05 } });
+export const createR82 = (c, scene) => excavator(c, { ...SMALL, scene, name: 'R82 PRO', grip: true, tz: 0.64, tw: 0.36, wide: 0.7, reach: 2.6, dipper: 1.36, bucketW: 0.62, seatZ: -0.32, cab: { big: true, box: true, grey: true, x: [-0.4, 0.56], z: [-0.67, 0.04], y: 2.06, hood: 1.36, side: 0.42, lean: 0.12, soft: 0.04 } });

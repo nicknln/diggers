@@ -13,7 +13,7 @@ const digger = (file, make, f, lamps) => ({ place: 'site', unit: UNIT, aim: [1.2
     return [...(f.up ? [['Reaching up', `Reaches up to ${f.up}`, 3.4, pose(rig.start, rig.up), 14, 0.94]] : []), ['Reaching out', `Reaches ${f.reach}`, 5, pose(f.up ? rig.up : rig.start, rig.far, rig.far, rig.start), -8, 1],
       ['Digging', `Digs down to ${f.digs}`, 5, go(0, 0.335), -26, 1.2], ['Lifting and turning', f.weight && `Weighs ${f.weight}`, 3.9, go(0.335, 0.6), -4, 1.06], ['Tipping', f.tips ? `Tips from ${f.tips}` : 'Empties onto a heap or trailer', 2.6, go(0.6, 0.775), 24, 1.12], ['Turning back', f.engine, 3.3, go(0.775, 0.9999), 8, 1], ...(lamps ? [['Work lights', 'For early starts and late finishes', 6, go(0, 0.4), -20, 1.1, 1]] : [])]; } });
 const loader = (file, make, f, lamps) => ({ place: 'yard', unit: 1, aim: [0.86, 0.72, 0], wide: 2.45, high: 1.72, tilt: 12, load: async (c) => (await import(`./${file}.js`))[make](c, true),
-  steps: (rig) => { const go = (a, b) => (u) => rig.draw(mix(a, b, u)); return [['Filling the bucket', `Carries up to ${f.load}`, 4.1, go(0, 0.29), -18, 1.12], ['Lifting and turning', f.power, 4.1, go(0.29, 0.615), 6, 1], ['Tipping', `Unloads from up to ${f.high}`, 2, go(0.615, 0.76), 26, 1], ['Going back for more', 'On rubber tracks', 3.2, go(0.76, 0.9999), 4, 1], ...(lamps ? [['Work lights', lamps, 6, go(0, 0.42), -12, 1.06, 1]] : [])]; } });
+  steps: (rig) => { const go = (a, b) => (u) => rig.draw(mix(a, b, u)); return [['Filling the bucket', `Carries up to ${f.load}`, 4.1, go(0, 0.29), -18, 1.12], ['Lifting and turning', f.power, 4.1, go(0.29, 0.615), 6, 1], ['Tipping', `Unloads from up to ${f.high}`, 2, go(0.615, 0.76), 26, 1], ['Going back for more', f.runs ?? 'On rubber tracks', 3.2, go(0.76, 0.9999), 4, 1], ...(lamps ? [['Work lights', lamps, 6, go(0, 0.42), -12, 1.06, 1]] : [])]; } });
 const MACHINES = {
   he10b: digger('excavator', 'createHE10B', { digs: '1.2 m', reach: '2.45 m', weight: '980 kg', engine: '7.5 kW diesel engine' }),
   r06: digger('r06', 'createR06', { up: '2.24 m', digs: '1.26 m', reach: '2.57 m', tips: '1.57 m high', weight: '747 kg', engine: 'Kubota Z482, 8.2 kW' }, true),
@@ -21,8 +21,22 @@ const MACHINES = {
   he18b: digger('excavator', 'createHE18B', { digs: '2 m', reach: '3.3 m', tips: '2.1 m high', weight: '1,800 kg', engine: 'Kubota D722, 10.2 kW' }),
   r10: digger('excavator', 'createR10Kubota', { up: '3.02 m', digs: '1.83 m', reach: '3.23 m', tips: '2.25 m high', weight: '1,142 kg', engine: 'Kubota Z482, 8.2 kW' }, true),
   r13: digger('excavator', 'createR13', { up: '3.07 m', digs: '1.97 m', reach: '3.5 m', tips: '1.96 m high', weight: '1,355 kg', engine: 'Kubota D722, 10.2 kW' }, true),
+  r15: digger('excavator', 'createR15', { up: '3.05 m', digs: '1.81 m', reach: '3.27 m', tips: '2.28 m high', weight: '1,445 kg', engine: 'Kubota D722, 10.2 kW' }, true),
+  r18: digger('excavator', 'createR18', { up: '3.34 m', digs: '2.63 m', reach: '3.98 m', tips: '2.05 m high', weight: '1,848 kg', engine: 'Kubota D902, 11.8 kW' }, true),
+  r22: digger('excavator', 'createR22', { up: '3.76 m', digs: '2.29 m', reach: '4.14 m', tips: '2.5 m high', weight: '2,439 kg', engine: 'Kubota D1105, 17.1 kW' }, true),
+  r32: digger('excavator', 'createR32', { up: '4.56 m', digs: '2.83 m', reach: '4.83 m', tips: '3.18 m high', weight: '3,219 kg', engine: 'Kubota V1505, 17.1 kW' }, true),
+  r57: digger('excavator', 'createR57', { up: '5.81 m', digs: '3.79 m', reach: '6.16 m', tips: '4.08 m high', weight: '5,775 kg', engine: 'Kubota V2607, 35.5 kW' }, true),
+  r65: digger('excavator', 'createR65', { up: '5.08 m', digs: '4.1 m', reach: '6.43 m', tips: '3.2 m high', weight: '6,560 kg', engine: 'Kubota V2607, 35 kW' }, true),
+  r82: digger('excavator', 'createR82', { up: '6.38 m', digs: '4.02 m', reach: '6.7 m', tips: '4.39 m high', weight: '8,275 kg', engine: 'Yanmar 4TNV94L, 36.2 kW' }, true),
   r480: loader('loader', 'createLoader', { load: '450 kg', high: '1.8 m', power: '17 kW petrol engine' }, 'Lights and horn fitted'),
   r420: loader('r420', 'createR420', { load: '250 kg', high: '1.58 m', power: '8.5 kW petrol engine' }),
+  rs03: loader('skid', 'createRS03', { load: '102 kg', high: '1.55 m', power: '8.4 kW petrol engine' }),
+  rs04: loader('skid', 'createRS04', { load: '175 kg', high: '1.55 m', power: '8.2 kW diesel engine' }),
+  rs05: loader('skid', 'createRS05', { load: '320 kg', high: '1.54 m', power: '11.8 kW diesel engine' }),
+  rs06: loader('skid', 'createRS06', { load: '325 kg', high: '1.55 m', power: '17.1 kW diesel engine' }),
+  rs07: loader('skid', 'createRS07', { load: '300 kg', high: '1.73 m', power: '17.1 kW diesel engine' }, 'Work lights on the cab'),
+  rs10: loader('skid', 'createRS10', { load: '500 kg', high: '2.43 m', power: '35.5 kW diesel engine', runs: 'On four wheels' }, 'Work lights on the cab'),
+  rs20: loader('skid', 'createRS20', { load: '1,050 kg', high: '2.25 m', power: '35.5 kW diesel engine' }, 'Work lights on the cab'),
   titan504: { place: 'field', unit: 1, aim: [-0.35, 0.95, 0], wide: 2.7, high: 1.75, tilt: 11, scene: 'field', ownGround: true, load: async (c) => (await import('./tractor.js')).createTractor(c, true),
     steps: (rig) => { const v = rig.view, at = (t, on, p) => { v.extra[0].visible = v.still[0].visible = !on; rig.draw(t); if (on) v.moving.pose(p); else v.hitch.visible = false; };
       return [['Working in the field', '50hp, with four-wheel drive', 7, (u) => at(u * 0.7777, false), -12, 1], ['Driving the PTO shaft', 'Powers a mower (not included)', 5, (u) => at(0.7777 + u * 0.5555, false), -58, 1.05], ['Lifting the rear linkage', 'Three-point linkage', 5, (u) => at(0.3333, true, { lift: Math.sin(Math.PI * smooth(u)) }), -96, 1.12], ['Steering', 'Steers with the front wheels', 5, (u) => at(0.3333, true, { steer: Math.sin(2 * Math.PI * smooth(u)) }), 30, 1.02]]; } },

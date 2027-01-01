@@ -67,11 +67,15 @@
   "types": {
    "diggers": {
     "name": "Mini Excavators",
-    "line": "Also called mini diggers. Up to 1.8 tons, and as narrow as 747 mm."
+    "line": "Also called mini diggers. From 747 kg to 3.2 tons, and as narrow as 747 mm."
+   },
+   "small": {
+    "name": "Small Excavators",
+    "line": "Bigger diggers with a closed cab, from 5.8 to 8.3 tons."
    },
    "loaders": {
     "name": "Skid Steer Loaders",
-    "line": "Compact tracked loaders for soil and rubble.",
+    "line": "Compact loaders for soil and rubble, most on rubber tracks.",
     "note": "Forks, an auger, a sweeper and a mower are made for the R480. Buy all four with the machine for £2,000 + VAT. Bought separately, they’re £850 each."
    },
    "tractors": {
@@ -458,7 +462,7 @@
       },
       {
        "title": "How deep can a mini digger dig?",
-       "text": "Ours dig from 1.2 m down to 2 m. Each machine’s page gives its depth and reach."
+       "text": "Ours dig from 1.2 m down to 4.1 m. Each machine’s page gives its depth and reach."
       },
       {
        "title": "What comes with each machine?",
@@ -950,9 +954,9 @@
    "in_stock": true,
    "name": "Huawai HE-18B",
    "kind": "Mini Excavator",
-   "gist": "The heaviest and deepest digger we sell.",
+   "gist": "Our biggest Huawai digger, digging to 2 m.",
    "price": 7500,
-   "description": "The heaviest. It digs to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.",
+   "description": "Our biggest Huawai. It digs to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.",
    "photos": [
     {
      "src": "img/d-he18b-1.webp",
@@ -1245,9 +1249,9 @@
    "in_stock": true,
    "name": "Rippa R13 Pro",
    "kind": "Mini Excavator",
-   "gist": "Our deepest-digging Rippa, for driveways, drainage and light groundworks.",
+   "gist": "A 1.4 ton digger for driveways, drainage and light groundworks.",
    "price": 9850,
-   "description": "Our biggest and deepest-digging Rippa, for driveways, drainage and light groundworks. It digs down to 1.97 m and reaches 3.5 m, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW, our most powerful Rippa. Two speeds let you work slowly, then cross the site faster.\n\nThe steel tracks stand up to rough ground, and their rubber pads are kinder to paving. Put boards down first on grass or soft ground. The track motors are hidden, which helps protect them from knocks.",
+   "description": "A 1.4 ton digger for driveways, drainage and light groundworks. It digs down to 1.97 m and reaches 3.5 m, so you move the machine less often.\n\nThe three-cylinder Kubota engine gives 10.2 kW. Two speeds let you work slowly, then cross the site faster.\n\nThe steel tracks stand up to rough ground, and their rubber pads are kinder to paving. Put boards down first on grass or soft ground. The track motors are hidden, which helps protect them from knocks.",
    "photos": [
     {
      "src": "img/d-r13-1.webp",
@@ -1424,6 +1428,605 @@
    "specs_note": "Sizes and performance are Rippa’s published figures for the R13. Weight is ready to work, with a driver. Ask us if you need one confirmed for this machine."
   },
   {
+   "slug": "rippa-r15-eco",
+   "section": "diggers",
+   "in_stock": false,
+   "name": "Rippa R15 Eco",
+   "kind": "Mini Excavator",
+   "gist": "For levelling ground, landscaping and garden projects.",
+   "price": null,
+   "description": "A step up from the R13 Pro in weight, for levelling ground and landscaping. It digs down to 1.81 m and reaches 3.27 m.\n\nThe tracks extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady. The engine is a three-cylinder Kubota.",
+   "photos": [
+    {
+     "src": "img/rippa-r15-white.webp",
+     "text": "R15 Eco from the side (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-r15-outdoors.webp",
+     "text": "R15 Eco outdoors (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "983 mm"
+    ],
+    [
+     "Weight",
+     "1,445 kg"
+    ],
+    [
+     "Digs to",
+     "1.81 m"
+    ],
+    [
+     "Reach",
+     "3.27 m"
+    ],
+    [
+     "Reaches up to",
+     "3.05 m"
+    ],
+    [
+     "Tips at",
+     "2.28 m high"
+    ],
+    [
+     "Transport height",
+     "2.36 m"
+    ],
+    [
+     "Transport length",
+     "2,321 mm"
+    ],
+    [
+     "Track width",
+     "Adjusts from 900 to 1,200 mm"
+    ],
+    [
+     "Digging force",
+     "10.4 kN"
+    ],
+    [
+     "Standard bucket",
+     "400 mm wide"
+    ],
+    [
+     "Engine",
+     "Kubota D722, 10.2 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 1.5 and 2.5 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
+     "Fuel tank",
+     "20 litres"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Levelling ground",
+    "Landscaping",
+    "Garden projects"
+   ],
+   "specs_note": "These are Rippa’s published figures for the R15-4 Eco. Rippa makes other versions too. Ask us to confirm them before you order."
+  },
+  {
+   "slug": "rippa-r18-pro",
+   "section": "diggers",
+   "in_stock": false,
+   "name": "Rippa R18 Pro",
+   "kind": "Mini Excavator",
+   "gist": "Digs to 2.63 m, for stumps, roots and deeper trenches.",
+   "price": null,
+   "description": "For clearing stumps and roots, and for deeper trenches. It digs down to 2.63 m and reaches 3.98 m, but is under 1 m wide with its tracks in.\n\nThe tracks extend from 998 to 1,318 mm to keep it steady while you dig.",
+   "photos": [
+    {
+     "src": "img/rippa-r18-white.webp",
+     "text": "R18 Pro from the side (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-r18-outdoors.webp",
+     "text": "R18 Pro outdoors (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "998 mm"
+    ],
+    [
+     "Weight",
+     "1,848 kg"
+    ],
+    [
+     "Digs to",
+     "2.63 m"
+    ],
+    [
+     "Reach",
+     "3.98 m"
+    ],
+    [
+     "Reaches up to",
+     "3.34 m"
+    ],
+    [
+     "Tips at",
+     "2.05 m high"
+    ],
+    [
+     "Transport height",
+     "2.4 m"
+    ],
+    [
+     "Transport length",
+     "2,675 mm"
+    ],
+    [
+     "Track width",
+     "Adjusts from 998 to 1,318 mm"
+    ],
+    [
+     "Digging force",
+     "12.8 kN"
+    ],
+    [
+     "Standard bucket",
+     "400 mm wide"
+    ],
+    [
+     "Engine",
+     "Kubota D902, 11.8 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 1.5 and 2.8 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
+     "Fuel tank",
+     "22 litres"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Stumps and roots",
+    "Deeper trenches",
+    "Land clearing"
+   ],
+   "specs_note": "These are Rippa’s published figures for the R18-5 Pro. Rippa makes other versions too. Ask us to confirm them before you order."
+  },
+  {
+   "slug": "rippa-r22-pro",
+   "section": "diggers",
+   "in_stock": false,
+   "name": "Rippa R22 Pro",
+   "kind": "Mini Excavator",
+   "gist": "A 2.4 ton digger with a closed cab, for farm work.",
+   "price": null,
+   "description": "For farm work and preparing sites, with a closed cab. It digs down to 2.29 m and reaches 4.14 m.\n\nA Kubota engine gives 17.1 kW, and the tracks extend from 1,300 to 1,500 mm.",
+   "photos": [
+    {
+     "src": "img/rippa-r22-white.webp",
+     "text": "R22 Pro with a closed cab (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "1,300 mm"
+    ],
+    [
+     "Weight",
+     "2,439 kg"
+    ],
+    [
+     "Digs to",
+     "2.29 m"
+    ],
+    [
+     "Reach",
+     "4.14 m"
+    ],
+    [
+     "Reaches up to",
+     "3.76 m"
+    ],
+    [
+     "Tips at",
+     "2.5 m high"
+    ],
+    [
+     "Transport height",
+     "2.36 m"
+    ],
+    [
+     "Transport length",
+     "2,824 mm"
+    ],
+    [
+     "Track width",
+     "Adjusts from 1,300 to 1,500 mm"
+    ],
+    [
+     "Digging force",
+     "18.4 kN"
+    ],
+    [
+     "Standard bucket",
+     "450 mm wide"
+    ],
+    [
+     "Engine",
+     "Kubota D1105, 17.1 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 1.5 and 2.8 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
+     "Fuel tank",
+     "28 litres"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Farm work",
+    "Preparing sites",
+    "Regular maintenance"
+   ],
+   "specs_note": "These are Rippa’s published figures for the R22-3 Pro. Ask us to confirm them before you order."
+  },
+  {
+   "slug": "rippa-r32-pro",
+   "section": "diggers",
+   "in_stock": false,
+   "name": "Rippa R32 Pro",
+   "kind": "Mini Excavator",
+   "gist": "A 3.2 ton digger for pools, ponds and light building work.",
+   "price": null,
+   "description": "For digging pools and ponds, and for light building work. It digs down to 2.83 m and reaches 4.83 m.\n\nIt has a closed cab, and a safety valve that stops the boom dropping if a hose bursts.\n\nIt’s too heavy for a car and trailer, so it needs a lorry to move it.",
+   "photos": [
+    {
+     "src": "img/rippa-r32-white.webp",
+     "text": "R32 Pro with a closed cab (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-r32-outdoors.webp",
+     "text": "R32 Pro outdoors (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "1,550 mm"
+    ],
+    [
+     "Weight",
+     "3,219 kg"
+    ],
+    [
+     "Digs to",
+     "2.83 m"
+    ],
+    [
+     "Reach",
+     "4.83 m"
+    ],
+    [
+     "Reaches up to",
+     "4.56 m"
+    ],
+    [
+     "Tips at",
+     "3.18 m high"
+    ],
+    [
+     "Transport height",
+     "2.37 m"
+    ],
+    [
+     "Transport length",
+     "2,921 mm"
+    ],
+    [
+     "Digging force",
+     "27 kN"
+    ],
+    [
+     "Standard bucket",
+     "400 mm wide"
+    ],
+    [
+     "Engine",
+     "Kubota V1505, 17.1 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 1.8 and 2.8 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
+     "Fuel tank",
+     "45 litres"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Pools and ponds",
+    "Light building work",
+    "Larger gardens"
+   ],
+   "specs_note": "These are Rippa’s published figures for the R32-4 Pro. Rippa makes other versions too. Ask us to confirm them before you order."
+  },
+  {
+   "slug": "rippa-r57-pro",
+   "section": "small",
+   "in_stock": false,
+   "name": "Rippa R57 Pro",
+   "kind": "Small Excavator",
+   "gist": "A 5.8 ton digger for foundations and longer days on site.",
+   "price": null,
+   "description": "For small foundations and regular site work. It digs down to 3.79 m and reaches 6.16 m, with a closed cab and a 35.5 kW Kubota engine.\n\nIt’s too heavy for a car and trailer, so it needs a lorry to move it.",
+   "photos": [
+    {
+     "src": "img/rippa-r57-white.webp",
+     "text": "R57 Pro with a closed cab (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "1,885 mm"
+    ],
+    [
+     "Weight",
+     "5,775 kg"
+    ],
+    [
+     "Digs to",
+     "3.79 m"
+    ],
+    [
+     "Reach",
+     "6.16 m"
+    ],
+    [
+     "Reaches up to",
+     "5.81 m"
+    ],
+    [
+     "Tips at",
+     "4.08 m high"
+    ],
+    [
+     "Transport height",
+     "2.5 m"
+    ],
+    [
+     "Transport length",
+     "4,715 mm"
+    ],
+    [
+     "Digging force",
+     "32 kN"
+    ],
+    [
+     "Standard bucket",
+     "600 mm wide"
+    ],
+    [
+     "Engine",
+     "Kubota V2607, 35.5 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 2.4 and 3.8 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 35%"
+    ],
+    [
+     "Fuel tank",
+     "115 litres"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Small foundations",
+    "Site work",
+    "Hire fleets"
+   ],
+   "specs_note": "These are Rippa’s published figures for the R57-1. Rippa makes other versions too. Ask us to confirm them before you order."
+  },
+  {
+   "slug": "rippa-r65-pro",
+   "section": "small",
+   "in_stock": false,
+   "name": "Rippa R65 Pro",
+   "kind": "Small Excavator",
+   "gist": "A 6.6 ton digger for utility trenches up to 4.1 m deep.",
+   "price": null,
+   "description": "For utility trenches and heavier site work. It digs down to 4.1 m and reaches 6.43 m, the deepest digger in the range.\n\nThe cab has heating, cooling and an adjustable suspension seat.\n\nIt’s too heavy for a car and trailer, so it needs a lorry to move it.",
+   "photos": [
+    {
+     "src": "img/rippa-r65-white.webp",
+     "text": "R65 Pro with a closed cab (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-r65-outdoors.webp",
+     "text": "R65 Pro outdoors (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "1,895 mm"
+    ],
+    [
+     "Weight",
+     "6,560 kg"
+    ],
+    [
+     "Digs to",
+     "4.1 m"
+    ],
+    [
+     "Reach",
+     "6.43 m"
+    ],
+    [
+     "Reaches up to",
+     "5.08 m"
+    ],
+    [
+     "Tips at",
+     "3.2 m high"
+    ],
+    [
+     "Transport height",
+     "2.56 m"
+    ],
+    [
+     "Transport length",
+     "4,380 mm"
+    ],
+    [
+     "Digging force",
+     "32 kN"
+    ],
+    [
+     "Standard bucket",
+     "600 mm wide"
+    ],
+    [
+     "Engine",
+     "Kubota V2607, 35 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 2.4 and 3.8 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
+     "Fuel tank",
+     "40 litres"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Utility trenches",
+    "Small foundations",
+    "Heavier site work"
+   ],
+   "specs_note": "These are Rippa’s published figures for the R65. Ask us to confirm them before you order."
+  },
+  {
+   "slug": "rippa-r82-pro",
+   "section": "small",
+   "in_stock": false,
+   "name": "Rippa R82 Pro",
+   "kind": "Small Excavator",
+   "gist": "An 8.3 ton digger for moving a lot of earth.",
+   "price": null,
+   "description": "The biggest in the range, for moving a lot of earth. It digs down to 4.02 m and reaches 6.7 m, with an 800 mm bucket.\n\nThe cab has heating, cooling and an adjustable suspension seat.\n\nIt’s too heavy for a car and trailer, so it needs a lorry to move it.",
+   "photos": [
+    {
+     "src": "img/rippa-r82-white.webp",
+     "text": "R82 Pro with a closed cab (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-r82-outdoors.webp",
+     "text": "R82 Pro outdoors (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "2,242 mm"
+    ],
+    [
+     "Weight",
+     "8,275 kg"
+    ],
+    [
+     "Digs to",
+     "4.02 m"
+    ],
+    [
+     "Reach",
+     "6.7 m"
+    ],
+    [
+     "Reaches up to",
+     "6.38 m"
+    ],
+    [
+     "Tips at",
+     "4.39 m high"
+    ],
+    [
+     "Transport height",
+     "2.66 m"
+    ],
+    [
+     "Transport length",
+     "6,146 mm"
+    ],
+    [
+     "Digging force",
+     "55 kN"
+    ],
+    [
+     "Standard bucket",
+     "800 mm wide"
+    ],
+    [
+     "Engine",
+     "Yanmar 4TNV94L, 36.2 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 2.2 and 3.4 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 35%"
+    ],
+    [
+     "Fuel tank",
+     "115 litres"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Moving a lot of earth",
+    "Foundations",
+    "Larger sites"
+   ],
+   "specs_note": "These are Rippa’s published figures for the R82-1 with the Yanmar 4TNV94L engine. Rippa makes other versions too. Ask us to confirm them before you order."
+  },
+  {
    "slug": "dozer-r480",
    "section": "loaders",
    "in_stock": true,
@@ -1431,7 +2034,7 @@
    "kind": "Skid Steer Loader",
    "gist": "Carries 450 kg of soil or rubble at a time.",
    "price": 3500,
-   "description": "The bigger of the two. It has a twin-cylinder engine, electric start and a triple-stage hydraulic pump, and four attachments are available for it. Late 2024 model.",
+   "description": "The bigger of our two Huawai loaders. It has a twin-cylinder engine, electric start and a triple-stage hydraulic pump, and four attachments are available for it. Late 2024 model.",
    "photos": [
     {
      "src": "img/r480.webp",
@@ -1566,6 +2169,427 @@
      "Rubber"
     ]
    ]
+  },
+  {
+   "slug": "rippa-rs03",
+   "section": "loaders",
+   "in_stock": false,
+   "name": "Rippa RS03",
+   "kind": "Skid Steer Loader",
+   "gist": "A small stand-on loader for gardens and tight sites.",
+   "price": null,
+   "description": "For light loading in gardens and tight spaces. It carries 102 kg at a time and runs on rubber tracks.\n\nRippa also makes it with a Kubota diesel or a Runtong petrol engine, which carry 122 kg.",
+   "photos": [
+    {
+     "src": "img/rippa-rs03-white.webp",
+     "text": "Blue RS03 with a black bucket and rubber tracks (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-rs03-outdoors.webp",
+     "text": "RS03 outdoors on bare ground (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "102 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "1.55 m"
+    ],
+    [
+     "Operating weight",
+     "639 kg"
+    ],
+    [
+     "Width",
+     "1,150 mm"
+    ],
+    [
+     "Maximum power",
+     "8.4 kW"
+    ],
+    [
+     "Engine",
+     "Briggs & Stratton S-XR2100"
+    ],
+    [
+     "Hydraulics",
+     "Gear pump"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Gardens",
+    "Tight spaces",
+    "Light loading"
+   ],
+   "specs_note": "These are Rippa’s published figures for the version with the Briggs & Stratton engine. Please confirm them with us before you order."
+  },
+  {
+   "slug": "rippa-rs04",
+   "section": "loaders",
+   "in_stock": false,
+   "name": "Rippa RS04",
+   "kind": "Skid Steer Loader",
+   "gist": "A compact diesel loader, carrying 175 kg at a time.",
+   "price": null,
+   "description": "For landscaping and small building jobs. It carries 175 kg at a time and has a Kubota diesel engine.\n\nRippa also makes versions that carry 240 kg.",
+   "photos": [
+    {
+     "src": "img/rippa-rs04-white.webp",
+     "text": "Blue and grey RS04 with a black bucket and rubber tracks (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "175 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "1.55 m"
+    ],
+    [
+     "Operating weight",
+     "930 kg"
+    ],
+    [
+     "Width",
+     "1,150 mm"
+    ],
+    [
+     "Maximum power",
+     "8.2 kW"
+    ],
+    [
+     "Engine",
+     "Kubota Z482 diesel"
+    ],
+    [
+     "Hydraulics",
+     "Gear pump"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Landscaping",
+    "Small building jobs"
+   ],
+   "specs_note": "These are Rippa’s published figures for the 175 kg version, except the weight, width and unloading height, which are for the 240 kg version. Please confirm them with us before you order."
+  },
+  {
+   "slug": "rippa-rs05",
+   "section": "loaders",
+   "in_stock": false,
+   "name": "Rippa RS05",
+   "kind": "Skid Steer Loader",
+   "gist": "A mid-sized loader, carrying 320 kg at a time.",
+   "price": null,
+   "description": "For moving soil and materials, and for running attachments such as an auger. It carries 320 kg at a time and has a Kubota diesel engine.",
+   "photos": [
+    {
+     "src": "img/rippa-rs05-outdoors.webp",
+     "text": "Blue and black RS05 with its bucket lowered (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-rs05-auger.webp",
+     "text": "RS05 drilling a hole in a garden with an auger (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "320 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "1.54 m"
+    ],
+    [
+     "Operating weight",
+     "1,060 kg"
+    ],
+    [
+     "Width",
+     "1,150 mm"
+    ],
+    [
+     "Maximum power",
+     "11.8 kW"
+    ],
+    [
+     "Engine",
+     "Kubota D902 diesel"
+    ],
+    [
+     "Hydraulics",
+     "Load sensing"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Moving soil",
+    "Drilling post holes",
+    "Landscaping"
+   ],
+   "specs_note": "These are Rippa’s published figures. The bucket is 980 mm wide. Please confirm them with us before you order."
+  },
+  {
+   "slug": "rippa-rs06",
+   "section": "loaders",
+   "in_stock": false,
+   "name": "Rippa RS06",
+   "kind": "Skid Steer Loader",
+   "gist": "More power for heavier attachments, carrying 325 kg.",
+   "price": null,
+   "description": "For heavier landscaping and groundwork. It carries 325 kg at a time, with a 17.1 kW Kubota diesel engine and a wide range of attachments made for it.",
+   "photos": [
+    {
+     "src": "img/rippa-rs06-white.webp",
+     "text": "Blue and grey RS06 with a black bucket and rubber tracks (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "325 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "1.55 m"
+    ],
+    [
+     "Operating weight",
+     "About 1,500 kg"
+    ],
+    [
+     "Width",
+     "1,150 mm"
+    ],
+    [
+     "Maximum power",
+     "17.1 kW"
+    ],
+    [
+     "Engine",
+     "Kubota D1105 diesel"
+    ],
+    [
+     "Hydraulics",
+     "Plunger pump, load sensing"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Groundwork",
+    "Landscaping",
+    "Running attachments"
+   ],
+   "specs_note": "These are Rippa’s published figures for the 325 kg version, except the weight, width and unloading height, which are for similar versions. Rippa lists them at 1,475 kg and 1,505 kg. Please confirm with us before you order."
+  },
+  {
+   "slug": "rippa-rs07",
+   "section": "loaders",
+   "in_stock": false,
+   "name": "Rippa RS07",
+   "kind": "Skid Steer Loader",
+   "gist": "A sit-in loader with a cab, carrying 300 kg at a time.",
+   "price": null,
+   "description": "For longer days, with a seat and a closed cab. It carries 300 kg at a time and has a 17.1 kW Kubota diesel engine.\n\nRippa shows it on tracks and on wheels, so tell us which you’d like.",
+   "photos": [
+    {
+     "src": "img/rippa-rs07-white.webp",
+     "text": "Blue and grey RS07 with a cab, black bucket and rubber tracks (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-rs07-outdoors.webp",
+     "text": "RS07 outdoors, on wheels instead of tracks (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "300 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "1.73 m"
+    ],
+    [
+     "Operating weight",
+     "1,386 kg"
+    ],
+    [
+     "Width",
+     "1,100 mm"
+    ],
+    [
+     "Maximum power",
+     "17.1 kW"
+    ],
+    [
+     "Engine",
+     "Kubota D1105 diesel"
+    ],
+    [
+     "Hydraulics",
+     "Closed pump"
+    ],
+    [
+     "Tracks",
+     "Rubber, or wheels"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Longer days",
+    "Site work",
+    "Yards"
+   ],
+   "specs_note": "These are Rippa’s published figures. Please confirm them with us before you order."
+  },
+  {
+   "slug": "rippa-rs10",
+   "section": "loaders",
+   "in_stock": false,
+   "name": "Rippa RS10",
+   "kind": "Skid Steer Loader",
+   "gist": "A wheeled loader with a cab, for yards and hard ground.",
+   "price": null,
+   "description": "For yards, farms and clearing snow. It runs on four wheels instead of tracks, and has a cab and a 35.5 kW Kubota diesel engine.",
+   "photos": [
+    {
+     "src": "img/rippa-rs10-white.webp",
+     "text": "Blue RS10 with a cab, four wheels and a blue bucket (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-rs10-snow.webp",
+     "text": "RS10 clearing snow from a road (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "500 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "2.43 m"
+    ],
+    [
+     "Operating weight",
+     "3,025 kg"
+    ],
+    [
+     "Width",
+     "Ask us"
+    ],
+    [
+     "Maximum power",
+     "35.5 kW"
+    ],
+    [
+     "Engine",
+     "Kubota V2607 diesel"
+    ],
+    [
+     "Hydraulics",
+     "Gear pump"
+    ],
+    [
+     "Wheels",
+     "Four"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Yards and farms",
+    "Hard ground",
+    "Clearing snow"
+   ],
+   "specs_note": "These are Rippa’s published figures. Rippa doesn’t publish the width, so ask us for it, and to confirm the rest, before you order."
+  },
+  {
+   "slug": "rippa-rs20",
+   "section": "loaders",
+   "in_stock": false,
+   "name": "Rippa RS20",
+   "kind": "Skid Steer Loader",
+   "gist": "The biggest loader in the range, carrying 1,050 kg.",
+   "price": null,
+   "description": "For heavy loading on larger sites. It carries 1,050 kg at a time, with a closed cab, rubber tracks and a 35.5 kW Kubota diesel engine.",
+   "photos": [
+    {
+     "src": "img/rippa-rs20-white.webp",
+     "text": "Blue and black RS20 with a closed cab, black bucket and rubber tracks (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-rs20-outdoors.webp",
+     "text": "RS20 loading soil (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Bucket load",
+     "1,050 kg"
+    ],
+    [
+     "Maximum unloading height",
+     "2.25 m"
+    ],
+    [
+     "Operating weight",
+     "4,064 kg"
+    ],
+    [
+     "Width",
+     "1,850 mm"
+    ],
+    [
+     "Maximum power",
+     "35.5 kW"
+    ],
+    [
+     "Engine",
+     "Kubota V2607 diesel"
+    ],
+    [
+     "Hydraulics",
+     "Twin closed pumps, load sensing"
+    ],
+    [
+     "Top speed",
+     "9 km/h"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Larger sites",
+    "Heavy loading"
+   ],
+   "specs_note": "These are Rippa’s published figures. Please confirm them with us before you order."
   },
   {
    "slug": "titan-504",
