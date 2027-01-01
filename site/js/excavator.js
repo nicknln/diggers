@@ -101,12 +101,12 @@ if (o.body === 'rippa' || o.body === 'huawai18') {
   }
 }
 if (o.body === 'cab') { // a closed cab, with the engine behind it and a cover down the right-hand side
-  const c = o.cab, W2 = o.wide ?? 0.66, big = c.big, [x0, x1] = c.x, [z0, z1] = c.z, y0 = 1.0, y1 = c.y, H = c.hood, FRAME = mat('#25292e', 0.38, { clearcoat: 0.6, clearcoatRoughness: 0.15 }), SHELL = c.grey ? GREY : FRAME, COVER = mat('#16191c', 0.3, { clearcoat: 0.7, clearcoatRoughness: 0.15 });
+  const c = o.cab, W2 = o.wide ?? 0.66, big = c.big, [x0, x1] = c.x, [z0, z1] = c.z, y0 = 1.0, y1 = c.y, H = c.hood, FRAME = mat('#25292e', 0.38, { clearcoat: 0.6, clearcoatRoughness: 0.15 }), SHELL = c.grey ? GREY : FRAME, FLAT = mat('#1d2125', 0.8), COVER = mat('#16191c', 0.3, { clearcoat: 0.7, clearcoatRoughness: 0.15 });
   const PANE = mat('#9fb4bd', 0.04, { clean: true, transparent: true, opacity: 0.2, depthWrite: false, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, side: THREE.DoubleSide });
   const pane = (q) => { q.castShadow = false; q.renderOrder = 3; return q; };
   plan(tail(-1.1, 0.72, W2, 0.34), 0.31, c.skirt ? B : c.grey ? GREY : BLACK, upper, 0.69, 0.035); box(1.3, 0.06, 0.8, K, upper, -0.1, 0.665);
   plan(tail(-1.07, x0 - 0.02, W2 - 0.03, 0.32), H - 1.0, B, upper, 1.0, c.soft ?? 0.08); // engine cover
-  plan(poly([[x0 - 0.05, z1 + 0.02], [0.62, z1 + 0.02], [0.66, W2 - 0.1], [0.56, W2 - 0.03], [x0 - 0.05, W2 - 0.03]].map(([x, z]) => [x, -z])), 0.1, c.grey ? GREY : BLACK, upper, 0.98, 0.02);
+  plan(poly([[x0 - 0.05, z1 + 0.02], [0.62, z1 + 0.02], [0.66, W2 - 0.1], [0.56, W2 - 0.03], [x0 - 0.05, W2 - 0.03]].map(([x, z]) => [x, -z])), 0.1, c.grey ? GREY : FLAT, upper, 0.98, 0.02);
   { // the cover beside the cab slopes down to the front
     const end = c.side ?? 0.3, deep = W2 - 0.03 - z1 - 0.02, mid = (W2 - 0.03 + z1 + 0.02) / 2;
     round(poly([[x0 - 0.12, 1.0], [end, 1.0], [end + 0.03, 1.08], [end - 0.06, 1.16, x0 + 0.28, H - 0.06], [x0 + 0.12, H, x0 - 0.12, H]]), deep, c.box && !c.blue ? (c.grey ? GREY : BLACK) : B, upper, mid, c.blue ? 0.09 : 0.045);
@@ -116,6 +116,11 @@ if (o.body === 'cab') { // a closed cab, with the engine behind it and a cover d
   for (const s of [-1, 1]) for (const [x, y] of [[0.62, 0.78], [0.62, 0.92], [-0.1, 0.76], [-0.84, 0.76]]) cyl(0.014, 0.014, S, upper, x, y, s * (W2 + 0.001), 6);
   { const q = print(0.52, 0.12, words('RIPPA', '#eef2f6', 0.84), upper); q.position.set(-1.1585, 0.86, 0); q.rotation.y = -Math.PI / 2; }
   for (let i = 0; i < 5; i++) box(0.02, 0.014, 0.5, DARK, upper, -1.115, 1.07 + i * 0.035, 0, 0.003);
+  // panel joins, hinges, latches, lamps, tie-downs and labels
+  for (const s of [-1, 1]) { const z = s * (W2 - 0.0295), h = H - 1.1; box(0.006, h, 0.004, DARK, upper, -0.585, 1.02 + h / 2, z, 0).castShadow = false; for (const y of [1.06, H - 0.12]) cyl(0.014, 0.06, S, upper, -0.572, y, z, 14).rotation.x = 0; box(0.075, 0.03, 0.014, K, upper, -0.9, 1.05, s * (W2 - 0.08), 0.005).rotation.y = s * 0.35;
+    const a = s * 0.42, x = -1.082; box(0.022, 0.085, 0.15, K, upper, x, 0.87, a, 0.006).rotation.y = s * 0.3; box(0.022, 0.03, 0.13, RED, upper, x - 0.007, 0.89, a, 0.003).rotation.y = s * 0.3; box(0.022, 0.026, 0.13, AMBER, upper, x - 0.007, 0.852, a, 0.003).rotation.y = s * 0.3;
+    const g = add(new THREE.TorusGeometry(0.03, 0.009, 10, 24), S, upper, 0.5, 0.75, s * (W2 + 0.012)); g.rotation.y = 0.3; box(0.3, 0.02, 0.002, DARK, upper, 0.1, 0.945, s * (W2 + 0.0005), 0).castShadow = false; }
+  onSide(print(0.1, 0.066, tag, upper), 0.34, 0.86, W2 + 0.0015, 1); onSide(print(0.1, 0.066, plate, upper), 0.34, 0.86, W2 + 0.0015, -1); onSide(print(0.075, 0.088, danger, upper), 0.5, 0.87, W2 + 0.0015, -1);
   if (c.cap) { cyl(0.045, 0.12, K, upper, -0.72, H + 0.05, W2 - 0.24, 24).rotation.x = 0; cyl(0.075, 0.05, K, upper, -0.72, H + 0.12, W2 - 0.24, 28).rotation.x = 0; cyl(0.05, 0.03, S, upper, -0.72, H + 0.15, W2 - 0.24, 24).rotation.x = 0; } // air intake
   // the cab: two side frames with windows, glass front and back, and a roof
   const tall = y1 - y0, waist = y0 + tall * (big ? 0.36 : 0.42), lean = c.lean ?? 0.12, wide = z1 - z0, mid = (z0 + z1) / 2, f = (y) => x1 - Math.max(0, (y - waist) / (y1 - waist)) * lean, b = (y) => x0 + Math.max(0, (y - waist) / (y1 - waist)) * 0.05, t = 0.055;
@@ -128,7 +133,10 @@ if (o.body === 'cab') { // a closed cab, with the engine behind it and a cover d
   pane(sheet(x1 - 0.02, y0 + 0.14, x1 - 0.02, waist, PANE, 0.01)); pane(sheet(x1 - 0.02, waist, f(y1 - 0.08) - 0.02, y1 - 0.08, PANE, 0.01)); pane(sheet(b(waist) + 0.02, waist + 0.02, b(y1) + 0.02, y1 - 0.1, PANE, 0.01));
   for (const [x, y, h] of [[x1 - 0.025, y0 + 0.07, 0.14], [x1 - 0.025, waist, 0.035], [f(y1 - 0.06) - 0.03, y1 - 0.06, 0.07], [b(y1) + 0.03, y1 - 0.06, 0.07]]) box(0.045, h, wide - 0.05, SHELL, upper, x, y, mid, 0.008);
   box(0.04, waist - y0, wide - 0.05, SHELL, upper, x0 + 0.02, (waist + y0) / 2, mid, 0.008); box(x1 - x0, 0.04, wide - 0.04, K, upper, (x0 + x1) / 2, y0 + 0.02, mid, 0.008);
-  plan(poly([[x0 + 0.05, z0 - 0.015], [f(y1) - 0.06, z0 - 0.015], [f(y1) + 0.03, z0 - 0.01, f(y1) + 0.035, z0 + 0.1], [f(y1) + 0.035, z1 - 0.1], [f(y1) + 0.03, z1 + 0.01, f(y1) - 0.06, z1 + 0.015], [x0 + 0.05, z1 + 0.015], [x0 - 0.005, z1 + 0.01, x0, z1 - 0.1], [x0, z0 + 0.1], [x0 - 0.005, z0 - 0.01, x0 + 0.05, z0 - 0.015]].map(([x, z]) => [x, -z])), 0.07, c.grey ? GREY : FRAME, upper, y1 - 0.02, 0.022);
+  plan(poly([[x0 + 0.05, z0 - 0.015], [f(y1) - 0.06, z0 - 0.015], [f(y1) + 0.03, z0 - 0.01, f(y1) + 0.035, z0 + 0.1], [f(y1) + 0.035, z1 - 0.1], [f(y1) + 0.03, z1 + 0.01, f(y1) - 0.06, z1 + 0.015], [x0 + 0.05, z1 + 0.015], [x0 - 0.005, z1 + 0.01, x0, z1 - 0.1], [x0, z0 + 0.1], [x0 - 0.005, z0 - 0.01, x0 + 0.05, z0 - 0.015]].map(([x, z]) => [x, -z])), 0.07, c.grey ? GREY : FLAT, upper, y1 - 0.02, 0.022);
+  { const z = z0 - 0.008, hx = x0 + 0.27; for (const y of [y0 + 0.2, waist + 0.14]) { cyl(0.016, 0.075, S, upper, x1 - 0.025, y, z, 14).rotation.x = 0; box(0.06, 0.05, 0.01, K, upper, x1 - 0.06, y, z + 0.004, 0.003); } box(0.11, 0.05, 0.014, K, upper, hx, waist - 0.06, z, 0.006); box(0.085, 0.014, 0.02, S, upper, hx, waist - 0.055, z - 0.01, 0.004); cyl(0.009, 0.03, S, upper, hx + 0.045, waist - 0.085, z, 14); // door hinges, handle and lock
+    const sq = box(0.3, 0.022, wide * 0.5, K, upper, (x0 + x1) / 2 - 0.04, y1 + 0.056, mid, 0.008); sq.castShadow = false; box(0.26, 0.022, wide * 0.5 - 0.04, mat('#10161a', 0.1, { clearcoat: 1, clearcoatRoughness: 0.04 }), upper, (x0 + x1) / 2 - 0.04, y1 + 0.059, mid, 0.006); // roof window
+    box(0.2, 0.02, 0.1, K, upper, x1 - 0.14, 0.72, z0 - 0.06, 0.004); for (let i = 0; i < 4; i++) box(0.012, 0.006, 0.09, S, upper, x1 - 0.2 + i * 0.04, 0.732, z0 - 0.06, 0.001); } // step
   // inside: levers and screen. Outside: lamps, beacon, wiper, handles and mirror
   for (const z of [-0.07, 0.07]) { boot(upper, x1 - 0.2, y0 + 0.04, mid + z, 0.04, 0.07); tube([V(x1 - 0.2, y0 + 0.1, mid + z), V(x1 - 0.2, y0 + 0.28, mid + z), V(x1 - 0.24, waist + 0.08, mid + z)], 0.012, K, upper); }
   { const q = box(0.03, 0.15, 0.2, K, upper, x1 - 0.12, waist + 0.1, z1 - 0.17, 0.01); q.rotation.z = 0.2; box(0.012, 0.12, 0.17, mat('#27527d', 0.2, { clean: true, emissive: '#27527d', emissiveIntensity: 0.35 }), upper, x1 - 0.138, waist + 0.1, z1 - 0.17, 0.002).rotation.z = 0.2; }

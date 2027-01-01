@@ -93,7 +93,7 @@ MOVES = {  # what each 3D model can do: movement, button to start it, button to 
     "rockbucket": [],
     "titan25": [("lift", "Lift forks", "Lower forks", 3, ""), ("tilt", "Tilt back", "Tilt level", 1.3, "")],
     "dumper": [("lift", "Lift skip", "Lower skip", 2.6, ""), ("tip", "Tip skip", "Level skip", 2, "")],
-    "generator": [("door", "Open panel", "Close panel", 1.8, "-52"), ("on", "Turn key on", "Turn key off", 1.2, "-62")],
+    "generator": [("sides", "Open doors", "Close doors", 2.4, "12"), ("door", "Open panel", "Close panel", 1.8, "-52"), ("on", "Turn key on", "Turn key off", 1.2, "-62")],
 }
 RIPPA = "https://static.rippa.com/wp-content/uploads/"
 BROCHURES = {  # the maker's own files, opened from the maker's site: words on the link, kind of file, address
@@ -572,7 +572,7 @@ class Site:
         every, maker = all_photos(m), m.get("maker_photos") or []
         strip = "".join(f'<li><a href="{e(p["src"])}">{e(p["text"])}</a></li>' for p in every)
         theirs = "".join(f'<li><button type="button" aria-pressed="false" data-n="{len(photos) + i}"><img src="{e(p["src"])}" alt="{e(p["text"])}"{LAZY}></button></li>' for i, p in enumerate(maker))
-        theirs = f'<p class="maker" id="maker">{e(name.split()[0])}’s own pictures</p><ul class="six theirs" aria-labelledby="maker">{theirs}</ul>' if maker else ""
+        theirs = f'<p class="credit" id="maker">Pictures: {e(name.split()[0])}</p><ul class="six theirs" aria-labelledby="maker">{theirs}</ul>' if maker else ""
         credit = '<p class="credit">Pictures: Rippa</p>' if any("Rippa’s picture" in p["text"] for p in every) and not maker else ""  # say whose photos they are
         shots = f'''<div class="shots"><div class="big"><img id="shot" src="{e(photos[0]["src"])}" alt="{e(photos[0]["text"])}"><button class="btn line" id="open" type="button">{f"See all {len(every)} photos" if len(every) > 1 else "See the photo larger"}</button></div><ul aria-label="Photos"{"" if len(photos) > 1 else " hidden"}>{thumbs}</ul>{theirs}{credit}</div>{self.viewer(name + " photos", "", strip)}''' if photos else "<p>Photos to follow.</p>"
         cost = self.cost(m)
