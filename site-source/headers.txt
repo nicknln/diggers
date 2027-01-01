@@ -1,0 +1,25 @@
+# Made by site-source/build.py from site-source/headers.txt. Change that file, not this one.
+# Cloudflare reads this to decide what it sends along with each page and file.
+
+# Security: only this website's own scripts and pictures can run, and other websites can't put it inside theirs.
+# If you add an outside service later, such as Google Analytics or a map, its address has to be allowed here.
+/*
+  Content-Security-Policy: default-src 'self'; script-src 'self' SCRIPTS; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'
+  X-Content-Type-Options: nosniff
+  X-Frame-Options: SAMEORIGIN
+  Referrer-Policy: strict-origin-when-cross-origin
+  Permissions-Policy: camera=(), microphone=(), geolocation=(), payment=()
+  Strict-Transport-Security: max-age=31536000
+
+# Browsers keep these between visits. Pages, styles and scripts are still checked every time, so changes show straight away.
+# A picture saved over an old one with the same name can take a week to change for people who have seen it. Use a new name to avoid that.
+/img/*
+  Cache-Control: public, max-age=604800, stale-while-revalidate=2592000
+/fonts/*
+  Cache-Control: public, max-age=31536000
+/js/vendor/*
+  Cache-Control: public, max-age=31536000
+
+# Keep the workers.dev test address out of search results. The real web address isn't affected.
+https://:worker.:subdomain.workers.dev/*
+  X-Robots-Tag: noindex

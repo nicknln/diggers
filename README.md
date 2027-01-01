@@ -20,6 +20,8 @@ The website for Mini Diggers For Sale (SEBMM Limited).
 
 It needs Python 3 and nothing else. Photos live in `site/img/`, so don't delete that folder. Change scripts and styles in `site-source/`, not in `site/`, because the build copies over them.
 
+`site/img/sizes/` holds smaller copies of the pictures for phones, and `site/img/share-*.jpg` the pictures shown when a page is shared. A new photo works without them, but loads slower on phones. Security and storage rules are in `site-source/headers.txt`.
+
 ## See it on your computer
 
     python3 serve.py

@@ -4,7 +4,7 @@ import { turntable } from './turn.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
 import { createStage } from './machine-kit.js';
-import { details, words, plate } from './labels.js';
+import { details, words, plate, engrave } from './labels.js';
 
 // Seconds for one load
 
@@ -17,7 +17,7 @@ const P = mat('#f7c600', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.18 }), BL
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
 
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-30);
-const root = new THREE.Group(); ground.add(root);
+const root = new THREE.Group(); ground.add(root); engrave(root, 0.56, -0.08, 0.17, 0.525, { steel: true });
 floor(); patch(root, 0, -0.003, 0, 2.1, 1.5, 0.5, 0.4);
 
 // ---- Tracks: a belt round a low front idler, a rear roller and a raised drive sprocket

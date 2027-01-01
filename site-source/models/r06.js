@@ -5,7 +5,7 @@ import { digging } from './dig.js';
 import { working } from './turn.js';
 import { real } from './real.js';
 import { sky } from './sky.js';
-import { details, danger, words, plate, fuel } from './labels.js';
+import { details, danger, words, plate, fuel, engrave } from './labels.js';
 const still = matchMedia('(prefers-reduced-motion: reduce)'); // one jump instead of a movement, so the shading is redone in full
 
 const VIEW = { x: 0.82, y: 1.24, reach: 2.18 }; // what the camera looks at, and how far the machine sticks out from there
@@ -55,7 +55,7 @@ for (const z of [-0.52, 0.52]) { const o = box(0.02, 0.05, 0.13, T, mover, 1.256
 for (const z of [-0.24, 0.24]) ext(poly([[1.1, 0.1], [1.2, 0.08], [1.2, 0.42], [1.17, 0.42]]), 0.025, IRON, mover, z, 0.005);
 
 // ---- Upper body: deck, side skirts and silver stripe
-const upper = new THREE.Group(); mover.add(upper);
+const upper = new THREE.Group(); mover.add(upper); engrave(upper, 0.42, -0.41, 1.385, 0.6);
 box(1.7, 0.1, 1.0, IRON, upper, -0.12, 0.68);
 const skirt = poly([[-0.98, 0.7], [0.68, 0.7], [0.75, 0.76], [0.75, 0.99], [-0.98, 0.99]]);
 round(skirt, 1.14, B, upper, 0, 0.045);

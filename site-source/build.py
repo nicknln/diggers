@@ -1,5 +1,8 @@
 """Builds the website into site/ from content.json. Change the words, prices or machines there, then run: python3 site-source/build.py"""
+import base64
+import hashlib
 import json
+import re
 import shutil
 import sys
 from pathlib import Path
@@ -8,6 +11,7 @@ sys.dont_write_bytecode = True
 HERE = Path(__file__).resolve().parent
 OUT = HERE.parent / "site"
 from pages import SPINS, Site  # noqa: E402
+from pictures import fit  # noqa: E402
 
 data = json.loads((HERE / "content.json").read_text())
 details = data["details"]
@@ -40,6 +44,10 @@ pages = site.pages()
 for old in OUT.glob("*.html"):
     old.unlink()
 for name, page in pages.items():
-    (OUT / name).write_text(page)
+    (OUT / name).write_text(fit(page))
+# The only script allowed inside a page is the import map, recognised by its fingerprint
+inline = {s for page in pages.values() for s in re.findall(r'<script type="importmap">(.*?)</script>', page, re.S)}
+prints = " ".join(f"'sha256-{base64.b64encode(hashlib.sha256(s.encode()).digest()).decode()}'" for s in sorted(inline))
+(OUT / "_headers").write_text((HERE / "headers.txt").read_text().replace("SCRIPTS", prints))
 (OUT / "sitemap.xml").write_text(site.sitemap())
 print(len(pages), "pages written to site/")

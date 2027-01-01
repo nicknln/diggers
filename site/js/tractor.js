@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
-import { details, words } from './labels.js';
+import { details, words, engrave } from './labels.js';
 
 // Seconds to cover one length of the field
 export const SECONDS = 9;
@@ -49,7 +49,7 @@ if (worked) wheels.forEach(({ g }) => muddy(g, RUB, 0.52));
 const steered = [wheels[1].hub, wheels[3].hub];
 
 // ---- Chassis, axles and engine
-const body = new THREE.Group(); root.add(body);
+const body = new THREE.Group(); root.add(body); engrave(body, 0.42, 0.62, 1.2, 0.3165, { tilt: -0.035, yaw: -0.04 });
 ext(poly([[-1.22, 0.46], [-1.22, 0.92], [-0.5, 0.92], [-0.42, 0.78], [0.2, 0.78], [0.2, 0.42], [-0.45, 0.42], [-0.6, 0.36], [-1.05, 0.36]]), 0.42, K, body);
 cyl(0.13, 0.9, K, body, RX, RR); cyl(0.17, 0.5, K, body, RX, RR);
 ext(poly([[0.15, 0.46], [0.15, 1.12], [1.12, 1.12], [1.12, 0.62], [0.95, 0.46]]), 0.34, IRON, body);

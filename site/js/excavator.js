@@ -3,7 +3,7 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { digging } from './dig.js';
-import { details, danger, tag, words, grille, fuel, plate, badged } from './labels.js';
+import { details, danger, tag, words, grille, fuel, plate, badged, engrave } from './labels.js';
 
 function excavator(canvas, o) {
 const stage = createStage(canvas);
@@ -59,6 +59,7 @@ for (const z of [-0.24, 0.24]) ext(poly([[1.1, 0.1], [1.2, 0.08], [1.2, 0.42], [
 
 // ---- Upper body
 const upper = new THREE.Group(); mover.add(upper);
+if (o.body === 'huawai10') engrave(upper, 0.44, -0.62, 0.9, 0.475); else if (o.body === 'huawai18') engrave(upper, 0.72, -0.1, 0.83, 0.58, { steel: true }); else engrave(upper, 0.7, -0.33, 0.86, 0.6, { steel: true });
 const tail = (x0, x1, w, r) => poly([[x1, -w], [x1, w], [x0 + r, w], [x0, w, x0 - 0.02, w * 0.45], [x0 - 0.05, 0, x0 - 0.02, -w * 0.45], [x0, -w, x0 + r, -w]]); // seen from above, with a rounded back
 const label = (x, y, z, s, w = 0.09, h = 0.09, m = STICK) => { box(w, h, 0.005, m, upper, x, y, s * z, 0.001); if (m === STICK) { box(w * 0.55, h * 0.12, 0.006, T, upper, x, y - h * 0.25, s * z, 0.0005); box(w * 0.38, h * 0.38, 0.0065, T, upper, x, y + h * 0.12, s * z, 0.0005).rotation.z = 0.785; } };
 const deckMat = (x0, x1, w) => { box(x1 - x0, 0.03, w, T, upper, (x0 + x1) / 2, 1.012, 0, 0.01); for (const s of [-1, 1]) for (let i = 0; i < 7; i++) for (const a of [0.7, -0.7]) { const q = box(0.2, 0.004, 0.006, SEAT, upper, x0 + 0.09 + i * (x1 - x0 - 0.18) / 6, 1.029, s * w * 0.36, 0.001); q.rotation.y = a; } };

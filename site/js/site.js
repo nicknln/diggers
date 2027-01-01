@@ -1,6 +1,8 @@
 // Movement is off for anyone whose device asks for less of it
 const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 document.documentElement.classList.add(still ? 'still' : 'motion');
+// Some devices block 3D, such as an iPhone in Lockdown Mode. They keep the pictures, without the buttons that need 3D
+if (!window.WebGL2RenderingContext) document.documentElement.classList.add('flat');
 
 // Phone menu
 const button = document.getElementById('menu-button'), menu = document.getElementById('menu'), bar = document.querySelector('.bar');
@@ -19,7 +21,9 @@ document.querySelectorAll('[data-machine]').forEach((box) => {
   const label = () => { const name = playing ? 'Pause animation' : 'Play animation'; toggle.setAttribute('aria-label', name); toggle.title = name; toggle.classList.toggle('paused', !playing); };
   const tick = (now) => { clock += Math.max(0, Math.min(50, now - last)) / 1000; last = now; rig.draw(clock / seconds); raf = requestAnimationFrame(tick); };
   const run = () => { cancelAnimationFrame(raf); raf = 0; if (rig && playing && visible) { last = performance.now(); raf = requestAnimationFrame(tick); } };
-  toggle.addEventListener('click', () => { playing = !playing; label(); run(); });
+  const group = box.closest('.hero .stage') || box; // home page: one pause button's choice covers every machine
+  toggle.addEventListener('click', () => group.dispatchEvent(new CustomEvent('playing', { detail: !playing })));
+  group.addEventListener('playing', (e) => { playing = e.detail; label(); run(); });
   new IntersectionObserver(([e]) => { visible = e.isIntersecting; run(); }).observe(box);
   const near = new IntersectionObserver(async ([e]) => {
     if (!e.isIntersecting) return;
@@ -30,7 +34,7 @@ document.querySelectorAll('[data-machine]').forEach((box) => {
       seconds = machine.SECONDS; clock = start * seconds; rig = machine[make](canvas, true); rig.draw(start);
       box.classList.add('live'); toggle.hidden = false; label(); run();
       addEventListener('resize', () => rig.draw(clock / seconds));
-    } catch (err) { console.warn('3D view not available, showing the picture instead.', err); }
+    } catch (err) { console.warn('3D view not available, showing the picture instead.', err); if (group !== box) { toggle.hidden = false; label(); } } // the home page pictures still change, so they still need a pause button
   }, { rootMargin: '900px' });
   near.observe(box);
 });

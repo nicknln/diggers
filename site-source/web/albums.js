@@ -1,10 +1,10 @@
 // All machines: a swipe steps through a machine's pictures, starting with the 3D one. Pressing the picture opens the full-screen photos
 document.querySelectorAll('.album').forEach((b) => {
-  const card = b.parentElement, img = b.querySelector('img'), many = b.querySelector('.many'), status = card.querySelector('[role=status]'), photos = JSON.parse(b.dataset.photos), start = { src: img.src, text: many.textContent }, all = photos.length + 1;
+  const card = b.parentElement, img = b.querySelector('img'), many = b.querySelector('.many'), status = card.querySelector('[role=status]'), photos = JSON.parse(b.dataset.photos), start = { src: img.src, set: img.srcset, text: many.textContent }, all = photos.length + 1;
   let now = 0; // 0 is the 3D picture
   const step = (by) => {
     now = (now + by + all) % all; const shot = photos[now - 1];
-    img.src = shot ? shot.src : start.src; img.alt = shot ? shot.alt : ''; b.classList.toggle('real', !!shot);
+    img.srcset = shot ? '' : start.set; img.src = shot ? shot.src : start.src; img.alt = shot ? shot.alt : ''; b.classList.toggle('real', !!shot);
     many.textContent = shot ? `Photo ${now} of ${photos.length}` : start.text; status.textContent = shot ? `Photo ${now} of ${photos.length}. ${shot.alt}` : '3D picture';
     const next = photos[(now + by + all) % all - 1]; if (next) new Image().src = next.src;
   };

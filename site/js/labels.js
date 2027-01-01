@@ -11,6 +11,15 @@ export const plate = (x, w, h) => { x.fillStyle = '#c3c7ca'; x.fillRect(0, 0, w,
 export const badged = (text, side) => (x, w, h) => { const c = side > 0 ? h * 0.5 : w - h * 0.5, y = h * 0.52, a = h * 0.4; x.strokeStyle = x.fillStyle = '#fff'; x.lineWidth = h * 0.075; x.beginPath(); x.arc(c, y, a, 0, 7); x.stroke(); x.beginPath(); x.moveTo(c - a * 0.62, y + a * 0.5); x.lineTo(c - a * 0.02, y - a * 0.68); x.lineTo(c + a * 0.62, y + a * 0.5); x.stroke(); x.beginPath(); x.moveTo(c - a * 0.1, y + a * 0.5); x.lineTo(c + a * 0.2, y - a * 0.05); x.stroke();
   x.font = `800 ${h * 0.82}px Archivo, Arial, sans-serif`; x.textBaseline = 'middle'; x.textAlign = side > 0 ? 'left' : 'right'; x.fillText(text, side > 0 ? h * 1.06 : w - h * 1.06, h * 0.55, w - h * 1.1); };
 
+// Our web address, engraved into the bodywork on both sides. On paint the letters are cut in dark with a lit lower edge; `steel` is for black parts, where the cut shows bare metal.
+// p is the part it's on, w its width, and x, y, z the middle of it. tilt, yaw and turn follow a sloping panel
+const ADDRESS = 'minidiggersforsale.co.uk', cuts = {};
+const cut = (steel) => cuts[steel] ??= (() => { const c = Object.assign(document.createElement('canvas'), { width: 1536, height: 128 }), x = c.getContext('2d'); x.font = '700 100px Archivo, Arial, sans-serif'; x.textAlign = 'center'; x.textBaseline = 'middle'; x.font = `700 ${Math.min(112, 100 * 1500 / x.measureText(ADDRESS).width)}px Archivo, Arial, sans-serif`;
+  for (const [dy, colour] of steel ? [[-4, 'rgba(0,0,0,0.9)'], [0, '#aeb6bd']] : [[4, 'rgba(255,255,255,0.55)'], [0, 'rgba(10,14,20,0.78)']]) { x.fillStyle = colour; x.fillText(ADDRESS, 768, 62 + dy); } return c; })();
+export const engrave = (p, w, x, y, z, { steel = false, tilt = 0, yaw = 0, turn = 0, sides = [1, -1] } = {}) => { const map = new THREE.CanvasTexture(cut(steel)); map.colorSpace = THREE.SRGBColorSpace; map.anisotropy = 16;
+  const m = new THREE.MeshStandardMaterial({ map, transparent: true, depthWrite: false, roughness: 0.55, metalness: steel ? 0.3 : 0, polygonOffset: true, polygonOffsetFactor: -3 });
+  for (const s of sides) { const q = new THREE.Mesh(new THREE.PlaneGeometry(w, w / 12), m); q.position.set(x, y, s * (z + 0.002)); q.rotation.set(s * tilt, (s < 0 ? Math.PI : 0) + s * yaw, s * turn); q.receiveShadow = true; p.add(q); } };
+
 // The ones that need a machine's own tools
 export function details({ mat, add, tube }) {
 // Something flat stuck on a side of the machine: s is the side, 1 or -1

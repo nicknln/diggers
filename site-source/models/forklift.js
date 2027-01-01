@@ -5,7 +5,7 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
-import { details, words } from './labels.js';
+import { details, words, engrave } from './labels.js';
 
 // Seconds for one lift
 export const SECONDS = 26;
@@ -19,7 +19,7 @@ const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K =
 
 const shoot = worked ? outdoors({ render, scene, size: 4.4, mid: [0, 1.6, 0] }) : render;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-33);
-const root = new THREE.Group(); ground.add(root);
+const root = new THREE.Group(); ground.add(root); engrave(root, 0.6, -1.0, 0.76, 0.55);
 
 // ---- Wheels
 const lathe = (pts, m, p) => { const o = add(new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), 64), m, p); o.rotation.x = Math.PI / 2; m.side = THREE.DoubleSide; return o; };

@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
-import { details, danger, tag, words } from './labels.js';
+import { details, danger, tag, words, engrave } from './labels.js';
 
 // Seconds for one load
 export const SECONDS = 11;
@@ -18,7 +18,7 @@ const P = mat('#0c0e10', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.18 }), K =
 
 const shoot = worked ? outdoors({ render, scene, size: 2.6, mid: [0.7, 0.9, 0] }) : render;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-30);
-const root = new THREE.Group(); ground.add(root);
+const root = new THREE.Group(); ground.add(root); engrave(root, 0.56, -0.08, 0.17, 0.525, { steel: true });
 floor(); patch(root, 0, -0.003, 0, 2.1, 1.5, 0.5, 0.4);
 
 // ---- Tracks: a belt round a low front idler, a rear roller and a raised drive sprocket

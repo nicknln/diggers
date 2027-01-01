@@ -6,6 +6,7 @@ import { real } from './real.js';
 import { outdoors } from './sky.js';
 import { SECONDS, W, PX, RX, RZ, H, curve, place, trench, FRAMES, sizeOf } from './bucket-motion.js';
 import { ROCKS } from './bucket-rocks.js';
+import { engrave } from './labels.js';
 export { SECONDS };
 
 export function createBucket(canvas, worked = false) {
@@ -25,7 +26,7 @@ for (const s of [-1, 1]) {
   const z = s * (W / 2 - 0.016);
   ext(poly([...outer]), 0.032, K, bucket, z, 0.005);
   // Doubler plate along the mouth, then two bolt-on cutters
-  const edge = new THREE.Group(); edge.position.set(-0.7, -1.1, s * (W / 2 + 0.012)); edge.rotation.z = Math.atan2(0.93, 0.7); bucket.add(edge);
+  const edge = new THREE.Group(); edge.position.set(-0.7, -1.1, s * (W / 2 + 0.012)); edge.rotation.z = Math.atan2(0.93, 0.7); bucket.add(edge); engrave(edge, 0.5, 0.52, -0.24, -0.006, { steel: true, sides: [s] });
   ext(poly([[0.05, -0.17], [0.05, 0.0], [1.1, 0.0], [1.06, -0.13]]), 0.022, K, edge, 0, 0.004);
   for (const x of [0.12, 0.52]) { ext(poly([[x, -0.075], [x + 0.03, 0.03], [x + 0.08, 0.06], [x + 0.3, 0.06], [x + 0.37, 0.03], [x + 0.37, -0.03], [x + 0.32, -0.095], [x + 0.06, -0.095]]), 0.038, TOOTH, edge, s * 0.026, 0.006); for (let i = 0; i < 3; i++) { cyl(0.021, 0.03, BOLT, edge, x + 0.1 + i * 0.085, -0.045, s * 0.052, 6); cyl(0.012, 0.018, BOLT, edge, x + 0.1 + i * 0.085, -0.045, s * 0.07, 14); } }
   // Wear blocks round the bottom corner

@@ -61,7 +61,7 @@ document.querySelectorAll('[data-spin]').forEach((box) => {
       box.classList.add('live'); bar.hidden = false; lamps.hidden = !rig.lights || box.dataset.spin === 'generator'; // its dials aren’t lamps
       if (row) row.hidden = !rig.moving; label(); zoomed(); run();
       addEventListener('resize', () => rig.view(now.turn, now.tilt, now.zoom, at.back));
-    } catch (err) { console.warn('3D view not available, showing the picture instead.', err); }
+    } catch (err) { console.warn('3D view not available, showing the picture instead.', err); box.classList.add('no-3d'); }
   }, { rootMargin: '700px' });
   near.observe(box); box.addEventListener('action-shut', () => { if (rig) { label(); zoomed(); } run(); });
 });

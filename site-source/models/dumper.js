@@ -4,6 +4,7 @@ import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
+import { engrave } from './labels.js';
 
 export const SECONDS = 22;
 
@@ -70,7 +71,7 @@ tube([V(-0.6, 1.06, -0.25), V(-0.64, 1.17, -0.25), V(-0.76, 1.19, -0.24), V(-0.8
 
 // ---- Skip: sheet steel, open at the top, sloping out to the front
 const sheet = (pts, p = root) => { const g = new THREE.BufferGeometry(), a = []; for (let i = 1; i < pts.length - 1; i++) a.push(...pts[0], ...pts[i], ...pts[i + 1]); g.setAttribute('position', new THREE.Float32BufferAttribute(a, 3)); g.setAttribute('uv', new THREE.Float32BufferAttribute(new Float32Array(a.length / 3 * 2), 2)); g.computeVertexNormals(); return add(g, YD, p); };
-const skip = new THREE.Group(); skip.position.set(-HINGE[0], -HINGE[1], 0); hinge.add(skip); cyl(0.016, 0.4, S, top, ...HINGE, 0, 18);
+const skip = new THREE.Group(); skip.position.set(-HINGE[0], -HINGE[1], 0); hinge.add(skip); engrave(skip, 0.5, 0.27, 0.88, 0.322, { tilt: 0.4, yaw: -0.03 }); cyl(0.016, 0.4, S, top, ...HINGE, 0, 18);
 const A = [-0.24, 0.97], F = [0.8, 0.9], Wt = 0.345, B0 = [-0.12, 0.6], B1 = [0.42, 0.58], Wb = 0.2; // top back, top front, bottom back, bottom front
 sheet([[B0[0], B0[1], -Wb], [B1[0], B1[1], -Wb], [B1[0], B1[1], Wb], [B0[0], B0[1], Wb]], skip);
 sheet([[A[0], A[1], -Wt], [B0[0], B0[1], -Wb], [B0[0], B0[1], Wb], [A[0], A[1], Wt]], skip); sheet([[F[0], F[1], Wt], [B1[0], B1[1], Wb], [B1[0], B1[1], -Wb], [F[0], F[1], -Wt]], skip);

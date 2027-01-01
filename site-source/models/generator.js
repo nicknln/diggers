@@ -4,6 +4,7 @@ import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
+import { engrave } from './labels.js';
 
 export const SECONDS = 18;
 
@@ -55,7 +56,7 @@ for (const s of [-1, 1]) {
   const flat = (u) => X(u);
   seam(p, flat((D1 + D3) / 2), hi, (D3 - D1) * L, 0.0045); seam(p, flat((D1 + D3) / 2), lo, (D3 - D1) * L, 0.0045); for (const u of [D1, D2, D3]) seam(p, flat(u), mid, 0.0045, hi - lo); seam(p, flat(D3), (hi + TOP) / 2, 0.003, TOP - hi);
   for (const [a, b] of [[D1, D2], [D2, D3]]) { const o = ext(poly([[-((b - a) * L / 2) + 0.005, -(hi - lo) / 2 + 0.005], [(b - a) * L / 2 - 0.005, -(hi - lo) / 2 + 0.005], [(b - a) * L / 2 - 0.005, (hi - lo) / 2 - 0.005], [-((b - a) * L / 2) + 0.005, (hi - lo) / 2 - 0.005]]), 0.006, OR, p, 0.0015, 0.0022); o.position.x = flat((a + b) / 2); o.position.y = mid; }
-  const face = new THREE.Group(); face.position.z = 0.005; p.add(face); // on the doors
+  const face = new THREE.Group(); face.position.z = 0.005; p.add(face); engrave(face, 0.26, X(0.295), Yf(0.6), 0.001, { sides: [1] }); // on the doors
   // lifting notch in the top edge, with its bar
   box(0.1, 0.055, 0.004, DARK, p, flat(0.43), TOP - 0.02, 0.0002, 0.001); { const o = cyl(0.01, 0.1, OR, p, flat(0.43), TOP - 0.018, 0.004, 18); o.rotation.set(0, 0, Math.PI / 2); } box(0.1, 0.006, 0.008, OR, p, flat(0.43), TOP - 0.049, 0.002, 0.001);
   // hinges: three pairs, then the recessed latch

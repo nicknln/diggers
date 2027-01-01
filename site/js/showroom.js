@@ -14,26 +14,27 @@ mores.forEach((b) => {
 });
 document.addEventListener('keydown', (e) => { const b = e.key === 'Escape' && mores.find((x) => x.getAttribute('aria-expanded') === 'true'); if (b) { const inside = b.parentElement.contains(document.activeElement); shutAll(); if (inside) b.focus(); } });
 document.addEventListener('click', (e) => { if (!e.target.closest('.top')) shutAll(); });
-// 3D machine chooser on the home page. It moves on by itself every few seconds until someone picks a machine,
-// and waits while it is paused, pointed at, used from the keyboard, off screen or in a background tab.
-const tabs = [...document.querySelectorAll('.tabs button')], stage = document.querySelector('.hero .stage'), TURN = 6000;
-const show = (b) => {
-  tabs.forEach((x) => x.setAttribute('aria-pressed', x === b));
-  document.querySelectorAll('[data-slot]').forEach((s) => { s.hidden = s.dataset.slot !== b.dataset.show; });
-  const row = b.parentElement, left = b.offsetLeft - (row.clientWidth - b.offsetWidth) / 2;
-  if (row.scrollWidth > row.clientWidth) row.scrollTo({ left, behavior: lessMotion.matches ? 'auto' : 'smooth' }); // phones: keep the chosen button in view
-};
-if (stage && tabs.length > 1) {
-  let shown = 0, onScreen = false, pointed = false, last = performance.now();
-  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }, { threshold: 0.4 }).observe(stage);
-  stage.addEventListener('pointerenter', () => { pointed = true; }); stage.addEventListener('pointerleave', () => { pointed = false; });
-  const timer = setInterval(() => {
-    const now = performance.now(), gap = Math.min(500, now - last); last = now;
-    const wait = lessMotion.matches || document.hidden || !onScreen || pointed || stage.querySelector(':focus-visible, .slot:not([hidden]) .pause.paused');
-    shown = wait ? 0 : shown + gap;
-    if (shown >= TURN) { shown = 0; show(tabs[(tabs.findIndex((b) => b.getAttribute('aria-pressed') === 'true') + 1) % tabs.length]); }
-  }, 250);
-  tabs.forEach((b) => b.addEventListener('click', () => { clearInterval(timer); show(b); }));
+// 3D machines on the home page. The next one comes on every few seconds, and the ring round the pause button counts down to it.
+// The countdown holds where it is while paused, off screen or in a background tab.
+const stage = document.querySelector('.hero .stage'), slots = stage ? [...stage.querySelectorAll('.slot')] : [], TURN = 6000;
+if (slots.length > 1) {
+  let at = 0, shown = 0, onScreen = false, refocus = false, last = performance.now();
+  const button = () => slots[at].querySelector('.pause');
+  new IntersectionObserver(([e]) => { onScreen = e.isIntersecting; }).observe(stage); // any part showing counts, the same as the machine's own movement
+  const ready = () => slots[(at + 1) % slots.length].querySelectorAll('img').forEach((i) => { i.loading = 'eager'; }); // fetch the next machine's pictures before its turn
+  const next = () => {
+    refocus = refocus || document.activeElement === button(); // keyboard users stay on the pause button
+    slots[at].hidden = true; at = (at + 1) % slots.length; slots[at].hidden = false; shown = 0; ready();
+  };
+  const count = (now) => {
+    const gap = Math.min(500, now - last), b = button(); last = now;
+    if (refocus && !b.hidden) { refocus = false; if (document.activeElement === document.body) b.focus({ preventScroll: true }); }
+    if (onScreen && !document.hidden && !b.classList.contains('paused') && !(lessMotion.matches && b.hidden)) { shown += gap; if (shown >= TURN) next(); }
+    button().querySelector('.left circle').setAttribute('stroke-dasharray', `0 ${shown / TURN} 1 1`); // a gap that grows from the top, then the rest of the ring
+    requestAnimationFrame(count);
+  };
+  requestAnimationFrame(count);
+  if (document.readyState === 'complete') ready(); else addEventListener('load', ready);
 }
 // If the menu has more links than fit across the screen, use the Machines button instead
 const strip = document.querySelector('.bar > .wrap'), fit = () => { strip.classList.remove('tight'); strip.classList.toggle('tight', strip.scrollWidth > strip.clientWidth + 1); };
@@ -63,6 +64,6 @@ const ring = document.querySelector('.dial'), b = ring.querySelector('button'), 
 }
 { // The first line of the home page heading names the machine on show
 const box = document.querySelector('.turning');
-  if (box) { const tabs = document.querySelector('.hero .tabs'); let now = box.textContent;
-    const say = () => { const k = tabs.querySelector('[aria-pressed=true]')?.dataset.title; if (!k || k === now) return; now = k; box.querySelectorAll('.out').forEach((o) => o.remove()); const old = box.lastElementChild, next = document.createElement('span'); next.textContent = k; next.className = 'in'; box.append(next); next.offsetWidth; old.className = 'out'; next.className = ''; setTimeout(() => old.remove(), 450); };
-    new MutationObserver(say).observe(tabs, { attributes: true, subtree: true, attributeFilter: ['aria-pressed'] }); } }
+  if (box) { const stage = document.querySelector('.hero .stage'); let now = box.textContent;
+    const say = () => { const k = stage.querySelector('.slot:not([hidden])')?.dataset.title; if (!k || k === now) return; now = k; box.querySelectorAll('.out').forEach((o) => o.remove()); const old = box.lastElementChild, next = document.createElement('span'); next.textContent = k; next.className = 'in'; box.append(next); next.offsetWidth; old.className = 'out'; next.className = ''; setTimeout(() => old.remove(), 450); };
+    new MutationObserver(say).observe(stage, { attributes: true, subtree: true, attributeFilter: ['hidden'] }); } }

@@ -154,15 +154,20 @@ const hello = () => {
   say('hi', `<h3>What can we help with?</h3><div class="ways-in">${tile('fit', 'Find a digger', 'By gate width and depth', FIND)}${tile('price', 'Prices', 'Every new mini excavator', 'How much are your diggers?')}${tile('van', 'Delivery', 'Or collect it yourself', 'Do you deliver?')}<a href="${whatsapp('')}" target="_blank" rel="noopener">${WA}<b>Ask a person</b><span>On WhatsApp</span>${NEW}</a></div>`);
   tips(['Is finance available?', 'Is there a warranty?', 'Can I see one first?'], 'Or ask');
 };
-const set = (yes) => { box.hidden = !yes; open.hidden = yes; open.setAttribute('aria-expanded', yes); if (yes && !log.children.length) hello(); if (yes) { input.focus(); if (said.length) log.scrollTop = log.scrollHeight; } else open.focus(); name(); };
+// On a touch screen the keyboard only comes up when the box is pressed, so the greeting and suggestions can be read first
+const touch = matchMedia('(pointer: coarse)'), ready = () => (touch.matches ? log : input).focus({ preventScroll: true });
+// iPhones slide the page up behind the keyboard, so keep the chat filling just the part of the screen that can be seen
+const seen = window.visualViewport, fill = () => { const full = !box.hidden && small.matches && seen && seen.scale < 1.01; box.style.top = full ? `${seen.offsetTop}px` : ''; box.style.bottom = full ? 'auto' : ''; box.style.height = full ? `${seen.height}px` : ''; };
+const set = (yes) => { box.hidden = !yes; open.hidden = yes; open.setAttribute('aria-expanded', yes); if (yes && !log.children.length) hello(); fill(); if (yes) { ready(); if (said.length) log.scrollTop = log.scrollHeight; } else open.focus(); name(); };
 const name = () => { open.querySelector('span').textContent = said.length ? 'Back to your chat' : 'Ask a question'; };
 // On phones, machine pages already have a bar at the bottom, so the button goes in it and covers nothing
 const dock = document.querySelector('.dock'), small = matchMedia('(max-width: 48rem)'), place = () => (dock && small.matches ? dock : document.body).append(open); place(); small.addEventListener('change', place);
+seen?.addEventListener('resize', fill); seen?.addEventListener('scroll', fill); small.addEventListener('change', fill);
 aim(); open.addEventListener('click', () => set(true)); box.querySelector('.end').addEventListener('click', () => set(false)); input.addEventListener('input', aim);
-again.addEventListener('click', () => { log.replaceChildren(); said = []; asked = []; last = here; began = here?.slug ?? null; finding = null; waiting = ''; again.hidden = true; hello(); aim(); save(); input.focus(); });
+again.addEventListener('click', () => { log.replaceChildren(); said = []; asked = []; last = here; began = here?.slug ?? null; finding = null; waiting = ''; again.hidden = true; hello(); aim(); save(); ready(); });
 box.addEventListener('keydown', (e) => { if (e.key === 'Escape') { e.stopPropagation(); set(false); } });
-form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; ask(t); }); log.addEventListener('click', (e) => { const b = e.target.closest('.tips button, .ways-in button'); if (b) { ask(b.dataset.q ?? b.textContent); input.focus(); } });
+form.addEventListener('submit', (e) => { e.preventDefault(); const t = input.value; input.value = ''; ask(t); }); log.addEventListener('click', (e) => { const b = e.target.closest('.tips button, .ways-in button'); if (b) { ask(b.dataset.q ?? b.textContent); ready(); } });
 // Carry the conversation on from the last page. Kept in this tab only, and gone when it closes
 try { const was = JSON.parse(sessionStorage.getItem(MEMORY)); if (was?.said?.length) { quiet = true; began = was.began; last = began ? by(began) ?? null : null; was.said.forEach(ask); quiet = false; if (here) last = here; name(); aim(); } } catch { quiet = false; }
 // On the home page, shrink to an icon while it would cover the 3D buttons
-{ const tabs = document.querySelector('.hero .tabs'); if (tabs) { document.body.classList.add('chat-room'); const look = () => { if (small.matches) return open.classList.remove('little'); const t = tabs.getBoundingClientRect(); open.classList.toggle('little', t.bottom > innerHeight - 84 && t.top < innerHeight - 12); }; look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); } }
+{ const stage = document.querySelector('.hero .stage'); if (stage) { const look = () => { if (small.matches) return open.classList.remove('little'); const end = stage.getBoundingClientRect().bottom, facts = document.querySelector('.bar-facts')?.getBoundingClientRect().bottom ?? end; open.classList.toggle('little', facts > innerHeight - 84 && end - 60 < innerHeight - 12); }; look(); addEventListener('scroll', look, { passive: true }); addEventListener('resize', look); } }
