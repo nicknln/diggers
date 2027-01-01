@@ -1,6 +1,9 @@
 {
   // Cloudflare settings. The Worker in the dashboard must have this same name.
-  "name": "diggers",
+  "name": "mini",
+  // Only the real web address is public, not the workers.dev copies
+  "workers_dev": false,
+  "preview_urls": false,
   "compatibility_date": "2026-12-30",
   // Only the finished website is published, never the rest of this repo
   "assets": {
