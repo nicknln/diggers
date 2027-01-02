@@ -2,9 +2,10 @@
 # Cloudflare reads this to decide what it sends along with each page and file.
 
 # Security: only this website's own scripts and pictures can run, and other websites can't put it inside theirs.
+# The one outside script allowed is Cloudflare Web Analytics, which counts visits.
 # If you add an outside service later, such as Google Analytics or a map, its address has to be allowed here.
 /*
-  Content-Security-Policy: default-src 'self'; script-src 'self' 'sha256-ij7DEjy6sCVM1MXDVaHDnKEzW0x/exxa/fp0cAvkUro=' 'sha256-seuVdudlKJduKxDt/U2uGY9cev54cyVmhmwL/+DR9IE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'
+  Content-Security-Policy: default-src 'self'; script-src 'self' https://static.cloudflareinsights.com 'sha256-ij7DEjy6sCVM1MXDVaHDnKEzW0x/exxa/fp0cAvkUro=' 'sha256-seuVdudlKJduKxDt/U2uGY9cev54cyVmhmwL/+DR9IE='; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; object-src 'none'; base-uri 'self'; form-action 'self' mailto:; frame-ancestors 'self'
   X-Content-Type-Options: nosniff
   X-Frame-Options: SAMEORIGIN
   Referrer-Policy: strict-origin-when-cross-origin

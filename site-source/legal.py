@@ -9,12 +9,14 @@ PRIVACY = [
 <tr><th scope="row">Answer questions, send quotes, call you back and arrange viewings</th><td>You asked us to, before deciding whether to buy</td></tr>
 <tr><th scope="row">Take your order, deliver it and deal with any warranty claim</th><td>Our contract with you</td></tr>
 <tr><th scope="row">Keep invoices and tax records</th><td>The law says we must</td></tr>
-<tr><th scope="row">Keep the website safe and working</th><td>Our legitimate interest in running a secure website</td></tr></tbody></table>
+<tr><th scope="row">Keep the website safe and working</th><td>Our legitimate interest in running a secure website</td></tr>
+<tr><th scope="row">Count visits and see which pages are popular</th><td>Our legitimate interest in improving the website</td></tr></tbody></table>
 <p>You don’t have to give us your details, but we need some of them to send a quote or deliver a machine. We don’t sell your details or make automatic decisions about you.</p>"""),
 ("Who we share it with", """<ul><li>Cloudflare, which hosts this website and handles technical details such as your IP address</li><li>the company that provides our email</li><li>the haulier who delivers your machine</li><li>a finance company, only if you ask us about finance options</li><li>our accountant, and HMRC or the police if the law says we must</li></ul>
 <p>Some of these companies may handle details outside the UK. When they do, UK law says your details must still be protected.</p>"""),
 ("How long we keep it", """<ul><li>Questions and quotes: for as long as we need them to help you, or until you ask us to delete them</li><li>Orders and invoices: for as long as tax law says we must, which is usually six years</li><li>Warranty records: until the warranty and any claim have ended</li></ul>"""),
-("Cookies", """<p>This website doesn’t set any cookies, and it doesn’t use advertising or visitor tracking.</p>
+("Cookies", """<p>This website doesn’t set any cookies or use advertising.</p>
+<p>We use Cloudflare Web Analytics to count visits, see which pages people look at and check how fast they load. It doesn’t use cookies or save anything in your browser, and we only see totals, not who you are.</p>
 <p>If you check delivery to your postcode, your browser remembers it until you close the tab, so you don’t have to type it again.</p>
 <p>“Ask a question” works inside your browser, so we don’t see what you type there. Your questions stay in that browser tab so you can go back to them on the next page, and they’re cleared when you close it. If you choose to ask us on WhatsApp, your question is typed into a message for you, and we only get it if you press send. WhatsApp has its own privacy rules.</p>
 <p>Some links go to other websites, such as Rippa’s brochures. They have their own privacy rules.</p>"""),
