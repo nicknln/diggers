@@ -3,7 +3,7 @@ const MODELS = {
   he10b: ['excavator', 'createHE10B'], r06: ['r06', 'createR06'], r10eco: ['excavator', 'createR10Eco'], he18b: ['excavator', 'createHE18B'], r10: ['excavator', 'createR10Kubota'], r13: ['excavator', 'createR13'],
   r15: ['excavator', 'createR15'], r15cab: ['excavator', 'createR15Cab'], r18: ['excavator', 'createR18'], r22: ['excavator', 'createR22'], r32: ['excavator', 'createR32'], r57: ['excavator', 'createR57'], r65: ['excavator', 'createR65'], r82: ['excavator', 'createR82'],
   rs03: ['skid', 'createRS03'], rs04: ['skid', 'createRS04'], rs05: ['skid', 'createRS05'], rs06: ['skid', 'createRS06'], rs07: ['skid', 'createRS07'], rs10: ['skid', 'createRS10'], rs20: ['skid', 'createRS20'],
-  r480: ['turn-stock', 'createR480'], r420: ['r420', 'createR420'], titan504: ['turn-stock', 'createTitan504'], rockbucket: ['turn-stock', 'createRockBucket'], titan25: ['turn-stock', 'createTitan25'], dumper: ['dumper', 'createDumper'], generator: ['generator', 'createGenerator'],
+  r480: ['turn-stock', 'createR480'], r420: ['r420', 'createR420'], titan504: ['turn-stock', 'createTitan504'], rockbucket: ['turn-stock', 'createRockBucket'], titan25: ['turn-stock', 'createTitan25'], titan35: ['turn-stock', 'createTitan35'], dumper: ['dumper', 'createDumper'], generator: ['generator', 'createGenerator'],
 };
 const calm = matchMedia('(prefers-reduced-motion: reduce)');
 document.querySelectorAll('[data-spin]').forEach((box) => {

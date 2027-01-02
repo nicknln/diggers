@@ -66,7 +66,7 @@ dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; paddin
   .bar > .wrap { min-height: 4.25rem; }
   .cards { grid-template-columns: minmax(0, 1fr); } .hero > .wrap { padding-block: 1.5rem; }
 }
-.from span { white-space: nowrap; }
+.from span, .whole { white-space: nowrap; }
 @media (max-width: 36rem) {
 
   dialog[open] { grid-template: auto minmax(0, 1fr) auto auto / 1fr 1fr; } #full { grid-area: 2 / 1 / auto / -1; } #cap { grid-area: 3 / 1 / auto / -1; } #prev { grid-area: 4 / 1; } #next { grid-area: 4 / 2; }
@@ -81,7 +81,7 @@ dialog { width: 100vw; height: 100dvh; max-width: none; max-height: none; paddin
 .prose > * + * { margin-top: 1rem; } .prose { max-width: var(--measure); }
 .bar .btn { white-space: nowrap; flex: none; } .brand, .top { flex: none; } .bar > .wrap.tight .top, .tight .quote { display: none; } .tight #menu-button { display: inline-flex; }
 /* The wide Machinery panel */
-.top > ul > .has-panel { position: static; } .panel-button { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .panel-button svg { width: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.75; } .panel-button[aria-expanded=true] svg { rotate: 180deg; } .panel-button:hover, .panel-button[aria-expanded=true], .panel-button[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
+.top > ul > .has-panel { position: static; } .has-panel:has(> [aria-expanded=true]) > a { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; } .panel-button.only { padding-inline: 0.5rem; margin-right: -0.5rem; } .panel-button { display: flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; padding: 0; border: 0; background: none; color: inherit; font: inherit; cursor: pointer; } .panel-button svg { width: 0.75rem; fill: none; stroke: currentColor; stroke-width: 1.75; } .panel-button[aria-expanded=true] svg { rotate: 180deg; } .panel-button:hover, .panel-button[aria-expanded=true], .panel-button[aria-current] { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.4em; }
 .panel { position: absolute; inset: 100% 0 auto; max-height: calc(100vh - 7.5rem); overflow: auto; border-block: 1px solid var(--line); box-shadow: 0 20px 32px -12px rgb(15 27 45 / 0.22); font-weight: 400; }
 
 /* Questions */

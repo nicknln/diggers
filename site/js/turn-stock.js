@@ -14,4 +14,5 @@ export const createRockBucket = (c) => made('./bucket.js', 'createBucket', c, 0,
     const near = smooth(Math.min(1, go / 0.6)), slide = (1 - smooth(Math.max(0, (go - 0.35) / 0.65))) * 5, a = v.arm.rotation.z; v.ground.position.y = stood.y * (1 - near);
     b.position.multiplyScalar(near); b.rotation.z *= near; v.arm.position.copy(b.position); v.arm.position.x += Math.cos(a) * slide; v.arm.position.y += Math.sin(a) * slide; for (const o of v.joints) o.visible = go > 0.995; v.arm.visible = go > 0.35; };
   return { keep: [b], under: false, face: 150, near: 0.86, up: -0.04, room: { tall: 3.5, reach: 2.0 }, moving: { channels: ['go', 'dig'], pose } }; });
+export const createTitan35 = (c) => made('./rough-forklift.js', 'createRoughForklift', c, 0);
 export const createTitan25 = (c) => made('./forklift.js', 'createForklift', c, 0);

@@ -53,7 +53,7 @@
      "line": "Answers about buying from us"
     },
     {
-     "label": "Ask us to call you",
+     "label": "Request a call back",
      "to": "callback",
      "line": "Leave your number and a good time"
     }
@@ -89,7 +89,7 @@
    },
    "other": {
     "name": "Other Machines",
-    "line": "Forklift, tracked dumper and generator."
+    "line": "Forklifts, tracked dumper and generator."
    },
    "used": {
     "name": "Used Excavators",
@@ -138,7 +138,7 @@
    {
     "kind": "types",
     "title": "What are you looking for?",
-    "text": "New machines and attachments, from narrow mini excavators to a 2.5 ton forklift."
+    "text": "New machines and attachments, from narrow mini excavators to a 3.5 ton forklift."
    },
    {
     "kind": "jobs",
@@ -714,7 +714,7 @@
      "words": "question faq vat finance financing warranty used help licence license ticket cpcs npors tow towing trailer gate deep depth micro digger"
     },
     {
-     "name": "Ask us to call you",
+     "name": "Request a call back",
      "to": "callback.html",
      "text": "Leave your number and a good time",
      "words": "callback call back"
@@ -2773,7 +2773,7 @@
    "name": "Rippa RS04",
    "kind": "Skid Steer Loader",
    "gist": "A compact diesel loader, carrying 175 kg at a time.",
-   "price": null,
+   "price": 5995,
    "description": "For landscaping and small building jobs. It carries 175 kg at a time and has a Kubota diesel engine.\n\nRippa also makes versions that carry 240 kg.",
    "photos": [
     {
@@ -2900,7 +2900,7 @@
    "name": "Rippa RS06",
    "kind": "Skid Steer Loader",
    "gist": "More power for heavier attachments, carrying 325 kg.",
-   "price": null,
+   "price": 8995,
    "description": "For heavier landscaping and groundwork. It carries 325 kg at a time, with a 17.1 kW Kubota diesel engine and a wide range of attachments made for it.",
    "photos": [
     {
@@ -3389,6 +3389,97 @@
     [
      "Lights",
      "Front work lights and indicators"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ]
+   ]
+  },
+  {
+   "slug": "off-road-forklift",
+   "search": "Titan 3.5 Ton Off-Road Forklift, 4WD Diesel, for Sale",
+   "section": "other",
+   "in_stock": true,
+   "name": "Titan 3.5 Ton Off-Road Forklift",
+   "gist": "A four-wheel drive diesel forklift for rough ground, lifting up to 3.5 tons.",
+   "price": 10995,
+   "description": "A forklift for ground a normal one can’t cross. It has four-wheel drive, large off-road tyres and a closed cab with a radio, and it lifts up to 3.5 tons to a height of 4 m.\n\nIt bends in the middle to steer. There’s a high and a low ratio, and a lever to switch between forward and reverse. The brakes are air assisted.\n\nThe four-cylinder diesel has a manual fuel pump, with no computer, no AdBlue and no exhaust filter to look after. The forks are included, and we can arrange delivery across the UK.",
+   "good_for": [
+    "Building sites",
+    "Farms and equestrian yards",
+    "Self builds and smallholdings"
+   ],
+   "photos": [
+    {
+     "src": "img/forklift35-yard.webp",
+     "text": "Two Titan 3.5 ton off-road forklifts in the yard, one grey and one red"
+    },
+    {
+     "src": "img/forklift35-raised.webp",
+     "text": "Red forklift with its forks raised"
+    },
+    {
+     "src": "img/forklift35-front.webp",
+     "text": "Front view, with the mast, load guard and forks"
+    },
+    {
+     "src": "img/forklift35-corner.webp",
+     "text": "Cab, front lights and off-road tyre"
+    },
+    {
+     "src": "img/forklift35-wheels.webp",
+     "text": "Tyres, steps and front lights"
+    },
+    {
+     "src": "img/forklift35-rear.webp",
+     "text": "Rear grille, lights and counterweight"
+    },
+    {
+     "src": "img/forklift35-cab.webp",
+     "text": "Seat, steering wheel and levers inside the cab"
+    },
+    {
+     "src": "img/forklift35-engine.webp",
+     "text": "Four-cylinder diesel engine"
+    }
+   ],
+   "specs": [
+    [
+     "Lifts",
+     "Up to 3.5 tons"
+    ],
+    [
+     "Lift height",
+     "4 m"
+    ],
+    [
+     "Engine",
+     "Four-cylinder diesel"
+    ],
+    [
+     "Drive",
+     "Four-wheel drive, with high and low ratio"
+    ],
+    [
+     "Steering",
+     "Bends in the middle (pivot steer)"
+    ],
+    [
+     "Brakes",
+     "Air assisted"
+    ],
+    [
+     "Cab",
+     "Closed, with a radio"
+    ],
+    [
+     "Lights",
+     "LED work lights"
+    ],
+    [
+     "Forks",
+     "Included"
     ],
     [
      "Warranty",

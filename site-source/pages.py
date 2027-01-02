@@ -84,6 +84,7 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
     "rippa-rs20": ("rs20", "Blue and black Rippa RS20 tracked loader with a rounded cab, mirrors and a large bucket."),
     "titan-504": ("titan504", "Green Titan 504 Tractor with a roll bar, white wheels and front weights."),
     "hardox-rock-bucket": ("rockbucket", "Black rock bucket with yellow teeth and side cutters."),
+    "off-road-forklift": ("titan35", "Red Titan off-road forklift with a glass cab, big tyres, a tall mast and two forks."),
     "forklift": ("titan25", "Red Titan forklift with a roof guard, mast and two forks."),
     "dumper": ("dumper", "Yellow Titan tracked dumper with an open skip, a self-loading shovel in front and a step at the back."),
     "generator": ("generator", "Orange generator on its pallet."),
@@ -94,6 +95,7 @@ MOVES = {  # what each 3D model can do: movement, button to start it, button to 
     "he10b": [("boom", "Raise boom", "Lower boom", 2, ""), *DIG[1:]], "r06": DIG, "r10eco": DIG, "he18b": DIG, "r10": DIG, "r13": DIG, **{k: DIG for k in ("r15", "r15cab", "r18", "r22", "r32", "r57", "r65", "r82")}, "r480": LOAD, "r420": LOAD, **{k: LOAD for k in ("rs03", "rs04", "rs05", "rs06", "rs07", "rs10", "rs20")},
     "titan504": [("lift", "Lift linkage", "Lower linkage", 2, "148"), ("steer", "Steer", "Straighten up", 1.6, "-48")],
     "rockbucket": [],
+    "titan35": [("lift", "Lift forks", "Lower forks", 3.6, ""), ("tilt", "Tilt back", "Tilt level", 1.3, ""), ("steer", "Steer", "Steer straight", 1.6, "")],
     "titan25": [("lift", "Lift forks", "Lower forks", 3, ""), ("tilt", "Tilt back", "Tilt level", 1.3, "")],
     "dumper": [("lift", "Lift skip", "Lower skip", 2.6, ""), ("tip", "Tip skip", "Level skip", 2, "")],
     "generator": [("sides", "Open doors", "Close doors", 2.4, "12"), ("door", "Open panel", "Close panel", 1.8, "-52"), ("on", "Turn key on", "Turn key off", 1.2, "-62")],
@@ -228,7 +230,7 @@ class Site:
         return f'''<div class="strip"><div class="wrap"><ul><li><a href="about.html">{e(self.c["badge"])}</a></li><li><a href="delivery.html">{e(self.c["uk"])}</a></li><li><a href="contact.html">{hours}</a></li><li><a href="mailto:{self.email}">{self.email}</a></li><li><a href="{self.tel}">{self.phone}</a></li></ul></div></div>
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html" aria-label="{brand}">{LOGO}</a>
-  <nav class="top" aria-label="Main"><ul><li class="has-panel"><button type="button" class="panel-button" aria-expanded="false" aria-controls="panel"{here}>Machines{CHEVRON}</button>
+  <nav class="top" aria-label="Main"><ul><li class="has-panel"><a href="machines.html"{here}>Machines</a><button type="button" class="panel-button only" aria-expanded="false" aria-controls="panel" aria-label="List of machines">{CHEVRON}</button>
 <div class="panel" id="panel" hidden><div class="wrap groups">{groups}<p><a class="more-link" href="machines.html">See all machines{ARROW}</a><a class="more-link" href="compare.html"{AT if path == "compare.html" else ""}>Compare machines{ARROW}</a><a class="more-link" href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators{ARROW}</a></p></div></div></li>
 <li class="has-panel"><button type="button" class="panel-button" aria-expanded="false" aria-controls="buying"{bought}>{e(buy["title"])}{CHEVRON}</button>
 <div class="panel" id="buying" hidden><div class="wrap buying"><ul>{buying}</ul><div class="talk"><h3>Talk to us</h3><a href="{self.tel}">{icon("phone")}{self.phone}</a><a href="{self.wa}">{icon("whatsapp")}WhatsApp us</a><p>{hours}</p></div></div></div></li>{pages}</ul></nav>
@@ -236,7 +238,7 @@ class Site:
   <button type="button" class="btn line find-open" aria-haspopup="dialog" aria-label="Search">{GLASS}</button>
   {self.go(self.c["button"], "btn quote")}
   <button class="btn" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
-  <nav class="drop" id="menu" aria-label="Menu" hidden>{folds}<ul class="plain"><li><a href="machines.html"{AT if path == "machines.html" else ""}>See all machines</a></li><li><a href="compare.html"{AT if path == "compare.html" else ""}>Compare machines</a></li><li><a href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators</a></li>{listed(n for n in buy["links"] if n["to"] in ("viewing", "delivery", "questions"))}{pages}</ul><div class="acts">{self.go(self.c["button"], "btn yellow")}<a class="btn line" href="callback.html">Ask us to call you</a></div><div class="two-up"><a class="btn line" href="{self.tel}">{icon("phone")}Call us</a><a class="btn line" href="{self.wa}">{icon("whatsapp")}WhatsApp</a></div></nav>
+  <nav class="drop" id="menu" aria-label="Menu" hidden>{folds}<ul class="plain"><li><a href="machines.html"{AT if path == "machines.html" else ""}>See all machines</a></li><li><a href="compare.html"{AT if path == "compare.html" else ""}>Compare machines</a></li><li><a href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators</a></li>{listed(n for n in buy["links"] if n["to"] in ("viewing", "delivery", "questions"))}{pages}</ul><div class="acts">{self.go(self.c["button"], "btn yellow")}<a class="btn line" href="callback.html">Request a call back</a></div><div class="two-up"><a class="btn line" href="{self.tel}">{icon("phone")}Call us</a><a class="btn line" href="{self.wa}">{icon("whatsapp")}WhatsApp</a></div></nav>
 </header>'''
 
     def go(self, link, cls="btn"):
@@ -437,21 +439,8 @@ class Site:
             items = "".join(f'<li>{solid(x["icon"])}<span>{self.words(x["text"])}</span></li>' for x in b["items"])
             return f'<section class="bar-facts" aria-label="Why buy from us"><ul class="wrap">{items}</ul></section>'
         if kind == "types":
-            tiles = ""
-            for s in SECTIONS:
-                if not self.by[s] and s != "used":
-                    continue
-                if s == "other":  # each of these is its own kind of machine, so each gets its own box
-                    for k, slug, n in OTHERS:
-                        m = next((m for m in self.by[s] if m["slug"] == slug), None)
-                        if m:
-                            tiles += f'<li><a href="{slug}.html"><div class="name"><h3>{n}</h3>{ARROW}</div><img src="img/{boxed(MODELS[k][1])}.webp" alt=""{LAZY}><p class="from">{pounds(min(prices(m)))} + VAT</p><p>{OTHER_LINES[slug]}</p></a></li>'
-                    continue
-                low, to = self.lowest(s), SECTIONS[s] if self.by[s] else "used-excavators.html"
-                picture = f'<img src="img/r82-3d.webp" alt=""{LAZY}>' if s == "small" else f'<img src="img/{boxed(MODELS[s][1])}.webp" alt=""{LAZY}>' if s in MODELS else f'<img class="fill" src="img/used.webp" alt=""{LAZY}>'
-                line = e(self.c["types"][s]["line"])
-                tiles += f'<li><a href="{to}"><div class="name"><h3>{self.name[s]}</h3>{ARROW}</div>{picture}<p class="from">{f"From {low}" if low else "Ask what’s in stock" if s == "used" else "Ask for the price"}</p><p>{line}</p></a></li>'
-            return f'<section class="wrap block types"><div class="faq-top"><div>{title}{self.prose(b["text"])}</div><a class="more-link" href="machines.html">See all machines{ARROW}</a></div><ul class="tiles">{tiles}</ul></section>'
+            tiles = self.tiles()
+            return f'<section class="wrap block types"><div class="faq-top"><div>{title}{self.prose(b["text"])}</div><a class="more-link" href="machines.html">See all machines{ARROW}</a></div><ul class="tiles">{"".join(tiles)}</ul></section>'
         if kind == "machines":
             ready = [m for m in self.all if not m["sold"]]
             few = [m for slug in b["picks"] for m in ready if m["slug"] == slug] or ready[:3]
@@ -641,8 +630,8 @@ class Site:
         more = f'<section class="block more-machines"><div class="wrap"><h2>{"More machines" if not kin or s == "other" else "More " + self.name[s]}</h2>{self.cards(others)}</div></section>' if others else ""
         return self.shell(m["slug"] + ".html", f'{m["name"] if m["sold"] else m.get("search") or m["name"]} | {self.site}', f'{m["name"]}. {m["description"].split(chr(10))[0]}'.strip(), f'''
 {self.either_side(m)}<section class="wrap item" aria-labelledby="item-h">{shots}
-  <div class="buy"><h1 id="item-h">{name}{f" <small>{e(m[KIND])}</small>" if m.get("kind") else ""}</h1>{f"<p class={chr(34)}gist{chr(34)}>{e(m[GIST])}</p>" if m.get("gist") else ""}{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}
-    <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">ask us to call you</a></p>{self.postcode(m[NAME])}'}{paper}
+  <div class="buy"><h1 id="item-h">{re.sub(r"[A-Za-z]+(-[A-Za-z]+)+", lambda x: f"<span class={chr(34)}whole{chr(34)}>{x.group()}</span>", name)}{f" <small>{e(m[KIND])}</small>" if m.get("kind") else ""}</h1>{f"<p class={chr(34)}gist{chr(34)}>{e(m[GIST])}</p>" if m.get("gist") else ""}{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}
+    <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">request a call back</a></p>{self.postcode(m[NAME])}'}{paper}
     {jobs}<p class="how"><a href="delivery.html">Delivery and how to order</a></p></div>
   <div class="more-about"><h2 class="vh">About the {name}</h2><p class="lines">{text}</p>{extra}</div></section>
 {both}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/see.js"></script><script src="js/spin.js"></script>' if spin else ""), self.preview(m), (("Machines", "machines.html"), *([(self.name[s], SECTIONS[s])] if len(self.by[s]) > 1 else []), (name, "")), [self.product(m)], photos[0]["text"] if photos else "")
@@ -674,7 +663,7 @@ class Site:
 <section class="tint block"><div class="wrap thirds"><section><h2>{e(c["visit"])}</h2>{self.prose(c["visit_text"])}<div class="acts"><a class="btn yellow" href="viewing.html">Arrange a viewing</a></div></section>{find}<section><h2>Need it delivered?</h2><p>Send us your postcode and we’ll give you a price.</p><div class="acts"><a class="btn line" href="delivery.html">See how delivery works</a></div></section></div></section>''', trail=((e(c["title"]), ""),))
 
     def ways(self, callback=True):
-        ways = [("phone", "Phone", f'<a href="{self.tel}">{self.phone}</a>' + ('<br><a href="callback.html">Ask us to call you</a>' if callback else "")), ("whatsapp", "WhatsApp", f'<a href="{self.wa}">WhatsApp us</a>'), ("mail", "Email", f'<a href="mailto:{self.email}">{self.email}</a>'), ("pin", "Where we are", e(self.d["address"])), ("clock", "Opening hours", e(self.d["hours"]))]
+        ways = [("phone", "Phone", f'<a href="{self.tel}">{self.phone}</a>' + ('<br><a href="callback.html">Request a call back</a>' if callback else "")), ("whatsapp", "WhatsApp", f'<a href="{self.wa}">WhatsApp us</a>'), ("mail", "Email", f'<a href="mailto:{self.email}">{self.email}</a>'), ("pin", "Where we are", e(self.d["address"])), ("clock", "Opening hours", e(self.d["hours"]))]
         return '<ul class="ways">' + "".join(f'<li>{icon(k)}<div><h3>{name}</h3><p class="lines">{text}</p></div></li>' for k, name, text in ways if text) + "</ul>"
 
     def contact(self, viewing=False):
@@ -705,14 +694,14 @@ class Site:
         """A short form for people who'd rather be rung."""
         machines = "".join(f'<option>{e(m["name"])}</option>' for m in self.all if not m["sold"])
         times = "".join(f'<label><input type="radio" name="time" value="{e(n)}{"" if n == "Any time" else ", " + h}"{" checked" if n == "Any time" else ""}><span><b>{n}</b><span>{h}</span></span></label>' for n, h in (("Any time", "9am to 5pm"), ("Morning", "9am to 12 noon"), ("Afternoon", "12 noon to 5pm")))
-        return self.shell("callback.html", f"Ask Us to Call You | {self.site}", "Leave your name and number, and we’ll call you back.", f'''
-{self.head("Ask us to call you", "Leave your number and a good time to ring.", "contact")}
+        return self.shell("callback.html", f"Request a Call Back | {self.site}", "Leave your name and number, and we’ll call you back.", f'''
+{self.head("Request a call back", "Leave your number and a good time to ring.", "contact")}
 <section class="contact"><div class="wrap">
 <form id="ask" class="sheet"><h2>Your details</h2>{FORM_TOP}
 <input type="hidden" name="topic" value="Callback request">{WHO}
 <fieldset class="times when"><legend>When should we call?</legend>{times}</fieldset><p class="hint">We call Monday to Friday.</p>
 <label for="about-f">Machine (optional)</label><select id="about-f" name="about"><option value="">Not sure, or not about a machine</option>{machines}<option>Used excavator</option></select>
-{FORM_END}<div><h2>Get in touch</h2>{self.ways(callback=False)}</div></div></section>''', script='<script src="js/ask.js"></script>', trail=(("Ask us to call you", ""),))
+{FORM_END}<div><h2>Get in touch</h2>{self.ways(callback=False)}</div></div></section>''', script='<script src="js/ask.js"></script>', trail=(("Request a call back", ""),))
 
     def delivery(self):
         """How delivery, collection and ordering work."""
@@ -771,8 +760,29 @@ class Site:
         body = "".join(f'<section aria-labelledby="{i}"><h2 id="{i}">{h}</h2>{re.sub(r"{[a-z]+}", lambda x: swaps[x.group()], words)}</section>' for i, (h, words) in zip(ids, parts))
         return self.shell(path, f"{title} | {self.site}", search, f'{self.head(title, text, "contact")}<div class="wrap block legal"><nav aria-labelledby="jump-h"><h2 id="jump-h">On this page</h2><ul>{jump}</ul></nav><div><p class="hint">Last updated {legal.UPDATED}</p>{body}</div></div>', trail=((title, ""),))
 
+    def tiles(self):
+        """A box for each type of machine, with its picture and lowest price."""
+        tiles = []
+        for s in SECTIONS:
+            if not self.by[s] and s != "used":
+                continue
+            if s == "other":  # each of these is its own kind of machine, so each gets its own box
+                for k, slug, n in OTHERS:
+                    m = next((m for m in self.by[s] if m["slug"] == slug), None)
+                    if m:
+                        tiles.append(f'<li><a href="{slug}.html"><div class="name"><h3>{n}</h3>{ARROW}</div><img src="img/{boxed(MODELS[k][1])}.webp" alt=""{LAZY}><p class="from">{pounds(min(prices(m)))} + VAT</p><p>{OTHER_LINES[slug]}</p></a></li>')
+                continue
+            low, to = self.lowest(s), SECTIONS[s] if self.by[s] else "used-excavators.html"
+            picture = f'<img src="img/r82-3d.webp" alt=""{LAZY}>' if s == "small" else f'<img src="img/{boxed(MODELS[s][1])}.webp" alt=""{LAZY}>' if s in MODELS else f'<img class="fill" src="img/used.webp" alt=""{LAZY}>'
+            line = e(self.c["types"][s]["line"])
+            tiles.append(f'<li><a href="{to}"><div class="name"><h3>{self.name[s]}</h3>{ARROW}</div>{picture}<p class="from">{f"From {low}" if low else "Ask what’s in stock" if s == "used" else "Ask for the price"}</p><p>{line}</p></a></li>')
+        return tiles
+
     def missing(self):
-        page = self.shell("404.html", "Page Not Found | " + self.site, "", f'{self.head("We can’t find that page", "It may have moved. Choose a machine from the menu, or [ask us].")}<section class="wrap block"><h2 class="vh">Where to go next</h2><div class="acts"><a class="btn" href="machines.html">See all machines</a></div></section>')
+        body = f'''{self.head("We can’t find that page", "The link may be old, or the machine may have sold. Try one of these instead.")}
+<section class="wrap block types"><div class="faq-top"><div><h2>What are you looking for?</h2></div><a class="more-link" href="machines.html">See all machines{ARROW}</a></div><ul class="tiles">{"".join(self.tiles()[:4])}</ul></section>
+<section class="tint block"><div class="wrap"><h2>Still can’t find it?</h2><p class="under">Tell us what you need and we’ll point you to the right machine.</p><div class="acts"><a class="btn" href="{self.wa}">WhatsApp us</a><a class="btn line" href="{self.tel}">Call {self.phone}</a><a class="btn line" href="callback.html">Request a call back</a></div></div></section>'''
+        page = self.shell("404.html", "Page Not Found | " + self.site, "", body)
         return re.sub(r'(href|src)="(?![#/]|\w+:)', r'\1="/', page).replace('"./js/', '"/js/')  # works however deep the wrong address was
 
     def pages(self):
