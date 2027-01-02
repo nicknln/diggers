@@ -238,9 +238,9 @@ class Site:
 <div class="panel" id="buying" hidden><div class="wrap buying"><ul>{buying}</ul><div class="talk"><h3>Talk to us</h3><a href="{self.tel}">{icon("phone")}{self.phone}</a><a href="{self.wa}">{icon("whatsapp")}WhatsApp us</a><p>{hours}</p></div></div></div></li>{pages}</ul></nav>
   <div class="ring-us"><a href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}<i>Call {self.phone}</i></a><a href="{self.wa}" aria-label="WhatsApp us">{icon("whatsapp")}<i>WhatsApp</i></a></div>
   <button type="button" class="btn line find-open" aria-haspopup="dialog" aria-label="Search">{GLASS}</button>
-  {self.go(self.c["button"], "btn quote")}
+  {self.go(self.c["button"], "btn yellow quote")}
   <button class="btn" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>
-  <nav class="drop" id="menu" aria-label="Menu" hidden>{folds}<ul class="plain"><li><a href="machines.html"{AT if path == "machines.html" else ""}>See all machines</a></li><li><a href="compare.html"{AT if path == "compare.html" else ""}>Compare machines</a></li><li><a href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators</a></li>{listed(n for n in buy["links"] if n["to"] in ("viewing", "delivery", "questions"))}{pages}</ul><div class="acts">{self.go(self.c["button"], "btn yellow")}<a class="btn line" href="callback.html">Request a call back</a></div><div class="two-up"><a class="btn line" href="{self.tel}">{icon("phone")}Call us</a><a class="btn line" href="{self.wa}">{icon("whatsapp")}WhatsApp</a></div></nav>
+  <nav class="drop" id="menu" aria-label="Menu" hidden>{folds}<ul class="plain"><li><a href="machines.html"{AT if path == "machines.html" else ""}>See all machines</a></li><li><a href="compare.html"{AT if path == "compare.html" else ""}>Compare machines</a></li><li><a href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators</a></li>{listed(n for n in buy["links"] if n["to"] in ("viewing", "delivery", "questions"))}{pages}</ul><div class="acts">{self.go(self.c["button"], "btn yellow")}<a class="btn line" href="callback.html">Request a call back</a></div><div class="two-up"><a class="btn call" href="{self.tel}">{icon("phone")}Call us</a><a class="btn wa-solid" href="{self.wa}">{icon("whatsapp")}WhatsApp</a></div></nav>
 </header>'''
 
     def go(self, link, cls="btn"):
@@ -612,7 +612,7 @@ class Site:
         quick = f'<dl class="quick{" four" if len(quick) == 4 else ""}">{"".join(f"<div><dt>{e(a)}</dt><dd>{e(b)}</dd></div>" for a, b in quick)}</dl>' if quick and not sold else ""
         ask_to = "enquire.html" + ("" if sold else "?about=" + quote(m["name"]))
         wa = self.wa + "?text=" + quote(f'Hello, I’d like to ask about {"what’s in stock" if sold else "the " + m["name"]}.')
-        dock = f'<div class="dock"><a class="btn yellow" href="{ask_to}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div>'
+        dock = f'<div class="dock"><a class="btn yellow" href="{ask_to}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><a class="btn call" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call</a><a class="btn wa-solid" href="{wa}">{icon("whatsapp")}WhatsApp</a></div>'
         pic = f'img/{SPINS[m["slug"]][0]}-3d.webp' if m["slug"] in SPINS else photos[0]["src"] if photos else ""
         paid = prices(m)
         follow = "" if sold else f'<div class="follow" inert><div class="wrap">{f"<img src={chr(34)}{e(pic)}{chr(34)} alt={chr(34)}{chr(34)} width={chr(34)}1200{chr(34)} height={chr(34)}900{chr(34)}>" if pic else ""}<strong>{name}</strong>{f"<span>{FROM if len(paid) > 1 else str()}{pounds(min(paid))} + VAT</span>" if paid else ""}<a class="btn yellow" href="{ask_to}">{e(self.c["item_page"]["button"]) if paid else "Ask for the price"}</a></div></div>'
@@ -633,7 +633,7 @@ class Site:
         return self.shell(m["slug"] + ".html", f'{m["name"] if m["sold"] else m.get("search") or m["name"]} | {self.site}', f'{m["name"]}. {m["description"].split(chr(10))[0]}'.strip(), f'''
 {self.either_side(m)}<section class="wrap item" aria-labelledby="item-h">{shots}
   <div class="buy"><h1 id="item-h">{re.sub(r"[A-Za-z]+(-[A-Za-z]+)+", lambda x: f"<span class={chr(34)}whole{chr(34)}>{x.group()}</span>", name)}{f" <small>{e(m[KIND])}</small>" if m.get("kind") else ""}</h1>{f"<p class={chr(34)}gist{chr(34)}>{e(m[GIST])}</p>" if m.get("gist") else ""}{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}
-    <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">request a call back</a></p>{self.postcode(m[NAME])}'}{paper}
+    <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn call" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn wa-solid" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">request a call back</a></p>{self.postcode(m[NAME])}'}{paper}
     {jobs}<p class="how"><a href="delivery.html">Delivery and how to order</a></p></div>
   <div class="more-about"><h2 class="vh">About the {name}</h2><p class="lines">{text}</p>{extra}</div></section>
 {both}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/see.js"></script><script src="js/spin.js"></script>' if spin else ""), self.preview(m), (("Machines", "machines.html"), *([(self.name[s], SECTIONS[s])] if len(self.by[s]) > 1 else []), (name, "")), [self.product(m)], photos[0]["text"] if photos else "")
@@ -732,10 +732,10 @@ class Site:
 {self.head(c["title"], c["text"])}
 <section class="wrap block pick-up used"><figure><img src="img/used.webp" alt="{e(c["photo"])}"><figcaption>{e(c["caption"])}</figcaption></figure><div><h2>{e(c["heading"])}</h2><p>{e(c["intro"])}</p>
 <h3>It helps to know</h3><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in c["tell"])}</ul>
-<div class="acts"><a class="btn yellow" href="{ask}">Ask what’s in stock</a><a class="btn line" href="{self.tel}">Call us</a><a class="btn line" href="{self.wa}">WhatsApp us</a></div></div></section>
+<div class="acts"><a class="btn yellow" href="{ask}">Ask what’s in stock</a><a class="btn call" href="{self.tel}">{icon("phone")}Call us</a><a class="btn wa-solid" href="{self.wa}">{icon("whatsapp")}WhatsApp us</a></div></div></section>
 <section class="tint block"><div class="wrap"><h2>{e(c["check"])}</h2><p class="under">{e(c["check_text"])}</p>{self.answers([(e(a), e(b)) for a, b in c["checks"]], "h3")}</div></section>
 <section class="block"><div class="wrap split"><div><h2>{e(c["order"])}</h2><div class="acts"><a class="btn line" href="viewing.html?about=Used%20excavator">Arrange a viewing</a></div></div><ol class="steps">{steps}</ol></div></section>
-<section class="tint block"><div class="wrap"><h2>{e(c["smaller"][0])}</h2><p class="under">{e(c["smaller"][1])}</p><div class="acts"><a class="btn" href="mini-excavators.html">See mini excavators</a><a class="btn line" href="compare.html">Compare machines</a></div></div></section>''', image="img/share-used.jpg", image_text=c["photo"], trail=((e(c["title"]), ""),))
+<section class="tint block"><div class="wrap"><h2>{e(c["smaller"][0])}</h2><p class="under">{e(c["smaller"][1])}</p><div class="acts"><a class="btn line" href="mini-excavators.html">See mini excavators</a><a class="btn line" href="compare.html">Compare machines</a></div></div></section>''', image="img/share-used.jpg", image_text=c["photo"], trail=((e(c["title"]), ""),))
 
     def london(self):
         """Buying in London: real prices, narrow access, viewings and delivery."""
@@ -750,7 +750,7 @@ class Site:
 {self.head(c["title"], c["text"])}
 <section class="wrap block"><h2>{e(c["prices"][0])}</h2><p class="under">{e(c["prices"][1])}</p>{self.cards([m for m in ready if prices(m)])}<p class="after">{self.words(c["more"])}</p></section>
 <section class="tint block"><div class="wrap"><h2 id="fit-h">{e(c["fit"][0])}</h2><p class="under">{e(c["fit"][1])}</p><div class="fit"><table class="widths" aria-labelledby="fit-h"><thead><tr><th scope="col">Machine</th><th scope="col">Width</th><th scope="col">Price</th></tr></thead><tbody>{rows}</tbody></table><div><h3>{e(c["measure"][0])}</h3>{ticks(c["measure"][1])}</div></div></div></section>
-<section class="uk block"><div class="wrap"><div class="say"><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p></div><div class="map"><img src="img/london-map.svg" alt="Map of London, with the River Thames running through it" width="960" height="742"{LAZY}><ul class="areas"><li>Central London</li><li>Greater London</li><li>River Thames</li></ul></div><div>{ticks(c["deliver"][2])}{self.postcode()}<div class="see-one"><h3>{e(c["see"][0])}</h3><p>{e(c["see"][1])}</p><div class="acts"><a class="btn yellow" href="viewing.html">Arrange a viewing</a><a class="btn line" href="{self.tel}">Call us</a></div></div></div></div></section>
+<section class="uk block"><div class="wrap"><div class="say"><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p></div><div class="map"><img src="img/london-map.svg" alt="Map of London, with the River Thames running through it" width="960" height="742"{LAZY}><ul class="areas"><li>Central London</li><li>Greater London</li><li>River Thames</li></ul></div><div>{ticks(c["deliver"][2])}{self.postcode()}<div class="see-one"><h3>{e(c["see"][0])}</h3><p>{e(c["see"][1])}</p><div class="acts"><a class="btn yellow" href="viewing.html">Arrange a viewing</a><a class="btn call" href="{self.tel}">{icon("phone")}Call us</a></div></div></div></div></section>
 <section class="tint block"><div class="wrap"><h2>Common questions</h2>{self.answers(told, "h3")}<div class="acts"><a class="btn yellow" href="enquire.html">Get a quote</a><a class="btn line" href="mini-excavators.html">See all mini excavators</a></div></div></section>''', image=c["share"], image_text="Mini diggers for sale in London", trail=((e(c["title"]), ""),))
 
     def rules(self, path, title, text, search, parts):
@@ -781,10 +781,11 @@ class Site:
         return tiles
 
     def missing(self):
-        body = f'''{self.head("We can’t find that page", "The link may be old, or the machine may have sold. Try one of these instead.")}
+        body = f'''<div class="wrap lost-top"><h1>You’re lost. So are we.</h1><p>That page isn’t here. The link may be old, or the machine may have sold. Try one of these instead.</p>
+<div class="lost"><picture><source media="(max-width: 48rem)" srcset="/img/lost-s.webp"><img src="img/lost.webp" alt="A mini digger scratching its roof over an upside-down map, beside a forklift and a tipper that are lost too"></picture><canvas aria-hidden="true"></canvas><button class="btn line" type="button" hidden>Pause</button></div></div>
 <section class="wrap block types"><div class="faq-top"><div><h2>What are you looking for?</h2></div><a class="more-link" href="machines.html">See all machines{ARROW}</a></div><ul class="tiles">{"".join(self.tiles()[:4])}</ul></section>
-<section class="tint block"><div class="wrap"><h2>Still can’t find it?</h2><p class="under">Tell us what you need and we’ll point you to the right machine.</p><div class="acts"><a class="btn" href="{self.wa}">WhatsApp us</a><a class="btn line" href="{self.tel}">Call {self.phone}</a><a class="btn line" href="callback.html">Request a call back</a></div></div></section>'''
-        page = self.shell("404.html", "Page Not Found | " + self.site, "", body)
+<section class="tint block"><div class="wrap"><h2>Still can’t find it?</h2><p class="under">Tell us what you need and we’ll point you to the right machine.</p><div class="acts"><a class="btn wa-solid" href="{self.wa}">{icon("whatsapp")}WhatsApp us</a><a class="btn call" href="{self.tel}">{icon("phone")}Call {self.phone}</a><a class="btn line" href="callback.html">Request a call back</a></div></div></section>'''
+        page = self.shell("404.html", "Page Not Found | " + self.site, "", body, script='<script type="module" src="js/lost-page.js"></script>')
         return re.sub(r'(href|src)="(?![#/]|\w+:)', r'\1="/', page).replace('"./js/', '"/js/')  # works however deep the wrong address was
 
     def pages(self):

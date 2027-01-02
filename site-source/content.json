@@ -102,12 +102,12 @@
     "title": "Mini Excavators and machinery, in the UK and ready to go",
     "text": "New machines from Rippa, Huawai and Titan. We check them at the factory, and you can see one in London before you buy.",
     "button": {
-     "label": "See all machines",
-     "to": "machines"
-    },
-    "second": {
      "label": "Get a quote",
      "to": "quote"
+    },
+    "second": {
+     "label": "See all machines",
+     "to": "machines"
     }
    },
    {

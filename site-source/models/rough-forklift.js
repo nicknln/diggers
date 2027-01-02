@@ -204,5 +204,5 @@ Object.assign(sun.shadow.camera, { left: -6, right: 6, top: 6, bottom: -5 }); su
 set(LOW, 0, 0);
 if (worked) real({ scene, frame: root, clean: true });
 const moving = { channels: ['lift', 'tilt', 'steer'], pose: ({ lift: u = 0, tilt: k = 0, steer: s = 0 }) => set(LOW + 0.05 * Math.max(k, Math.min(1, u * 9)) + (TOP - 0.05) * u, 6 * k, 32 * s), work: [{ tilt: 1 }, { lift: 1 }, { tilt: 0 }, { lift: 0 }] };
-return { draw, steer, root, view: { ground, scene, render, load, keep: [root], follow: root, moving } };
+return { draw, steer, root, carriage, HEEL, view: { ground, scene, render, load, keep: [root], follow: root, moving } };
 }
