@@ -898,23 +898,28 @@
     {
      "src": "img/d-he10b-1.webp",
      "text": "Yellow Huawai HE-10B excavators in a row",
+     "whole": true,
      "thumb": "img/he10b.webp"
     },
     {
-     "src": "img/d-he10b-2.webp",
-     "text": "Orange Huawai HE-10B with its arm folded"
+     "src": "img/d-he10b-2-trim.webp",
+     "text": "Orange Huawai HE-10B with its arm folded",
+     "whole": true
     },
     {
      "src": "img/d-he10b-3.webp",
-     "text": "HE-10B from the front, showing how narrow it is"
+     "text": "HE-10B from the front, showing how narrow it is",
+     "whole": true
     },
     {
      "src": "img/d-he10b-4.webp",
-     "text": "Hand levers in front of the seat"
+     "text": "Hand levers in front of the seat",
+     "whole": true
     },
     {
      "src": "img/d-he10b-5.webp",
-     "text": "Arm and bucket"
+     "text": "Arm and bucket",
+     "whole": true
     },
     {
      "src": "img/d-he10b-6.webp",
@@ -988,8 +993,9 @@
      "thumb": "img/r06-side.webp"
     },
     {
-     "src": "img/d-r06-10.webp",
-     "text": "R06 Eco with its bucket curled in"
+     "src": "img/d-r06-10-trim.webp",
+     "text": "R06 Eco with its bucket curled in",
+     "whole": true
     },
     {
      "src": "img/d-r06-11.webp",
@@ -997,11 +1003,13 @@
     },
     {
      "src": "img/d-r06-2.webp",
-     "text": "Black adjustable seat"
+     "text": "Black adjustable seat",
+     "whole": true
     },
     {
      "src": "img/d-r06-3.webp",
-     "text": "Control levers and rubber floor mat"
+     "text": "Control levers and rubber floor mat",
+     "whole": true
     },
     {
      "src": "img/d-r06-4.webp",
@@ -1184,6 +1192,7 @@
     {
      "src": "img/d-r10eco-1.webp",
      "text": "Blue Rippa R10 Eco with its buckets and breaker",
+     "whole": true,
      "thumb": "img/r10eco.webp"
     },
     {
@@ -1196,18 +1205,20 @@
     },
     {
      "src": "img/d-r10eco-3.webp",
-     "text": "Front guard with levers and gauges"
+     "text": "Front guard with levers and gauges",
+     "whole": true
     },
     {
      "src": "img/d-r10eco-4.webp",
-     "text": "Arm with the hydraulic finger"
+     "text": "Arm with the hydraulic finger",
+     "whole": true
     },
     {
      "src": "img/d-r10eco-5.webp",
      "text": "Engine with the cover open"
     },
     {
-     "src": "img/d-r10eco-6.webp",
+     "src": "img/d-r10eco-6-straight.webp",
      "text": "R10 Eco with its buckets and breaker, seen from the side"
     },
     {
@@ -1341,15 +1352,18 @@
     {
      "src": "img/d-he18b-1.webp",
      "text": "Light blue Huawai HE-18B with its arm raised",
+     "whole": true,
      "thumb": "img/he18b.webp"
     },
     {
      "src": "img/d-he18b-2.webp",
-     "text": "Black bucket"
+     "text": "Black bucket",
+     "whole": true
     },
     {
      "src": "img/d-he18b-3.webp",
-     "text": "Breaker and tool kit"
+     "text": "Breaker and tool kit",
+     "whole": true
     },
     {
      "src": "img/d-he18b-4.webp",
@@ -1451,6 +1465,7 @@
     {
      "src": "img/d-r10k-2.webp",
      "text": "Seat with armrest controls",
+     "whole": true,
      "thumb": "img/r10-3d.webp"
     },
     {
@@ -1467,7 +1482,8 @@
     },
     {
      "src": "img/d-r10k-5.webp",
-     "text": "R10 Kubota from behind"
+     "text": "R10 Kubota from behind",
+     "whole": true
     },
     {
      "src": "img/d-r10k-6.webp",
@@ -1643,19 +1659,23 @@
     {
      "src": "img/d-r13-1.webp",
      "text": "Blue Rippa R13 Pro in front of the yard sign",
+     "whole": true,
      "thumb": "img/r13.webp"
     },
     {
      "src": "img/d-r13-8.webp",
-     "text": "R13 Pro from the side"
+     "text": "R13 Pro from the side",
+     "whole": true
     },
     {
      "src": "img/d-r13-9.webp",
-     "text": "Seat and joystick controls"
+     "text": "Seat and joystick controls",
+     "whole": true
     },
     {
-     "src": "img/d-r13-10.webp",
-     "text": "R13 Pro with a breaker fitted"
+     "src": "img/d-r13-10-trim.webp",
+     "text": "R13 Pro with a breaker fitted",
+     "whole": true
     },
     {
      "src": "img/d-r13-11.webp",
@@ -1835,7 +1855,8 @@
     },
     {
      "src": "img/rippa-r15-outdoors.webp",
-     "text": "R15 Eco outdoors (Rippa’s picture)"
+     "text": "R15 Eco outdoors (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -1925,7 +1946,8 @@
    "photos": [
     {
      "src": "img/rippa-r15-cab-white.webp",
-     "text": "R15 Eco with a glass cab (Rippa’s picture)"
+     "text": "R15 Eco with a glass cab (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -2023,7 +2045,8 @@
     },
     {
      "src": "img/rippa-r18-outdoors.webp",
-     "text": "R18 Pro outdoors (Rippa’s picture)"
+     "text": "R18 Pro outdoors (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -2217,7 +2240,8 @@
     },
     {
      "src": "img/rippa-r32-outdoors.webp",
-     "text": "R32 Pro outdoors (Rippa’s picture)"
+     "text": "R32 Pro outdoors (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -2398,7 +2422,8 @@
     },
     {
      "src": "img/rippa-r65-outdoors.webp",
-     "text": "R65 Pro outdoors (Rippa’s picture)"
+     "text": "R65 Pro outdoors (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -2488,7 +2513,8 @@
     },
     {
      "src": "img/rippa-r82-outdoors.webp",
-     "text": "R82 Pro outdoors (Rippa’s picture)"
+     "text": "R82 Pro outdoors (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -2574,11 +2600,13 @@
    "photos": [
     {
      "src": "img/r480.webp",
-     "text": "Black Dozer R480 with its bucket on the ground"
+     "text": "Black Dozer R480 with its bucket on the ground",
+     "whole": true
     },
     {
      "src": "img/r480-front.webp",
-     "text": "Black Dozer R480 from the front"
+     "text": "Black Dozer R480 from the front",
+     "whole": true
     },
     {
      "src": "img/r480-kit.webp",
@@ -2665,7 +2693,8 @@
    "photos": [
     {
      "src": "img/r420.webp",
-     "text": "Yellow Dozer R420 with a black bucket"
+     "text": "Yellow Dozer R420 with a black bucket",
+     "whole": true
     }
    ],
    "specs": [
@@ -3194,20 +3223,23 @@
      "text": "Green and blue Titan 504 Tractors side by side in the yard"
     },
     {
-     "src": "img/tractor-agri.webp",
-     "text": "Blue Titan 504 with agri tyres"
+     "src": "img/tractor-agri-trim.webp",
+     "text": "Blue Titan 504 with agri tyres",
+     "whole": true
     },
     {
-     "src": "img/tractor-turf.webp",
-     "text": "Green Titan 504 with turf tyres"
+     "src": "img/tractor-turf-trim.webp",
+     "text": "Green Titan 504 with turf tyres",
+     "whole": true
     },
     {
      "src": "img/tractor-mowing.webp",
      "text": "Titan 504 cutting grass"
     },
     {
-     "src": "img/tractor-behind.webp",
-     "text": "Turf tyre model from behind"
+     "src": "img/tractor-behind-trim.webp",
+     "text": "Turf tyre model from behind",
+     "whole": true
     },
     {
      "src": "img/tractor-blue.webp",
@@ -3300,15 +3332,18 @@
    "photos": [
     {
      "src": "img/bucket-front.webp",
-     "text": "Black rock bucket from the front, with six yellow teeth and yellow side cutters"
+     "text": "Black rock bucket from the front, with six yellow teeth and yellow side cutters",
+     "whole": true
     },
     {
      "src": "img/bucket-angle.webp",
-     "text": "Six teeth and bolt-on side cutters"
+     "text": "Six teeth and bolt-on side cutters",
+     "whole": true
     },
     {
      "src": "img/bucket-side.webp",
-     "text": "Wear blocks along the base"
+     "text": "Wear blocks along the base",
+     "whole": true
     },
     {
      "src": "img/bucket-pin.webp",
@@ -3379,7 +3414,8 @@
     },
     {
      "src": "img/forklift-front.webp",
-     "text": "Forklift mast and forks"
+     "text": "Forklift mast and forks",
+     "whole": true
     },
     {
      "src": "img/forklift-engine.webp",
@@ -3434,19 +3470,23 @@
    "photos": [
     {
      "src": "img/forklift35-yard.webp",
-     "text": "Two Titan 3.5 ton off-road forklifts in the yard, one grey and one red"
+     "text": "Two Titan 3.5 ton off-road forklifts in the yard, one grey and one red",
+     "whole": true
     },
     {
      "src": "img/forklift35-raised.webp",
-     "text": "Red forklift with its forks raised"
+     "text": "Red forklift with its forks raised",
+     "whole": true
     },
     {
      "src": "img/forklift35-front.webp",
-     "text": "Front view, with the mast, load guard and forks"
+     "text": "Front view, with the mast, load guard and forks",
+     "whole": true
     },
     {
-     "src": "img/forklift35-corner.webp",
-     "text": "Cab, front lights and off-road tyre"
+     "src": "img/forklift35-corner-straight.webp",
+     "text": "Cab, front lights and off-road tyre",
+     "whole": true
     },
     {
      "src": "img/forklift35-wheels.webp",
@@ -3526,19 +3566,23 @@
     {
      "src": "img/dumper.webp",
      "text": "Yellow Titan Tracked Dumper with a black front scoop",
+     "whole": true,
      "thumb": "img/barrow.webp"
     },
     {
      "src": "img/dumper-scoop.webp",
-     "text": "Scoop lifting over the skip"
+     "text": "Scoop lifting over the skip",
+     "whole": true
     },
     {
      "src": "img/dumper-raised.webp",
-     "text": "Skip raised on its lift"
+     "text": "Skip raised on its lift",
+     "whole": true
     },
     {
      "src": "img/dumper-tipping.webp",
-     "text": "Skip tipping out"
+     "text": "Skip tipping out",
+     "whole": true
     },
     {
      "src": "img/dumper-engine.webp",
@@ -3616,24 +3660,29 @@
    ],
    "photos": [
     {
-     "src": "img/tipper-front.webp",
-     "text": "Green Titan tracked tipper with its remote control on top"
+     "src": "img/tipper-front-trim.webp",
+     "text": "Green Titan tracked tipper with its remote control on top",
+     "whole": true
     },
     {
-     "src": "img/tipper-pallet.webp",
-     "text": "Carrying a full pallet with the side folded down"
+     "src": "img/tipper-pallet-trim.webp",
+     "text": "Carrying a full pallet with the side folded down",
+     "whole": true
     },
     {
-     "src": "img/tipper-tipped.webp",
-     "text": "Tray tipped sideways with the side folded down"
+     "src": "img/tipper-tipped-trim.webp",
+     "text": "Tray tipped sideways with the side folded down",
+     "whole": true
     },
     {
-     "src": "img/tipper-rams.webp",
-     "text": "The two red rams that tip the tray"
+     "src": "img/tipper-rams-trim.webp",
+     "text": "The two red rams that tip the tray",
+     "whole": true
     },
     {
-     "src": "img/tipper-box.webp",
-     "text": "Control box with the emergency stop button"
+     "src": "img/tipper-box-trim.webp",
+     "text": "Control box with the emergency stop button",
+     "whole": true
     },
     {
      "src": "img/tipper-back.webp",
@@ -3725,7 +3774,8 @@
     },
     {
      "src": "img/generator-stop.webp",
-     "text": "Emergency stop side"
+     "text": "Emergency stop side",
+     "whole": true
     },
     {
      "src": "img/generator-side.webp",
