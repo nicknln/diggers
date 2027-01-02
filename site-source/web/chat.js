@@ -62,7 +62,7 @@ export function answer(text) {
   if (has(/\b(opening|open|hours|closed?|weekends?|saturday|sunday|what time)\b/)) return { html: `<p>We’re open ${esc(FACTS.hours)}</p>`, person: has(/\b(weekends?|saturday|sunday)\b/) ? 'If you need another time, ask us.' : false };
   if (has(/\b(where|address|located|location|based)\b/)) return { html: '<p>We’re in the UK, and viewings are by arrangement. The website doesn’t list our address.</p>' + page('viewing', 'Arrange a viewing'), person: 'Ask us where to come.' };
   if (has(/\b(phone|telephone|number|email|contact|ring)\b/)) return { html: `<p>Call <a href="tel:${FACTS.phone.replace(/ /g, '')}">${FACTS.phone}</a> or email <a href="mailto:${FACTS.email}">${FACTS.email}</a>. We’re open ${esc(FACTS.hours)}</p>`, person: 'Or message us on WhatsApp.' };
-  if (has(/\b(used|second ?hand|13 ton|20 ton|40 ton)\b/) && !found.length) return { html: `<p>Yes, we sell used excavators. ${esc(FACTS.used)} Stock changes, so ask us what’s in.</p>`, person: 'Tell us the size you’re after.' };
+  if (has(/\b(used|second ?hand|13 ton|20 ton|40 ton)\b/) && !found.length) return { html: `<p>Yes, we sell used excavators. ${esc(FACTS.used)} Stock changes, so ask us what’s in.</p><p><a href="used-excavators.html">See used excavators</a></p>`, person: 'Tell us the size you’re after.' };
 
   // Sizes and budgets across the range
   const s = size(q), pounds = q.match(/(?:£ ?|under |below |less than |budget (?:of |is )?|up to |around |about )(\d+(?:\.\d+)?) ?(k|grand)?/), cash = pounds && !s && +pounds[1] * (pounds[2] ? 1000 : 1);

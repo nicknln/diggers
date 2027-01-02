@@ -605,3 +605,11 @@ a[href^="tel:"] { white-space: nowrap; }
 
 /* Whose photos they are, under the pictures */
 .credit { margin: 0.5rem 0 0; color: var(--muted); font-size: 0.875rem; line-height: 1.5; } .shots:has(.spin) .credit { order: 5; }
+
+/* Used excavators: the photo with its caption, and a plain ticked list beside it */
+.pick-up.used > figure { margin: 0; } .pick-up.used figure img { display: block; width: 100%; height: auto; border-radius: 3px; } .pick-up.used figcaption { margin-top: 0.5rem; font-size: 1rem; color: var(--muted); }
+.pick-up.used .ticks { columns: 1; } .pick-up.used .ticks li { display: list-item; padding-block: 0.5rem; border-top: 0; }
+.pick-up.used h3 { margin-top: 1.25rem; font-size: 1.125rem; } .pick-up.used h3 + .ticks { margin-top: 0.25rem; } .under + .answers { margin-top: 1.5rem; }
+
+/* Pages for one type of machine */
+.drop .all-of { margin: 0; } .drop .all-of a { display: flex; align-items: center; min-height: 2.875rem; font-weight: 600; } .tint .answers + .acts { margin-top: 2rem; }

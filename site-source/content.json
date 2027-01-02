@@ -323,6 +323,236 @@
    "visit_text": "Tell us which machine you’d like to look at and we’ll arrange a time.",
    "find": "When we’re open"
   },
+  "group_pages": {
+   "diggers": {
+    "search": [
+     "Mini Diggers and Mini Excavators for Sale UK",
+     "New mini diggers for sale in the UK, from micro diggers under 750 mm wide to 3.2 ton machines. Compare prices, widths and digging depths."
+    ],
+    "text": "Also called mini diggers. New machines from 747 kg to 3.2 tons, with delivery across the UK.",
+    "share": "img/share-hero.jpg",
+    "jobs_title": "Which mini digger suits your job?",
+    "jobs_text": "Start with the narrowest gap it has to get through, then check how deep you need to dig.",
+    "jobs": [
+     {
+      "title": "Back gardens and narrow gates",
+      "text": "The [Rippa R06 Eco](rippa-r06-eco.html) is 747 mm wide and the [Huawai HE-10B](huawai-he-10b.html) is 750 mm, so both suit tight access."
+     },
+     {
+      "title": "Footings, fence posts and drainage",
+      "text": "The [Rippa R10 Eco](rippa-r10-eco.html) and [Rippa R10 Kubota](rippa-r10-kubota.html) are 1 ton diggers that dig down to 1.83 m."
+     },
+     {
+      "title": "Driveways and landscaping",
+      "text": "The [Rippa R13 Pro](rippa-r13-pro.html) suits driveways and light groundworks. The [Rippa R15 Eco](rippa-r15-eco.html) is a little heavier, for levelling ground."
+     },
+     {
+      "title": "Stumps, roots and deeper trenches",
+      "text": "The [Rippa R18 Pro](rippa-r18-pro.html) digs down to 2.63 m and is just under 1 m wide with its tracks in. The [Huawai HE-18B](huawai-he-18b.html) digs to 2 m."
+     },
+     {
+      "title": "Farm work and preparing sites",
+      "text": "The [Rippa R22 Pro](rippa-r22-pro.html) weighs 2.4 tons and has a closed cab."
+     },
+     {
+      "title": "Pools, ponds and light building work",
+      "text": "The [Rippa R32 Pro](rippa-r32-pro.html) digs deepest of our mini excavators, down to 2.83 m."
+     }
+    ],
+    "questions": [
+     {
+      "title": "How much is a mini digger?",
+      "text": "Ours start at {low}. Each machine’s page shows its price, or a button to ask for it."
+     },
+     {
+      "title": "How deep can a mini digger dig?",
+      "text": "Ours dig from 1.2 m to 2.83 m. For deeper work, see our [small excavators](small-excavators.html)."
+     },
+     {
+      "title": "Can I tow a mini digger?",
+      "text": "Often, if the trailer and its load are within your licence and your vehicle’s towing limit. [See our towing answer](questions.html#q2)."
+     },
+     {
+      "title": "Can I see one before I buy?",
+      "text": "Yes. [Arrange a viewing](viewing.html) and tell us which machine you’d like to look at."
+     }
+    ]
+   },
+   "small": {
+    "search": [
+     "Small Excavators for Sale UK, 5.8 to 8.3 Ton",
+     "New small excavators for sale in the UK, from 5.8 to 8.3 tons, with closed cabs. Compare widths, weights, reach and digging depths."
+    ],
+    "text": "Bigger diggers with a closed cab, from 5.8 to 8.3 tons. Delivery across the UK.",
+    "share": "img/share-rippa-r57-pro.jpg",
+    "jobs_title": "Which one suits your job?",
+    "jobs_text": "All three have a closed cab. The main differences are weight, width and how far they dig and reach.",
+    "jobs": [
+     {
+      "title": "Small foundations and regular site work",
+      "text": "The [Rippa R57 Pro](rippa-r57-pro.html) is the lightest of the three. It digs down to 3.79 m and reaches 6.16 m."
+     },
+     {
+      "title": "Utility trenches",
+      "text": "The [Rippa R65 Pro](rippa-r65-pro.html) digs deepest, down to 4.1 m, and is only 10 mm wider than the R57 Pro."
+     },
+     {
+      "title": "Moving a lot of earth",
+      "text": "The [Rippa R82 Pro](rippa-r82-pro.html) is the heaviest, with an 800 mm bucket and a reach of 6.7 m."
+     }
+    ],
+    "questions": [
+     {
+      "title": "What’s the difference between a mini and a small excavator?",
+      "text": "Mostly size. Our [mini excavators](mini-excavators.html) weigh up to 3.2 tons and dig down to 2.83 m. Our small excavators start at 5.8 tons and dig to at least 3.79 m."
+     },
+     {
+      "title": "How wide are they?",
+      "text": "From 1,885 mm for the R57 Pro to 2,242 mm for the R82 Pro. Measure your narrowest point and leave room each side."
+     },
+     {
+      "title": "Can I tow one behind a car or van?",
+      "text": "No, they’re too heavy for that. See [how delivery works](delivery.html), or send us your postcode for a price."
+     },
+     {
+      "title": "Do you sell anything bigger?",
+      "text": "Yes, [used excavators](used-excavators.html) up to 40 tons. Stock changes, so ask us what’s in."
+     }
+    ]
+   },
+   "loaders": {
+    "search": [
+     "Skid Steer Loaders for Sale UK",
+     "New skid steer loaders for sale in the UK, tracked and wheeled, carrying from 102 kg to 1,050 kg. Compare loads, weights and engines."
+    ],
+    "text": "Compact loaders for soil and rubble, on tracks or wheels. Delivery across the UK.",
+    "share": "img/share-rippa-rs20.jpg",
+    "jobs_title": "Which loader suits your job?",
+    "jobs_text": "Start with how much you need to carry at a time, then check the ground and the access.",
+    "jobs": [
+     {
+      "title": "Gardens and light loading",
+      "text": "The [Rippa RS03](rippa-rs03.html) carries 102 kg and the [Rippa RS04](rippa-rs04.html) carries 175 kg. Both run on rubber tracks."
+     },
+     {
+      "title": "Lower-priced tracked loaders",
+      "text": "The [Huawai Dozer R420](dozer-r420.html) carries 250 kg. The bigger [Huawai Dozer R480](dozer-r480.html) carries 450 kg."
+     },
+     {
+      "title": "Landscaping and groundwork",
+      "text": "The [Rippa RS05](rippa-rs05.html) carries 320 kg. The [Rippa RS06](rippa-rs06.html) carries 325 kg and has a more powerful engine for attachments."
+     },
+     {
+      "title": "Longer days in a cab",
+      "text": "The [Rippa RS07](rippa-rs07.html) has a seat and a closed cab, and carries 300 kg."
+     },
+     {
+      "title": "Yards, farms and clearing snow",
+      "text": "The [Rippa RS10](rippa-rs10.html) runs on four wheels and carries 500 kg."
+     },
+     {
+      "title": "Heavy loading on larger sites",
+      "text": "The [Rippa RS20](rippa-rs20.html) carries 1,050 kg and runs on rubber tracks."
+     }
+    ],
+    "questions": [
+     {
+      "title": "How much is a skid steer loader?",
+      "text": "Ours start at {low}. Each machine’s page shows its price, or a button to ask for it."
+     },
+     {
+      "title": "Should I choose tracks or wheels?",
+      "text": "Tracks spread the weight, so they suit soft or uneven ground. Wheels suit hard surfaces such as yards."
+     },
+     {
+      "title": "Will one fit through a garden gate?",
+      "text": "Most of ours are 1,100 to 1,150 mm wide, so a standard garden gate is usually too narrow. Measure your narrowest point first."
+     },
+     {
+      "title": "What attachments can I get?",
+      "text": "Forks, an auger, a sweeper and a mower are made for the R480. [Ask us] about the others."
+     }
+    ]
+   }
+  },
+  "used_page": {
+   "title": "Used Excavators",
+   "text": "Larger machines, up to 40 tons. Stock changes, so ask us what’s in.",
+   "search": [
+    "Used Excavators for Sale, up to 40 Tons",
+    "Used excavators for sale in the UK, up to 40 tons. Ask what’s in stock, come and see one before you buy, and have it delivered across the UK."
+   ],
+   "photo": "Yellow Komatsu PC130 tracked excavator with its arm stretched out, parked beside trees",
+   "caption": "A Komatsu PC130. Ask us which machines are in now.",
+   "heading": "Tell us what you’re looking for",
+   "intro": "Used machines come and go, so we don’t list them all here. Tell us the size you need and we’ll tell you what we have.",
+   "tell": [
+    "The size or weight you’re after",
+    "The job, and how deep you need to dig",
+    "Any buckets or attachments",
+    "Your budget",
+    "Your postcode, if you’d like it delivered"
+   ],
+   "check": "What to check on a used excavator",
+   "check_text": "Worth looking at on any used machine, wherever you buy it.",
+   "checks": [
+    [
+     "Hours and service records",
+     "Check the hour meter against the wear you can see. Ask what’s been serviced or replaced, and when."
+    ],
+    [
+     "Tracks and undercarriage",
+     "Look at the tracks, rollers, sprockets and idlers. They’re costly to replace, so wear here matters."
+    ],
+    [
+     "Pins and bushes",
+     "Move the boom, arm and bucket, and watch the joints. A lot of play means worn pins or bushes."
+    ],
+    [
+     "Hydraulics",
+     "Look for leaks at the rams, hoses and pump. Every movement should be smooth, with no jerking or drifting."
+    ],
+    [
+     "Engine",
+     "Try to see it start from cold. Watch for heavy smoke, knocking, or oil and coolant leaks."
+    ],
+    [
+     "Turning",
+     "Turn the top all the way round, both ways. It should move evenly, without grinding or knocking."
+    ],
+    [
+     "Cab and safety",
+     "Check the seat belt, glass, lights, horn and controls all work. Ask if the manual comes with it."
+    ],
+    [
+     "Serial number",
+     "Check the number on the plate matches the paperwork."
+    ]
+   ],
+   "order": "How it works",
+   "steps": [
+    [
+     "Tell us what you need",
+     "Send the form, call or WhatsApp us."
+    ],
+    [
+     "Hear what’s in stock",
+     "We’ll tell you what we have and the price, with and without VAT."
+    ],
+    [
+     "Come and see it",
+     "Arrange a viewing, so you can look the machine over before you decide."
+    ],
+    [
+     "Collect it or have it delivered",
+     "Pick it up from our yard, or we’ll price delivery to your postcode."
+    ]
+   ],
+   "smaller": [
+    "Need something smaller?",
+    "We sell new mini and small excavators too, with sizes and digging depths side by side."
+   ]
+  },
   "delivery_page": {
    "title": "Collection and delivery",
    "text": "Collect it straight from our yard, or have it delivered across the UK.",
@@ -398,6 +628,30 @@
      "words": "deliver delivery collect postcode trailer weight price uk"
     },
     {
+     "name": "Mini Excavators",
+     "to": "mini-excavators.html",
+     "text": "All our mini diggers, with prices and sizes",
+     "words": "mini digger diggers micro excavator excavators"
+    },
+    {
+     "name": "Small Excavators",
+     "to": "small-excavators.html",
+     "text": "From 5.8 to 8.3 tons, with closed cabs",
+     "words": "small digger diggers excavator 5 ton 6 ton 8 ton"
+    },
+    {
+     "name": "Skid Steer Loaders",
+     "to": "skid-steer-loaders.html",
+     "text": "All our loaders, on tracks or wheels",
+     "words": "skid steer loader loaders tracked wheeled dozer skip"
+    },
+    {
+     "name": "Used Excavators",
+     "to": "used-excavators.html",
+     "text": "Larger machines, up to 40 tons",
+     "words": "used second hand secondhand large big excavator digger 13 ton 20 ton 40 ton komatsu pc130"
+    },
+    {
      "name": "Get a quote",
      "to": "enquire.html",
      "text": "Tell us the machine and where you are",
@@ -470,7 +724,7 @@
       },
       {
        "title": "Do you sell used excavators?",
-       "text": "Yes, larger machines up to 40 tons. Stock changes, so [ask us] what’s in."
+       "text": "Yes, larger machines up to 40 tons. Stock changes, so see [used excavators](used-excavators.html) or [ask us] what’s in."
       }
      ]
     },
@@ -530,7 +784,8 @@
    "kind": "Mini Excavator",
    "gist": "Our lowest-priced digger, narrow enough for most garden gates.",
    "price": 2500,
-   "description": "The lowest priced. At 750 mm wide it fits through most doorways and garden gates.",
+   "description": "Our lowest-priced digger, for small garden jobs, shallow trenches and planting holes. At 750 mm wide, it fits through most doorways and garden gates.\n\nIt suits homeowners and anyone who wants a simple digger without spending more than they need to. It weighs 980 kg, digs down to 1.2 m and reaches 2.45 m, with a diesel engine, rubber tracks and a canopy. It comes with one bucket, so tell us if you need other sizes.\n\nNeed to dig deeper? The Rippa R10 Eco digs down to 1.83 m and comes with three buckets and a breaker. It’s 912 mm wide, so measure your gate first.",
+   "good_for": ["Small garden jobs", "Shallow trenches", "Narrow gates and doorways"],
    "photos": [
     {
      "src": "img/d-he10b-1.webp",
@@ -960,7 +1215,8 @@
    "kind": "Mini Excavator",
    "gist": "Our biggest Huawai digger, digging to 2 m.",
    "price": 7500,
-   "description": "Our biggest Huawai. It digs to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.",
+   "description": "Our biggest Huawai, for drainage trenches, footings and landscaping. It digs down to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.\n\nIt suits builders and landscapers who need more depth than a 1 ton digger gives. The tracks pull in to 950 mm for tighter access, then widen to 1,100 mm for a steadier base. The boom swings to each side, which helps when you’re digging along a wall or fence.\n\nIt has a water-cooled, three-cylinder Kubota diesel engine, and comes with three buckets, a breaker and a tool kit.\n\nNeed to go deeper? The Rippa R18 Pro weighs about the same, but digs down to 2.63 m and reaches 3.98 m.",
+   "good_for": ["Drainage trenches", "Footings", "Landscaping"],
    "photos": [
     {
      "src": "img/d-he18b-1.webp",
@@ -2620,7 +2876,8 @@
    "in_stock": true,
    "name": "Titan 504 Tractor",
    "gist": "50hp and four-wheel drive, for fields and paddocks.",
-   "description": "The price is for the tractor on its own. It comes fully assembled, not in a crate, and we can arrange delivery.",
+   "description": "A 50hp, four-wheel drive tractor for fields, paddocks and smallholdings. It comes fully assembled, not in a crate, and we can arrange delivery.\n\nIt suits anyone who wants a straightforward tractor. It has a manual gearbox and a mechanical fuel pump, with no computers. The three-point linkage, PTO shaft and two hydraulic services let you run attachments such as a flail or topper.\n\nChoose agri tyres for grip in fields and soft ground, or turf tyres if you’ll mostly be on grass you want to look after. The price is for the tractor on its own.",
+   "good_for": ["Fields and paddocks", "Cutting grass", "Smallholdings"],
    "photos": [
     {
      "src": "img/tractor.webp",
@@ -2724,7 +2981,8 @@
    "name": "Hardox Rock Bucket",
    "kind": "Excavator Bucket",
    "gist": "Tough Hardox steel, for 13 to 45 ton machines.",
-   "description": "Choose by the weight of your machine, then check the pin size matches.",
+   "description": "A heavy-duty excavator bucket for rock, rubble and stony ground, in three sizes for 13 to 45 ton machines. It’s made from Hardox, a hard steel that stands up well to wear.\n\nIt suits groundworks, demolition and quarry work, where an ordinary digging bucket would wear quickly. Each of the six teeth can be replaced, the side cutters are bolted on, and wear blocks protect the front edge. The pins come fitted.\n\nChoose by the weight of your machine, then check the pin size matches: 65 mm for 13 to 14 tons, 80 mm for 20 tons, or 90 mm for 30 to 45 tons. If your machine falls between sizes, tell us the make and model and we’ll help you check.",
+   "good_for": ["Rock and stony ground", "Demolition rubble", "Groundworks"],
    "photos": [
     {
      "src": "img/bucket-front.webp",
@@ -2844,7 +3102,8 @@
    "name": "Titan Tracked Dumper",
    "gist": "Loads itself, then lifts and tips. Only 700 mm wide.",
    "price": 3000,
-   "description": "A stand-on barrow that loads itself with a hydraulic scoop, then lifts and tips. New 2025 model.",
+   "description": "A stand-on tracked barrow for moving soil, sand, gravel and rubble. It loads itself with a hydraulic scoop, then lifts and tips.\n\nIt suits landscapers, builders and anyone tired of filling a wheelbarrow by hand. At 700 mm wide, it’s narrower than any of our diggers or loaders, so it can get through gates they can’t. Rubber tracks help it over soft or uneven ground.\n\nThe skip lifts and tips at 970 mm high, so check that against the trailer or skip you want to fill. It has a 7hp petrol engine, and it’s a new 2025 model with a 12 month warranty.\n\nMoving bigger loads? Our skid steer loaders tip from 1.54 m and higher, but most are at least 1,100 mm wide.",
+   "good_for": ["Moving soil and rubble", "Narrow gates", "Garden and landscaping jobs"],
    "photos": [
     {
      "src": "img/dumper.webp",
