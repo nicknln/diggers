@@ -1,5 +1,5 @@
 """Words for the privacy and terms pages. {office} is the registered office, kept in content.json. Change UPDATED whenever the words change."""
-UPDATED = "1 January 2027"
+UPDATED = "2 January 2027"
 PRIVACY = [
 ("Who we are", """<p>SEBMM Limited runs Mini Diggers For Sale. We decide how your details are used, and we’re responsible for looking after them.</p>
 <p>Email {mail} or call {tel}.{write}</p>"""),
@@ -11,7 +11,7 @@ PRIVACY = [
 <tr><th scope="row">Keep invoices and tax records</th><td>The law says we must</td></tr>
 <tr><th scope="row">Keep the website safe and working</th><td>Our legitimate interest in running a secure website</td></tr></tbody></table>
 <p>You don’t have to give us your details, but we need some of them to send a quote or deliver a machine. We don’t sell your details or make automatic decisions about you.</p>"""),
-("Who we share it with", """<ul><li>Cloudflare, which hosts this website and handles technical details such as your IP address</li><li>the company that provides our email</li><li>the haulier who delivers your machine</li><li>a finance company, only if you ask us about finance</li><li>our accountant, and HMRC or the police if the law says we must</li></ul>
+("Who we share it with", """<ul><li>Cloudflare, which hosts this website and handles technical details such as your IP address</li><li>the company that provides our email</li><li>the haulier who delivers your machine</li><li>a finance company, only if you ask us about finance options</li><li>our accountant, and HMRC or the police if the law says we must</li></ul>
 <p>Some of these companies may handle details outside the UK. When they do, UK law says your details must still be protected.</p>"""),
 ("How long we keep it", """<ul><li>Questions and quotes: for as long as we need them to help you, or until you ask us to delete them</li><li>Orders and invoices: for as long as tax law says we must, which is usually six years</li><li>Warranty records: until the warranty and any claim have ended</li></ul>"""),
 ("Cookies", """<p>This website doesn’t set any cookies, and it doesn’t use advertising or visitor tracking.</p>
@@ -41,8 +41,8 @@ TERMS = [
 <p>Businesses don’t have this right, so please ask us before you order if you’re not sure.</p>"""),
 ("If something’s wrong", """<p>If you’re a consumer, the machine must be as described, fit for its purpose and of satisfactory quality. If it isn’t:</p><ul><li>in the first 30 days, you can send it back for a full refund</li><li>after that, we must repair or replace it first</li><li>if that doesn’t fix it, you can have money off, or send it back for a refund</li></ul>
 <p>If you’re buying for a business, tell us as soon as you can. Your rights come from your contract with us and the law on sales between businesses.</p>"""),
-("Warranty", """<p>These come with a 12 month warranty: {warranty}. Ask us about the others.</p><p>Ask us what it covers before you buy. A warranty is on top of your legal rights, and doesn’t replace them.</p>"""),
-("Finance", """<p>Finance is available on some machines. It comes from a lender, not from us, and depends on their checks. We’ll tell you who the lender is before you apply.</p>"""),
+("Warranty", """<p>All our machines come with a 12-month warranty, and so do our rock buckets.</p><p>Ask us what it covers before you buy. A warranty is on top of your legal rights, and doesn’t replace them.</p>"""),
+("Finance", """<p><a href="contact.html?topic=Finance">Ask us about finance options</a>. Any finance comes from a lender, not from us, and depends on their checks. We’ll tell you who the lender is before you apply.</p>"""),
 ("Our responsibility", """<p>Nothing in these terms takes away your legal rights. Nothing limits our responsibility for death or injury caused by our carelessness, for fraud, or for anything else the law says we can’t limit.</p>"""),
 ("Using this website", """<p>You’re welcome to read, print and share these pages. Please don’t copy our words, photos or 3D models to sell your own machines.</p><p>We’re not responsible for other websites we link to.</p>"""),
 ("The law and complaints", """<p>The law of England and Wales applies. If you’re a consumer living in Scotland or Northern Ireland, you can also use the courts there.</p><p>If you’re unhappy, email {mail} and we’ll try to put it right.</p>"""),

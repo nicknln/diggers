@@ -23,7 +23,7 @@ for script in (*HERE.glob("web/*.js"), *HERE.glob("models/*.js")):
 (OUT / "js/ask.js").write_text((HERE / "web/ask.js").read_text().replace("sales@sebmm.co.uk", details["email"]).replace("07901 863 646", details["phone"]))
 
 # The chat only answers from these, and leaves out anything sold
-KEEP = ("slug", "name", "section", "price", "in_stock", "specs", "comes", "runs", "finance", "options")
+KEEP = ("slug", "name", "section", "price", "in_stock", "specs", "comes", "runs", "options")
 words = data["content"]
 def picture(m):
     """The small 3D picture if there is one, then the full one, then the first photo."""

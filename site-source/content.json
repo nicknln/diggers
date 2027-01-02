@@ -127,11 +127,11 @@
      },
      {
       "icon": "pound",
-      "text": "Finance on some machines"
+      "text": "[Ask us about finance options](contact.html?topic=Finance)"
      },
      {
       "icon": "shield",
-      "text": "12 month warranty on some machines"
+      "text": "12-month warranty on all machines"
      }
     ]
    },
@@ -219,7 +219,7 @@
     "picks": [
      "Do your prices include VAT?",
      "Can I see a machine before I buy?",
-     "Is finance available?",
+     "Do you offer finance?",
      "Is there a warranty?"
     ]
    }
@@ -309,7 +309,8 @@
    "topics": [
     "Price or availability",
     "Arranging a viewing",
-    "Finance or warranty",
+    "Finance",
+    "Warranty",
     "Delivery or collection",
     "Something else"
    ]
@@ -485,7 +486,7 @@
    "photo": "Yellow Komatsu PC130 tracked excavator with its arm stretched out, parked beside trees",
    "caption": "A Komatsu PC130. Ask us which machines are in now.",
    "heading": "Tell us what you’re looking for",
-   "intro": "Used machines come and go, so we don’t list them all here. Tell us the size you need and we’ll tell you what we have.",
+   "intro": "Used machines come and go, so we don’t list them all here. Tell us the size you need and we’ll tell you what we have. Each one comes with a 12-month warranty.",
    "tell": [
     "The size or weight you’re after",
     "The job, and how deep you need to dig",
@@ -655,7 +656,7 @@
      "name": "Get a quote",
      "to": "enquire.html",
      "text": "Tell us the machine and where you are",
-     "words": "quote price finance attachments"
+     "words": "quote price finance financing attachments"
     },
     {
      "name": "Arrange a viewing",
@@ -673,7 +674,7 @@
      "name": "Questions",
      "to": "questions.html",
      "text": "Licences, towing, sizes, VAT and warranty",
-     "words": "question faq vat finance warranty used help licence license ticket cpcs npors tow towing trailer gate deep depth micro digger"
+     "words": "question faq vat finance financing warranty used help licence license ticket cpcs npors tow towing trailer gate deep depth micro digger"
     },
     {
      "name": "Ask us to call you",
@@ -749,8 +750,8 @@
        "text": "Every price is shown both ways: plus VAT, then including VAT."
       },
       {
-       "title": "Is finance available?",
-       "text": "Yes, on the [finance]. [Ask us] about the others."
+       "title": "Do you offer finance?",
+       "text": "[Ask us about finance options](contact.html?topic=Finance)."
       }
      ]
     },
@@ -767,7 +768,7 @@
       },
       {
        "title": "Is there a warranty?",
-       "text": "12 months on the [warranty]. [Ask us] about the others."
+       "text": "Yes. All our machines come with a 12-month warranty. [See our terms](terms.html#warranty)."
       }
      ]
     }
@@ -853,6 +854,10 @@
     [
      "Approval",
      "CE marked"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [
@@ -1038,6 +1043,10 @@
     [
      "Storage",
      "Box behind the seat"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [
@@ -1063,7 +1072,7 @@
    "kind": "Mini Excavator",
    "gist": "A 1 ton all-rounder for footings, fence posts and drainage.",
    "price": 5500,
-   "description": "A 1 ton digger for footings, fence posts, drainage and garden work. It digs down to 1.83 m, over half a metre deeper than our R06 Eco.\n\nThe tracks and blade extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket, and the quick hitch makes changing buckets faster.\n\nIt comes with three buckets and a breaker. 2025 model with armrest controls and a 12 month warranty.",
+   "description": "A 1 ton digger for footings, fence posts, drainage and garden work. It digs down to 1.83 m, over half a metre deeper than our R06 Eco.\n\nThe tracks and blade extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket, and the quick hitch makes changing buckets faster.\n\nIt comes with three buckets and a breaker. 2025 model with armrest controls and a 12-month warranty.",
    "photos": [
     {
      "src": "img/d-r10eco-1.webp",
@@ -1304,6 +1313,10 @@
     [
      "Roof",
      "Canopy"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [
@@ -1321,7 +1334,7 @@
    "kind": "Mini Excavator",
    "gist": "Our 1 ton all-rounder, with a Kubota engine.",
    "price": 7750,
-   "description": "Our R10 with a Kubota engine, for footings, fence posts, drainage and garden work. It digs down to 1.83 m.\n\nThe Kubota is water-cooled, with glow plugs to help it start on cold mornings. You also get roof lights, a front cage and a 50 kg rear weight for balance.\n\nThe tracks extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket.\n\nIt comes with three buckets, a quick hitch and a breaker. 2026 model with a 12 month warranty.",
+   "description": "Our R10 with a Kubota engine, for footings, fence posts, drainage and garden work. It digs down to 1.83 m.\n\nThe Kubota is water-cooled, with glow plugs to help it start on cold mornings. You also get roof lights, a front cage and a 50 kg rear weight for balance.\n\nThe tracks extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady while you dig. The hydraulic finger grips rocks, timber and rubble against the bucket.\n\nIt comes with three buckets, a quick hitch and a breaker. 2026 model with a 12-month warranty.",
    "photos": [
     {
      "src": "img/d-r10k-2.webp",
@@ -1675,6 +1688,10 @@
     [
      "Hydraulic flow",
      "32.5 litres a minute"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [
@@ -1769,6 +1786,10 @@
     [
      "Fuel tank",
      "20 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -1859,6 +1880,10 @@
     [
      "Fuel tank",
      "22 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -1945,6 +1970,10 @@
     [
      "Fuel tank",
      "28 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2031,6 +2060,10 @@
     [
      "Fuel tank",
      "45 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2113,6 +2146,10 @@
     [
      "Fuel tank",
      "115 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2199,6 +2236,10 @@
     [
      "Fuel tank",
      "40 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2285,6 +2326,10 @@
     [
      "Fuel tank",
      "115 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2379,6 +2424,10 @@
     [
      "Tracks",
      "Rubber"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ]
   },
@@ -2438,6 +2487,10 @@
     [
      "Tracks",
      "Rubber"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ]
   },
@@ -2493,6 +2546,10 @@
     [
      "Tracks",
      "Rubber"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2551,6 +2608,10 @@
     [
      "Tracks",
      "Rubber"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2612,6 +2673,10 @@
     [
      "Tracks",
      "Rubber"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2670,6 +2735,10 @@
     [
      "Tracks",
      "Rubber"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2732,6 +2801,10 @@
     [
      "Tracks",
      "Rubber, or wheels"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2794,6 +2867,10 @@
     [
      "Wheels",
      "Four"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -2860,6 +2937,10 @@
     [
      "Tracks",
      "Rubber"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "comes": [],
@@ -3021,6 +3102,10 @@
     [
      "Pins",
      "Fitted"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ],
    "options": [
@@ -3041,7 +3126,7 @@
     }
    ],
    "options_title": "Three sizes",
-   "specs_note": "These details are from the bucket in our photos. Ask us to confirm them for the size you need."
+   "specs_note": "Apart from the warranty, these details are from the bucket in our photos. Ask us to confirm them for the size you need."
   },
   {
    "slug": "forklift",
@@ -3091,6 +3176,10 @@
     [
      "Lights",
      "Front work lights and indicators"
+    ],
+    [
+     "Warranty",
+     "12 months"
     ]
    ]
   },
@@ -3102,7 +3191,7 @@
    "name": "Titan Tracked Dumper",
    "gist": "Loads itself, then lifts and tips. Only 700 mm wide.",
    "price": 3000,
-   "description": "A stand-on tracked barrow for moving soil, sand, gravel and rubble. It loads itself with a hydraulic scoop, then lifts and tips.\n\nIt suits landscapers, builders and anyone tired of filling a wheelbarrow by hand. At 700 mm wide, it’s narrower than any of our diggers or loaders, so it can get through gates they can’t. Rubber tracks help it over soft or uneven ground.\n\nThe skip lifts and tips at 970 mm high, so check that against the trailer or skip you want to fill. It has a 7hp petrol engine, and it’s a new 2025 model with a 12 month warranty.\n\nMoving bigger loads? Our skid steer loaders tip from 1.54 m and higher, but most are at least 1,100 mm wide.",
+   "description": "A stand-on tracked barrow for moving soil, sand, gravel and rubble. It loads itself with a hydraulic scoop, then lifts and tips.\n\nIt suits landscapers, builders and anyone tired of filling a wheelbarrow by hand. At 700 mm wide, it’s narrower than any of our diggers or loaders, so it can get through gates they can’t. Rubber tracks help it over soft or uneven ground.\n\nThe skip lifts and tips at 970 mm high, so check that against the trailer or skip you want to fill. It has a 7hp petrol engine, and it’s a new 2025 model with a 12-month warranty.\n\nMoving bigger loads? Our skid steer loaders tip from 1.54 m and higher, but most are at least 1,100 mm wide.",
    "good_for": ["Moving soil and rubble", "Narrow gates", "Garden and landscaping jobs"],
    "photos": [
     {

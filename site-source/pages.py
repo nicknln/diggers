@@ -51,7 +51,7 @@ MODELS = {  # 3D model, still picture, what it shows
     "generator": ("generator", "generator-still", "Orange generator opening its control panel, starting up and lighting a site light"),
 }
 OTHERS = (("other", "forklift", "Forklift"), ("dumper", "dumper", "Tracked Dumper"), ("generator", "generator", "Generator"))  # 3D model, machine and short name. The home page heading adds an s
-FACTS = {"diggers": ["Width", "Weight", "Digs to"], "small": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Lift and tip", "Width", "Warranty"], "used": ["Year", "Hours", "Weight"]}
+FACTS = {"diggers": ["Width", "Weight", "Digs to"], "small": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Lift and tip", "Lifts", "Width", "Power", "Warranty"], "used": ["Year", "Hours", "Weight"]}
 OTHER_LINES = {"forklift": "Titan 2.5 ton diesel lift truck.", "dumper": "Loads itself, then lifts and tips. 700 mm wide.", "generator": "15 kW diesel in a quiet, closed cabinet."}
 SHORT = {"Operating weight": "Weight", "Maximum unloading height": "Unloads at", "Lift and tip": "Lifts to", "Four-wheel drive": "4x4"}
 SEARCH_WORDS = {"diggers": "mini excavator digger", "small": "small excavator digger", "loaders": "skid steer loader tracked", "tractors": "tractor", "buckets": "rock bucket"}  # other words people type
@@ -144,10 +144,6 @@ def prices(m):
     return [p for p in ([o["price"] for o in m["options"]] or [m["price"]]) if p]
 
 
-def together(items):
-    return items[0] if len(items) == 1 else ", ".join(items[:-1]) + " and " + items[-1]
-
-
 def millimetres(text):
     """The first width in "900 to 1,200 mm" or "1.1 m", in millimetres, for sorting. Empty if there isn't one."""
     found = re.search(r"([\d,.]+)(?: to [\d,.]+)? ?(mm|m)\b", text)
@@ -186,8 +182,6 @@ class Site:
         """Saved wording with its [square bracket] words filled in. None if it needs machines that aren't for sale."""
         ready = [m for m in self.all if not m["sold"]]
         swaps = {"[phone]": f'<a href="{self.tel}">{self.phone}</a>', "[Ask us]": '<a href="enquire.html">Ask us</a>', "[ask us]": '<a href="enquire.html">ask us</a>'}
-        for key, found in (("[finance]", [m for m in ready if m["finance"]]), ("[warranty]", [m for m in ready if dict(m["specs"]).get("Warranty") == "12 months"])):
-            swaps[key] = together([e(m["name"]) for m in found]) if found else None
         parts = re.split(r"(\[[^\[\]]+\](?:\([^()\s]+\))?)", text)  # [words] to fill in, or [words](address) for a link
         if any(x in swaps and swaps[x] is None for x in parts):
             return None
@@ -498,7 +492,7 @@ class Site:
     def compare(self, section):
         """A table of the specs that every machine of this type has in common."""
         ms = [m for m in self.by[section] if not m["sold"]]
-        labels = [k for k, _ in ms[0]["specs"] if all(k in dict(m["specs"]) for m in ms)] if len(ms) > 1 else []
+        labels = [k for k, _ in ms[0]["specs"] if k != "Warranty" and all(k in dict(m["specs"]) for m in ms)] if len(ms) > 1 else []
         if len(labels) < 3:
             return ""
         price = lambda m: f'{pounds(min(prices(m)))}<b class="plus"> + VAT</b><br><span>{pounds(round(min(prices(m)) * 1.2, 2))} inc. VAT</span>' if prices(m) else f'<a href="{self.about(m)}">Ask us<span class="vh"> for the price of the {e(m["name"])}</span></a>'
@@ -605,7 +599,7 @@ class Site:
             pin = any(o["detail"] for o in m["options"])
             rows = "".join(f'<tr><th scope="row">{e(o["label"])}</th>{f"<td>{e(o[DETAIL])}</td>" if pin else ""}<td>{f"<strong>{pounds(o[PRICE])} + VAT</strong><br>{pounds(round(o[PRICE] * 1.2, 2))} inc. VAT" if o[PRICE] else self.tip(m)}</td></tr>' for o in m["options"])
             cost = f'<table class="opts"><caption>{e(m["options_title"])}</caption><thead><tr><th scope="col">{"Fits" if pin else "Type"}</th>{HEAD if pin else ""}<th scope="col">Price</th></tr></thead><tbody>{rows}</tbody></table>'
-        text = " ".join(x for x in (e(m["description"]), "Finance is available." if m["finance"] and not sold else "") if x)
+        text = " ".join(x for x in (e(m["description"]), '<a href="contact.html?topic=Finance">Ask us about finance options</a>.' if m["finance"] and not sold else "") if x)
         extra = f'<p class="note">{self.extra(s)}</p>' if self.extra(s) and not sold else ""
         comes = f'<section><h2>{e(self.c["item_page"]["comes"])}</h2><ul class="ticks">{"".join(f"<li>{e(c)}</li>" for c in m["comes"])}</ul></section>' if m["comes"] else ""
         jobs = f'<div class="good"><h2>Good for</h2><ul>{"".join(f"<li>{e(x)}</li>" for x in m["good_for"])}</ul></div>' if m.get("good_for") and not sold else ""
@@ -756,8 +750,8 @@ class Site:
 
     def rules(self, path, title, text, search, parts):
         """The privacy and terms pages. Their words are in legal.py."""
-        office, covered = e(self.d["registered_office"]), [e(m["name"]) for m in self.all if not m["sold"] and dict(m["specs"]).get("Warranty") == "12 months"]
-        swaps = {"{mail}": f'<a href="mailto:{self.email}">{self.email}</a>', "{tel}": f'<a href="{self.tel}">{self.phone}</a>', "{company}": e(self.d["company_no"]), "{office}": f" at {office}" if office else "", "{write}": f" You can also write to {office}." if office else "", "{warranty}": together(covered)}
+        office = e(self.d["registered_office"])
+        swaps = {"{mail}": f'<a href="mailto:{self.email}">{self.email}</a>', "{tel}": f'<a href="{self.tel}">{self.phone}</a>', "{company}": e(self.d["company_no"]), "{office}": f" at {office}" if office else "", "{write}": f" You can also write to {office}." if office else ""}
         ids = [re.sub(r"[^a-z]+", "-", h.lower()).strip("-") for h, _ in parts]
         jump = "".join(f'<li><a href="#{i}">{h}</a></li>' for i, (h, _) in zip(ids, parts))
         body = "".join(f'<section aria-labelledby="{i}"><h2 id="{i}">{h}</h2>{re.sub(r"{[a-z]+}", lambda x: swaps[x.group()], words)}</section>' for i, (h, words) in zip(ids, parts))
