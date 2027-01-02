@@ -132,5 +132,5 @@ function draw(t, show = true) {
   if (show) shoot(cam);
 }
 if (worked) real({ scene, frame: ground, parts: [bucket, arm, ...links, pin], under: false, clean: true });
-return { draw, view: { cam, ground, scene, render, keep: [bucket, arm, carried, ...links, pin], arm, joints: [...links, pin, main.g], settle: () => curve(0, 3) } };
+return { draw, view: { ground, scene, render, keep: [bucket, arm, carried, ...links, pin], arm, joints: [...links, pin, main.g] } };
 }

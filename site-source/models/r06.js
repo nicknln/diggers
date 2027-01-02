@@ -12,7 +12,7 @@ const VIEW = { x: 0.82, y: 1.24, reach: 2.18 }; // what the camera looks at, and
 
 export function createR06(canvas, atWork) {
 const stage = createStage(canvas);
-const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, V, widen, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad, floor, patch } = stage;
+const { renderer, scene, render, mat, K, T, S, G, SEAT, LAMP, V, widen, add, poly, ext, plan, box, cyl, tube, ram, aim, at, rad } = stage;
 const B = mat('#0c84d8', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), IRON = mat('#4a5159', 0.46, { metalness: 0.35 }), SILVER = mat('#b9c0c6', 0.36, { metalness: 0.75 }), WORN = mat('#9aa3aa', 0.42, { metalness: 0.7 }),
   RED = mat('#d3222a', 0.4, { clean: true }), STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true });
 const { onSide, print, hose } = details({ mat, add, tube }); SEAT.color.set('#1a1d21'); SEAT.roughness = 0.4; SEAT.map = null;
@@ -80,7 +80,7 @@ const GRILLE = mat('#ffffff', 0.6, { map: comb });
 for (const s of [-1, 1]) {
   ext(poly([[-0.9, 1.17], [-0.62, 1.2], [-0.66, 1.28], [-0.64, 1.34], [-0.84, 1.37], [-0.9, 1.3]]), 0.014, GRILLE, upper, s * 0.6, 0.004);
   ext(poly([[-0.9, 1.1], [-0.65, 1.12], [-0.6, 1.04], [-0.52, 0.98], [-0.74, 0.93], [-0.87, 0.96]]), 0.014, GRILLE, upper, s * 0.6, 0.004);
-  cyl(0.19, 0.02, K, upper, -0.5, 1.14, s * 0.602, 64); cyl(0.17, 0.026, SEAT, upper, -0.5, 1.14, s * 0.602, 64); onSide(print(0.25, 0.075, words('RIPPA', '#f2f4f5', 0.98), upper), -0.5, 1.14, 0.6158, s); { const q = add(new THREE.TorusGeometry(0.15, 0.005, 8, 64), SILVER, upper, -0.5, 1.14, s * 0.615); }
+  cyl(0.19, 0.02, K, upper, -0.5, 1.14, s * 0.602, 64); cyl(0.17, 0.026, SEAT, upper, -0.5, 1.14, s * 0.602, 64); onSide(print(0.25, 0.075, words('RIPPA', '#f2f4f5', 0.98), upper), -0.5, 1.14, 0.6158, s); add(new THREE.TorusGeometry(0.15, 0.005, 8, 64), SILVER, upper, -0.5, 1.14, s * 0.615);
   // warning labels and cover latch
   onSide(print(0.07, 0.15, (x, w, h) => { x.fillStyle = '#f2f3f3'; x.fillRect(0, 0, w, h); x.fillStyle = '#23272b'; for (let i = 0; i < 7; i++) x.fillRect(w * 0.14, h * (0.06 + i * 0.08), w * (i % 3 ? 0.7 : 0.45), h * 0.025); x.save(); x.translate(0, h * 0.66); danger(x, w, h * 0.34); x.restore(); }, upper), -0.2, 1.22, 0.6008, s);
   box(0.05, 0.07, 0.03, B, upper, -0.88, 0.86, s * 0.585, 0.01);
@@ -147,7 +147,7 @@ for (const s of [-1, 1]) { onSide(print(0.15, 0.062, (x, w, h) => { x.fillStyle 
   const q = onSide(print(0.4, 0.085, (x, w, h) => { const c = s > 0 ? h * 0.5 : w - h * 0.5, y = h * 0.5, a = h * 0.42; x.strokeStyle = x.fillStyle = '#fff'; x.lineWidth = h * 0.08; x.beginPath(); x.arc(c, y, a, 0, 7); x.stroke(); x.beginPath(); x.moveTo(c - a * 0.6, y + a * 0.5); x.lineTo(c, y - a * 0.68); x.lineTo(c + a * 0.6, y + a * 0.5); x.stroke(); x.font = `800 ${h * 0.8}px Archivo, Arial, sans-serif`; x.textBaseline = 'middle'; x.textAlign = s > 0 ? 'left' : 'right'; x.fillText('R06ECO', s > 0 ? h * 1.12 : w - h * 1.12, h * 0.55, w - h * 1.2); }, boom), 0.43, 0.115, 0.0868, s); q.rotation.z = s * 0.38; }
 for (const s of [-1, 1]) hose([V(0.55, 0.3, s * 0.05), V(0.78, 0.43, s * 0.1), V(1.0, 0.4, s * 0.1), V(1.4, 0.3, s * 0.1), V(1.66, 0.17, s * 0.1)], 0.012, boom);
 for (const [x, y, q] of [[1.4, 0.3, -0.36]]) box(0.03, 0.045, 0.23, G, boom, x, y, 0, 0.005).rotation.z = q;
-box(0.07, 0.06, 0.09, K, boom, 1.0, 0.115, 0, 0.01); { const o = box(0.012, 0.045, 0.07, LAMP, boom, 1.04, 0.11, 0, 0.003); } // LED work light
+box(0.07, 0.06, 0.09, K, boom, 1.0, 0.115, 0, 0.01); box(0.012, 0.045, 0.07, LAMP, boom, 1.04, 0.11, 0, 0.003); // LED work light
 
 widen(boom, 1.5);
 // ---- Dipper

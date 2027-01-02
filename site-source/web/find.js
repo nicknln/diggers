@@ -3,7 +3,7 @@
 const ROOT = new URL('../', document.currentScript.src).href;
 const box = document.querySelector('dialog.find'), input = box.querySelector('input'), out = box.querySelector('.find-out'), say = box.querySelector('[role=status]'), chips = [...box.querySelectorAll('.find-tags button')];
 const esc = (t) => t.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`), flat = (t) => t.toLowerCase().replace(/(\d),(?=\d{3})/g, '$1').replace(/[’']/g, '').replace(/[^a-z0-9£.]+/g, ' ').trim();
-const LIKE = { digger: 'excavator', diggers: 'excavator', excavators: 'excavator', dozer: 'skid', bobcat: 'skid', loaders: 'loader', dumpers: 'dumper', barrow: 'dumper', lorry: 'delivery', shipping: 'delivery', transport: 'delivery', collection: 'collect', pickup: 'collect', gate: 'gate', gates: 'gate', hammer: 'breaker', genny: 'generator', generators: 'generator', forklifts: 'forklift', truck: 'forklift', tractors: 'tractor', buckets: 'bucket', visit: 'viewing', view: 'viewing', phone: 'contact', number: 'contact', email: 'contact', cost: 'price', prices: 'price', guarantee: 'warranty', gardens: 'garden' };
+const LIKE = { digger: 'excavator', diggers: 'excavator', excavators: 'excavator', dozer: 'skid', bobcat: 'skid', loaders: 'loader', dumpers: 'dumper', barrow: 'dumper', lorry: 'delivery', shipping: 'delivery', transport: 'delivery', collection: 'collect', pickup: 'collect', gates: 'gate', hammer: 'breaker', genny: 'generator', generators: 'generator', forklifts: 'forklift', truck: 'forklift', tractors: 'tractor', buckets: 'bucket', visit: 'viewing', view: 'viewing', phone: 'contact', number: 'contact', email: 'contact', cost: 'price', prices: 'price', guarantee: 'warranty', gardens: 'garden' };
 const SKIP = new Set('a an the for with and or of in on to my me i need want some is are do you your can what which'.split(' '));
 const near = (a, b) => { if (Math.abs(a.length - b.length) > 1 || a[0] !== b[0]) return false; let i = 0; while (a[i] && a[i] === b[i]) i++; return a.slice(i + 1) === b.slice(i) || a.slice(i) === b.slice(i + 1) || a.slice(i + 1) === b.slice(i + 1) || (a[i] === b[i + 1] && a[i + 1] === b[i] && a.slice(i + 2) === b.slice(i + 2)); };
 for (const d of DATA) { d.head = flat(`${d.name} ${d.name.replace(/-/g, '')} ${d.kind} ${d.also || ''}`); d.rest = d.bits.map((b) => [b, flat(b), flat(b).replace(/ /g, '')]); }
@@ -18,9 +18,8 @@ function look(text) {
     if (cap && !(d.price && d.price <= cap)) continue;
     let score = 0, ok = true; why = '';
     for (const w of words) {
-      const t = w;
-      if (d.head.split(' ').some((x) => x.startsWith(t))) score += 10;
-      else { const r = d.rest.find((r) => ` ${r[1]}`.includes(` ${t}`) || (t.length > 3 && /\d/.test(t) && r[2].includes(t))); if (!r) { ok = false; break; } score += 3; why ||= r[0]; }
+      if (d.head.split(' ').some((x) => x.startsWith(w))) score += 10;
+      else { const r = d.rest.find((r) => ` ${r[1]}`.includes(` ${w}`) || (w.length > 3 && /\d/.test(w) && r[2].includes(w))); if (!r) { ok = false; break; } score += 3; why ||= r[0]; }
     }
     if (ok) found.push({ d, score, why: why || d.line });
   }

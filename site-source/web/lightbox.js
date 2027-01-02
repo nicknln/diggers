@@ -2,7 +2,6 @@
 const $ = (id) => document.getElementById(id);
 const lightbox = (() => {
   const box = $('box'), full = $('full'); let photos = [], now = 0;
-  if (!box) return null;
   const show = (i) => {
     now = (i + photos.length) % photos.length; const { src, alt } = photos[now];
     full.src = src; full.alt = alt; $('cap').textContent = alt; $('count').textContent = `Photo ${now + 1} of ${photos.length}`;

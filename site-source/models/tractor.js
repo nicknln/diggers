@@ -165,7 +165,7 @@ const bar = (p, q, r, m) => { const d = q.clone().sub(p), o = add(new THREE.Cyli
 for (const s of [-1, 1]) { bar(V(-1.1, 0.5, s * 0.26), V(-1.75, 0.42, s * 0.34), 0.024, K); bar(V(-1.28, 0.95, s * 0.24), V(-1.45, 0.46, s * 0.3), 0.018, S); box(0.24, 0.04, 0.05, K, body, -1.2, 0.95, s * 0.24); }
 bar(V(-1.22, 0.86, 0), V(-1.71, 0.965, 0), 0.02, S); bar(V(-1.35, 0.888, 0), V(-1.55, 0.93, 0), 0.03, G);
 const pto = new THREE.Group(); { const p = V(-1.2, 0.6, 0), q = V(-1.88, 0.655, 0), d = q.clone().sub(p); pto.position.copy(p); pto.quaternion.setFromUnitVectors(V(0, 1, 0), d.clone().normalize()); flail.add(pto); }
-const shaft = new THREE.Group(); pto.add(shaft); const L0 = 0.68; { const o = add(new THREE.CylinderGeometry(0.034, 0.034, L0, 20), YEL, shaft, 0, L0 / 2); for (const y of [0.06, L0 - 0.06]) { add(new THREE.CylinderGeometry(0.06, 0.045, 0.1, 20), K, shaft, 0, y); add(new THREE.BoxGeometry(0.1, 0.035, 0.03), S, shaft, 0, y + (y < 0.3 ? 0.07 : -0.07)); } }
+const shaft = new THREE.Group(); pto.add(shaft); const L0 = 0.68; { add(new THREE.CylinderGeometry(0.034, 0.034, L0, 20), YEL, shaft, 0, L0 / 2); for (const y of [0.06, L0 - 0.06]) { add(new THREE.CylinderGeometry(0.06, 0.045, 0.1, 20), K, shaft, 0, y); add(new THREE.BoxGeometry(0.1, 0.035, 0.03), S, shaft, 0, y + (y < 0.3 ? 0.07 : -0.07)); } }
 // Hydraulic couplers
 for (let i = 0; i < 4; i++) { const o = cyl(0.016, 0.1, mat('#1f7fd6', 0.4), body, -1.3, 1.05 + (i % 2) * 0.09, (i < 2 ? -1 : 1) * 0.07, 14); o.rotation.set(0, 0, Math.PI / 2); }
 
@@ -177,8 +177,8 @@ const turfTex = (() => { const n = 512, c = Object.assign(document.createElement
   x.putImageData(d, 0, 0); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.wrapS = t.wrapT = THREE.RepeatWrapping; t.anisotropy = 8; return t; })();
 turfTex.repeat.set(3 * LEN / RUN, 1.3 * WIDE / 2.5);
 const top = add(new THREE.PlaneGeometry(LEN, WIDE), mat('#ffffff', 1, { map: turfTex }), slab, X0 + LEN / 2, 0, Z0 + WIDE / 2); top.rotation.x = -Math.PI / 2; top.castShadow = false;
-const soil = (w, reps) => { const m = DIRT.clone(); m.map = DIRT.map.clone(); m.bumpMap = DIRT.bumpMap.clone(); for (const t of [m.map, m.bumpMap]) { t.repeat.set(reps, 0.16); t.needsUpdate = true; } return m; };
-const longSide = soil(LEN, 6), front = add(new THREE.PlaneGeometry(LEN, DEEP), longSide, slab, X0 + LEN / 2, -DEEP / 2, Z0 + WIDE), end = add(new THREE.PlaneGeometry(WIDE, DEEP), soil(WIDE, 2.6), slab, X0 + LEN, -DEEP / 2, Z0 + WIDE / 2); end.rotation.y = Math.PI / 2;
+const soil = (reps) => { const m = DIRT.clone(); m.map = DIRT.map.clone(); m.bumpMap = DIRT.bumpMap.clone(); for (const t of [m.map, m.bumpMap]) { t.repeat.set(reps, 0.16); t.needsUpdate = true; } return m; };
+const longSide = soil(6), front = add(new THREE.PlaneGeometry(LEN, DEEP), longSide, slab, X0 + LEN / 2, -DEEP / 2, Z0 + WIDE), end = add(new THREE.PlaneGeometry(WIDE, DEEP), soil(2.6), slab, X0 + LEN, -DEEP / 2, Z0 + WIDE / 2); end.rotation.y = Math.PI / 2;
 
 let rest, hedge, far;
 if (OPEN) {
@@ -269,8 +269,8 @@ const GOLD = mat('#c9b071', 0.34, { metalness: 0.75 }), A = [-1.1, 0.5], B = [-1
   const up = (r, a, b, m, n = 20) => { const o = cyl(r, b - a, m, rod, 0, (a + b) / 2, 0, n); o.rotation.x = 0; return o; };
   up(0.013, 0.05, ROD - 0.05, S); up(0.024, 0.12, ROD - 0.12, GOLD); up(0.02, 0.09, 0.12, GOLD, 6); up(0.02, ROD - 0.12, ROD - 0.09, GOLD, 6);
   for (const y of [0, ROD]) { const d = y ? -1 : 1; for (const k of [-1, 1]) box(0.045, 0.085, 0.01, GOLD, rod, 0, y + d * 0.02, k * 0.028, 0.002); box(0.045, 0.014, 0.066, GOLD, rod, 0, y + d * 0.062, 0, 0.002); }
-  const stay = tube([V(-1.12, 0.47, s * 0.42), V(-1.27, 0.46, s * 0.36), V(-1.4, 0.45, s * 0.3)], 0.016, GOLD, hitch); stay.userData.stay = true;
-  return { s, low, rod, top, stay }; });
+  tube([V(-1.12, 0.47, s * 0.42), V(-1.27, 0.46, s * 0.36), V(-1.4, 0.45, s * 0.3)], 0.016, GOLD, hitch);
+  return { s, low, rod, top }; });
 { const t = new THREE.Group(); t.position.set(-1.27, 0.88, 0); t.rotation.z = -0.2; hitch.add(t); const up = (r, a, b, m, n = 20) => { const o = cyl(r, b - a, m, t, 0, -(a + b) / 2, 0, n); o.rotation.x = 0; }; up(0.014, 0, 0.5, GOLD); up(0.026, 0.1, 0.4, GOLD); cyl(0.032, 0.04, GOLD, t, 0, 0); cyl(0.032, 0.035, GOLD, t, 0, -0.52); cyl(0.014, 0.05, DARK, t, 0, -0.52);
   for (const s of [-1, 1]) ext(poly([[-1.12, 0.95], [-1.12, 0.52], [-1.3, 0.5], [-1.33, 0.56], [-1.3, 0.93]]), 0.018, K, hitch, s * 0.075, 0.004);
   const o = cyl(0.024, 0.13, S, hitch, -1.24, 0.6, 0, 20); o.rotation.set(0, 0, Math.PI / 2); for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, b = box(0.1, 0.008, 0.01, G, hitch, -1.26, 0.6 + 0.025 * Math.cos(a), 0.025 * Math.sin(a), 0.001); b.rotation.x = a; } } // top link and PTO shaft
@@ -278,6 +278,6 @@ const moving = { channels: ['lift', 'steer'], pose: ({ lift: u = 0, steer: k = 0
   hitch.visible = true; const q = rad(-20 + 42 * u), X = A[0] - 0.4 * Math.cos(q), Y = A[1] + 0.4 * Math.sin(q), dx = X - B[0], dy = Y - B[1], d = Math.hypot(dx, dy), w = (TOP * TOP - ROD * ROD + d * d) / (2 * d), h = Math.sqrt(Math.max(0, TOP * TOP - w * w)), tx = B[0] + dx / d * w + dy / d * h, ty = B[1] + dy / d * w - dx / d * h;
   sidesOf.forEach(({ s, low, rod, top }) => { low.rotation.z = -q; top.rotation.z = Math.atan2(ty - B[1], tx - B[0]) - Math.PI; rod.position.set(X, Y, s * 0.29); const p = V(X, Y, s * 0.29), t = V(tx, ty, s * 0.25); rod.quaternion.setFromUnitVectors(V(0, 1, 0), t.sub(p).normalize()); });
   steered.forEach((o) => { o.rotation.y = rad(34 * k); }); steer.rotation.y = rad(300 * k); },
-  work: [['Lifting the rear linkage', { lift: 1 }, 2.4, 148], ['Lowering the rear linkage', { lift: 0 }, 2.4, 148], ['Steering left', { steer: 1 }, 1.8, -48], ['Steering right', { steer: -1 }, 2.6, -48], ['Straightening up', { steer: 0 }, 1.6, -32]] };
-return { draw, view: { cam, ground, scene, render, extra: [flail], far, hitch, still: [clips], keep: [root], follow: root, moving } };
+  work: [{ lift: 1 }, { lift: 0 }, { steer: 1 }, { steer: -1 }, { steer: 0 }] };
+return { draw, view: { ground, scene, render, extra: [flail], far, hitch, still: [clips], keep: [root], follow: root, moving } };
 }

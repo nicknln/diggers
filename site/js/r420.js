@@ -13,7 +13,7 @@ export function createR420(canvas, worked = false) {
 const { scene, sun, render, mat, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, fbm, crumbs, put, ram, aim, at, rad, floor, patch, noise, ease, heapOf, exhaust, dust, prints, jolt, muddy } = createStage(canvas);
 const { onSide, print, hose } = details({ mat, add, tube });
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
-const P = mat('#f7c600', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.18 }), BL = mat('#121518', 0.38, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), DARKPANEL = mat('#33383e', 0.5), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
+const P = mat('#f7c600', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.18 }), BL = mat('#121518', 0.38, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), DARKPANEL = mat('#33383e', 0.5), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }),
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
 
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-30);
@@ -44,7 +44,7 @@ const shoot = worked ? outdoors({ render, scene, size: 2.6, mid: [0.7, 0.9, 0] }
 box(0.9, 0.12, 0.72, K, root, -0.02, 0.24);
 
 // ---- Body
-const AZ = 0.375, SILV = mat('#c4cace', 0.35, { metalness: 0.6 });
+const AZ = 0.375;
 const HW = 0.3, NOSE = [[0.6, 0.17], [0.62, 0.46], [0.5, 0.58], [0.0, 0.92], [-0.1, 1.08], [-0.34, 1.1], [-0.62, 1.08], [-0.66, 0.62], [-0.6, 0.17]];
 ext(poly(NOSE), HW * 2, P, root, 0, 0.012);
 // A part lying on a sloped face: u runs up the slope, z across
@@ -52,7 +52,7 @@ const facing = (x1, y1, x2, y2) => { const g = new THREE.Group(); g.position.set
 const slope = facing(0.5, 0.58, 0.0, 0.92); // local +y points out of the panel
 box(0.62, 0.012, 0.5, DARKPANEL, slope, 0, 0, 0, 0.003).position.y = 0.004;
 const slot = (w, d) => { const s = new THREE.Shape(), r = Math.min(w, d) * 0.35, a = w / 2, b = d / 2; s.moveTo(-a + r, -b); s.lineTo(a - r, -b); s.quadraticCurveTo(a, -b, a, -b + r); s.lineTo(a, b - r); s.quadraticCurveTo(a, b, a - r, b); s.lineTo(-a + r, b); s.quadraticCurveTo(-a, b, -a, b - r); s.lineTo(-a, -b + r); s.quadraticCurveTo(-a, -b, -a + r, -b); return new THREE.ShapeGeometry(s, 6).rotateX(Math.PI / 2); };
-const DARK = mat('#0c0e10', 0.9, { side: THREE.DoubleSide }), hole = slot(0.034, 0.046);
+const DARK = mat('#0c0e10', 0.9, { side: THREE.DoubleSide });
 for (let i = 0; i < 5; i++) for (const k of [-1, 1]) { const o = add(slot(0.03, 0.15), DARK, slope, -0.12 + i * 0.075, 0.0112, k * 0.12); o.rotation.y = k * 0.25; o.castShadow = false; }
 const brow = facing(0.62, 0.46, 0.5, 0.58);
 for (const s of [-1, 1]) { box(0.075, 0.022, 0.045, LED, brow, 0, 0.008, s * 0.235, 0.005);
@@ -212,7 +212,7 @@ const moving = (() => {
   const low = (r, p) => AY + TIP[0] * Math.sin(r) + TIP[1] * Math.cos(r) + Math.min(LIP * Math.sin(p) + floorY * Math.cos(p), 0.1 * Math.sin(p) + floorY * Math.cos(p));
   const pose = ({ lift: u = 0, tip: k = 0 }) => { let r = rad(52 * u); const p = rad(-52 * k); while (low(r, p) < 0.015 && r < 1) r += 0.01; arms.rotation.z = r; bucket.rotation.z = p - r; root.updateWorldMatrix(true, true);
     [-1, 1].forEach((s, i) => aim(lift[i], at(root, -0.5, 0.635, s * AZ), at(arms, 0.595, -0.275, s * AZ), 0.5)); aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46); };
-  return { channels: ['lift', 'tip'], pose, work: [['Rolling the bucket back', { tip: -0.55 }, 1.6], ['Lifting the load', { lift: 1, tip: -0.3 }, 2.8], ['Tipping it out', { tip: 1 }, 1.8], ['Levelling the bucket', { tip: 0 }, 1.6], ['Lowering to the ground', { lift: 0 }, 2.6]] };
+  return { channels: ['lift', 'tip'], pose, work: [{ tip: -0.55 }, { lift: 1, tip: -0.3 }, { tip: 1 }, { tip: 0 }, { lift: 0 }] };
 })();
 return turntable({ scene, render, ground, keep: [root], moving, bright: 1.45 });
 }

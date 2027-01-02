@@ -6,7 +6,7 @@ import { join } from './join.js';
 
 
 
-export const digCycle = (SECONDS) => ({ scene, render, V, add, DIRT, hash, noise, crumbs, put, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt, root: digger, mover, upper, boom, dip, bucket, FX, FY, B, D, TZ: SIDE, set, linkage }) => {
+export const digCycle = (SECONDS) => ({ scene, render, add, DIRT, hash, noise, crumbs, put, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt, root: digger, mover, upper, boom, dip, bucket, FX, FY, B, D, TZ: SIDE, set, linkage }) => {
 const shoot = outdoors({ render, scene, size: 3.4, mid: [0.9, 1.5, 0], bright: 1.6 }), machine = [...digger.children, ...scene.children.filter((o) => o.isGroup && o !== digger)];
 
 // Soil heap in the bucket

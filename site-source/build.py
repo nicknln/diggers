@@ -34,7 +34,7 @@ def picture(m):
 
 facts = {
     "machines": [{**{k: m[k] for k in KEEP if m.get(k) is not None}, "pic": picture(m)} for m in data["machines"] if not m.get("sold")],
-    "types": {k: {"name": t["name"], "note": t.get("note", "")} for k, t in words["types"].items()},
+    "types": {k: {"note": t.get("note", "")} for k, t in words["types"].items()},
     "phone": details["phone"], "email": details["email"], "hours": details["hours"], "used": words["types"]["used"]["line"],
 }
 (OUT / "js/chat.js").write_text("const FACTS = " + json.dumps(facts, ensure_ascii=False, separators=(",", ":")) + ";\n" + (HERE / "web/chat.js").read_text())

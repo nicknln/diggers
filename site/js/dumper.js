@@ -15,12 +15,6 @@ const Y = mat('#ffb60a', 0.36, { clearcoat: 0.4, clearcoatRoughness: 0.15 }), YD
 const shoot = outdoors({ render, scene, size: 2.6, mid: [0.6, 1, 0] });
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); mover.scale.setScalar(0.6); root.add(mover);
-// Rounded panels, for the engine cover and control pod
-const round = (shape, d, m, p, z, b) => { const g = new THREE.ExtrudeGeometry(shape, { depth: d - 2 * b, bevelEnabled: true, bevelSize: b, bevelThickness: b, bevelOffset: -b, bevelSegments: 9, curveSegments: 32 }); g.translate(0, 0, -(d - 2 * b) / 2);
-  const flat = g.attributes.position, seen = new Map(), key = (i) => [flat.getX(i), flat.getY(i), flat.getZ(i)].map((v) => Math.round(v * 2e3)).join(), n = new Float32Array(flat.count * 3), a = V(), b2 = V(), c = V(), fn = [];
-  for (let i = 0; i < flat.count; i += 3) { a.fromBufferAttribute(flat, i); b2.fromBufferAttribute(flat, i + 1).sub(a); c.fromBufferAttribute(flat, i + 2).sub(a); const f = b2.clone().cross(c); fn.push(f); for (let k = i; k < i + 3; k++) { const q = key(k); if (!seen.has(q)) seen.set(q, []); seen.get(q).push(i / 3); } }
-  for (let i = 0; i < flat.count; i++) { const own = fn[Math.floor(i / 3)].clone().normalize(), s = V(); for (const j of seen.get(key(i))) if (fn[j].clone().normalize().dot(own) > 0.55) s.add(fn[j]); s.normalize(); n.set([s.x, s.y, s.z], 3 * i); }
-  g.setAttribute('normal', new THREE.BufferAttribute(n, 3)); return add(g, m, p, 0, 0, z); };
 // Lettering and stickers
 const print = (w, h, draw, p, o = {}) => { const c = Object.assign(document.createElement('canvas'), { width: 512, height: Math.round(512 * h / w) }), x = c.getContext('2d'); draw(x, c.width, c.height); const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 16;
   const q = add(new THREE.PlaneGeometry(w, h), new THREE.MeshStandardMaterial({ map: t, transparent: true, roughness: 0.4, polygonOffset: true, polygonOffsetFactor: -2, ...o }), p); q.castShadow = false; return q; };
@@ -76,7 +70,7 @@ const A = [-0.24, 0.97], F = [0.8, 0.9], Wt = 0.345, B0 = [-0.12, 0.6], B1 = [0.
 sheet([[B0[0], B0[1], -Wb], [B1[0], B1[1], -Wb], [B1[0], B1[1], Wb], [B0[0], B0[1], Wb]], skip);
 sheet([[A[0], A[1], -Wt], [B0[0], B0[1], -Wb], [B0[0], B0[1], Wb], [A[0], A[1], Wt]], skip); sheet([[F[0], F[1], Wt], [B1[0], B1[1], Wb], [B1[0], B1[1], -Wb], [F[0], F[1], -Wt]], skip);
 for (const s of [-1, 1]) { sheet([[A[0], A[1], s * Wt], [B0[0], B0[1], s * Wb], [B1[0], B1[1], s * Wb], [F[0], F[1], s * Wt]], skip);
-  { const o = ext(poly([[A[0], A[1] - 0.014], [F[0], F[1] - 0.014], [F[0], F[1] + 0.014], [A[0], A[1] + 0.014]]), 0.035, Y, skip, s * (Wt + 0.012), 0.005); }
+  ext(poly([[A[0], A[1] - 0.014], [F[0], F[1] - 0.014], [F[0], F[1] + 0.014], [A[0], A[1] + 0.014]]), 0.035, Y, skip, s * (Wt + 0.012), 0.005);
   // raised guard at the back, with its pattern of slots
   ext(poly([[-0.27, 0.95], [0.16, 0.95], [0.06, 1.06], [-0.06, 1.2], [-0.3, 1.2]]), 0.008, Y, skip, s * Wt, 0.002); for (let i = 0; i < 6; i++) for (let j = 0; j < 5; j++) { const x = -0.23 + i * 0.042 + (j % 2) * 0.016; if (x < 0.06 - (j - 1) * 0.036) box(0.026, 0.012, 0.0105, DARK, skip, x, 1.03 + j * 0.03, s * Wt, 0.0005); } }
 { const o = box(0.008, 0.25, 2 * Wt, Y, skip, -0.285, 1.075, 0, 0.002); o.rotation.z = 0.12; } box(0.035, 0.03, 2 * Wt + 0.05, Y, skip, F[0] + 0.004, F[1], 0, 0.006);
@@ -104,11 +98,11 @@ const RISE = 0.5, moving = { channels: ['lift', 'tip'], pose: ({ lift: u = 0, ti
   scissor.forEach(({ g, k: n }) => { g.position.set(back, n ? LOWY + gap : LOWY, 0); g.rotation.z = n ? -q : q; });
   bars[0].position.set(back, LOWY, 0); bars[1].position.set(back, LOWY + gap, 0); bars[2].position.set((back + FRONT) / 2, LOWY + gap / 2, 0); root.updateWorldMatrix(true, true);
   aim(jack, at(root, -0.08, 0.385), at(root, back + ARM * 0.72 * Math.cos(q), LOWY + ARM * 0.72 * Math.sin(q)), 0.34); aim(tipper, at(top, -0.02, 0.5), at(skip, 0.16, 0.585), 0.17);
-  hoses(back, y); },
-  work: [['Lifting the skip', { lift: 1 }, 2.8], ['Tipping the load out', { tip: 1 }, 2.2], ['Levelling the skip', { tip: 0 }, 2], ['Lowering the skip', { lift: 0 }, 2.6]] };
+  hoses(y); },
+  work: [{ lift: 1 }, { tip: 1 }, { tip: 0 }, { lift: 0 }] };
 // Hoses that bend as the frame rises
 const pipes = [-0.05, -0.02, 0.05].map((z) => { const o = tube([V(0, 0, 0), V(0, 0.1, 0), V(0, 0.2, 0)], 0.011, T, root); o.userData.shade = true; return { o, z }; });
-function hoses(back, y) { for (const { o, z } of pipes) { const a = V(-0.38, 0.47 - Math.abs(z) * 0.3, z), b = V(0.2, 0.5 + y, z * 1.4), c = new THREE.CatmullRomCurve3([a, V(-0.3 + 0.06 * y, 0.455 + 0.1 * y, z), V(-0.02 + 0.1 * y, 0.455 + 0.22 * y, z * 1.2), V(0.12, 0.48 + 0.72 * y, z * 1.4), b]); o.geometry.dispose(); o.geometry = new THREE.TubeGeometry(c, 30, 0.011, 8); } }
+function hoses(y) { for (const { o, z } of pipes) { const a = V(-0.38, 0.47 - Math.abs(z) * 0.3, z), b = V(0.2, 0.5 + y, z * 1.4), c = new THREE.CatmullRomCurve3([a, V(-0.3 + 0.06 * y, 0.455 + 0.1 * y, z), V(-0.02 + 0.1 * y, 0.455 + 0.22 * y, z * 1.2), V(0.12, 0.48 + 0.72 * y, z * 1.4), b]); o.geometry.dispose(); o.geometry = new THREE.TubeGeometry(c, 30, 0.011, 8); } }
 moving.pose({}); // put the rams and hoses in place before the machine is measured
 if (YARD) return working();
 return turntable({ scene, render, ground: root, keep: [...root.children], moving, bright: 1.75 });

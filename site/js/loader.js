@@ -4,7 +4,7 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
-import { details, danger, tag, words, engrave } from './labels.js';
+import { details, words, engrave } from './labels.js';
 
 // Seconds for one load
 export const SECONDS = 11;
@@ -13,7 +13,7 @@ export function createLoader(canvas, worked = false) {
 const { scene, sun, render, mat, muddy, S, G, DIRT, LAMP, V, add, poly, ext, box, cyl, tube, hash, noise, fbm, crumbs, put, ram, aim, at, rad, ease, heapOf, floor, patch, exhaust, dust, prints, jolt } = createStage(canvas);
 const { onSide, print, hose } = details({ mat, add, tube });
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
-const P = mat('#0c0e10', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.18 }), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }), HOSE = mat('#17191c', 0.75),
+const P = mat('#0c0e10', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.18 }), K = mat('#1c2024', 0.6), PANEL = mat('#6d757d', 0.4, { metalness: 0.55 }),
   RED = mat('#cf2027', 0.35), LED = mat('#d8f07a', 0.25), STICKER = mat('#f6c200', 0.5), RUB = mat('#202225', 0.95);
 
 const shoot = worked ? outdoors({ render, scene, size: 2.6, mid: [0.7, 0.9, 0] }) : render;
@@ -201,7 +201,7 @@ const moving = (() => {
   const low = (r, p) => AY + TIP[0] * Math.sin(r) + TIP[1] * Math.cos(r) + Math.min(LIP * Math.sin(p) + floorY * Math.cos(p), 0.1 * Math.sin(p) + floorY * Math.cos(p));
   const pose = ({ lift: u = 0, tip: k = 0 }) => { let r = rad(52 * u); const p = rad(-52 * k); while (low(r, p) < 0.015 && r < 1) r += 0.01; arms.rotation.z = r; bucket.rotation.z = p - r; root.updateWorldMatrix(true, true);
     [-1, 1].forEach((s, i) => aim(lift[i], at(root, -0.5, 0.635, s * AZ), at(arms, 0.595, -0.275, s * AZ), 0.5)); aim(tilt, at(arms, HX, HY), at(bucket, TX, TY), 0.46); };
-  return { channels: ['lift', 'tip'], pose, work: [['Rolling the bucket back', { tip: -0.55 }, 1.6], ['Lifting the load', { lift: 1, tip: -0.3 }, 2.8], ['Tipping it out', { tip: 1 }, 1.8], ['Levelling the bucket', { tip: 0 }, 1.6], ['Lowering to the ground', { lift: 0 }, 2.6]] };
+  return { channels: ['lift', 'tip'], pose, work: [{ tip: -0.55 }, { lift: 1, tip: -0.3 }, { tip: 1 }, { tip: 0 }, { lift: 0 }] };
 })();
-return { draw, root, view: { cam, ground, scene, render, keep: [root], follow: root, moving } };
+return { draw, root, view: { ground, scene, render, keep: [root], follow: root, moving } };
 }

@@ -25,7 +25,7 @@
         const s = steps[i], slow = calm.matches ? 1 : 1 - Math.exp(-dt * 1.5), quick = calm.matches || held ? 1 : 1 - Math.exp(-dt * 9), want = { round: s[4], close: s[5], dark: s[6] ? 1 : 0, turn, lift, zoom }; let busy = playing || !!held;
         for (const n in want) { const d = want[n] - cam[n]; if (Math.abs(d) > 0.003) { cam[n] += d * (n === 'dark' ? Math.min(1, 1.6 * slow) : n === 'round' || n === 'close' ? slow : quick); busy = true; } else cam[n] = want[n]; }
         s[3](u); show.dusk(cam.dark); show.view(cam.round + cam.turn, cam.close * cam.zoom, cam.lift); line.style.transform = `scaleX(${Math.min(1, gone / total)})`; if (busy && visible) wake(); };
-      const wake = () => { if (!raf && mine === token) { if (!raf) raf = requestAnimationFrame(frame); } }, nudge = () => { if (!raf) last = performance.now(); wake(); };
+      const wake = () => { if (!raf && mine === token) raf = requestAnimationFrame(frame); }, nudge = () => { if (!raf) last = performance.now(); wake(); };
       const zoomed = () => { if (!bar) return; plus.disabled = zoom >= 1.8; minus.disabled = zoom <= 0.8; };
       // the buttons under the picture work the scene while it plays
       listen(bar, 'click', (e) => { const what = e.target.closest('button')?.dataset.do; if (!what) return; e.stopPropagation(); if (what === 'play') { playing = !playing; hold.textContent = playing ? 'Pause' : 'Carry on'; } if (what === 'left') turn -= 45; if (what === 'right') turn += 45; if (what === 'in' || what === 'out') { zoom = clamp(zoom + (what === 'in' ? 0.25 : -0.25), 0.8, 1.8); zoomed(); } nudge(); }, { capture: true });

@@ -9,7 +9,7 @@ import { details, engrave } from './labels.js';
 export const SECONDS = 18;
 
 export function createGenerator(canvas) {
-const { scene, sun, render, mat, S, G, V, add, poly, ext, plan, box, cyl, tube, hash, floor, patch, rad, ease, at, exhaust } = createStage(canvas);
+const { scene, sun, render, mat, G, V, add, poly, ext, plan, box, cyl, tube, hash, floor, patch, rad, ease, at, exhaust } = createStage(canvas);
 const YARD = canvas.dataset.scene === 'yard'; // YARD: running on the home page
 sun.position.set(-1.5, 7, 6.5); sun.shadow.normalBias = 0.008;
 const OR = mat('#f39200', 0.42, { clearcoat: 0.25, clearcoatRoughness: 0.22 }), K = mat('#15181c', 0.42, { clearcoat: 0.35, clearcoatRoughness: 0.3, clean: true }), DARK = mat('#0c0d0f', 0.9, { clean: true }), PANEL = mat('#111316', 0.35, { clean: true, clearcoat: 0.5 }), CHROME = mat('#c9cfd4', 0.24, { metalness: 0.85 }), ZINC = mat('#b4b9bd', 0.38, { metalness: 0.7 }), LATCH = mat('#aab0b5', 0.36, { metalness: 0.6 }),
@@ -22,7 +22,7 @@ const print = (w, h, draw, p, x, y, z, o = {}) => { const c = Object.assign(docu
 const font = (x, size, weight = 700) => { x.font = `${weight} ${size}px Archivo, Arial, sans-serif`; };
 
 // ---- Pallet
-const W = 0.78, L = 1.24, Y0 = 0.262, H = 0.84, TOP = Y0 + H, FRONT = L / 2; // width, length, where the orange starts, its height
+const W = 0.78, L = 1.24, Y0 = 0.262, H = 0.84, TOP = Y0 + H; // width, length, where the orange starts, its height
 for (let i = 0; i < 9; i++) box(0.95, 0.02, 0.1, i % 3 === 1 ? WOOD2 : WOOD, root, 0, 0.122, -0.56 + i * 0.14, 0.002);
 for (const x of [-0.42, 0, 0.42]) { box(0.1, 0.018, 1.22, WOOD2, root, x, 0.103, 0, 0.002); box(0.1, 0.018, 1.22, WOOD, root, x, 0.009, 0, 0.002); for (const z of [-0.54, 0, 0.54]) box(0.1, 0.078, 0.14, z ? WOOD : WOOD2, root, x, 0.056, z, 0.003); }
 
@@ -78,7 +78,7 @@ for (const s of [-1, 1]) {
     box(span - 0.02, 0.15, 0.03, OR, q, cx, Yf(0.47), -0.015, 0.002); { const w = span * 0.6, b = box(w, 0.135, 0.014, OR, q, cx + e * (span / 2 - w / 2 - 0.02), Yf(0.47), -0.036, 0.003); b.castShadow = true; }
     for (const [a, b] of [[lo + 0.02, Yf(0.47) - 0.078], [Yf(0.47) + 0.078, hi - 0.02]]) foam(q, span - 0.03, b - a, cx, (a + b) / 2, -0.003, Math.PI);
     return q; });
-  const [farDoor, nearDoor] = leaf, inner = (q) => { const g = new THREE.Group(); g.position.z = 0.0045; q.add(g); return g; }, far = inner(farDoor), near = inner(nearDoor), at2 = (u) => u < D2 ? far : near;
+  const [farDoor, nearDoor] = leaf, inner = (q) => { const g = new THREE.Group(); g.position.z = 0.0045; q.add(g); return g; }, far = inner(farDoor), near = inner(nearDoor);
   engrave(far, 0.26, flat(0.275), Yf(0.6), 0.001, { sides: [1] });
   // the rod across each lifting notch
   { const o = cyl(0.01, (NOTCH[1] - NOTCH[0]) * L, OR, p, flat((NOTCH[0] + NOTCH[1]) / 2), TOP - 0.014, -0.02, 18); o.rotation.set(0, 0, Math.PI / 2); for (const k of [-0.02, 0.02]) cyl(0.007, 0.008, CHROME, p, flat((NOTCH[0] + NOTCH[1]) / 2) + k, SEAT + 0.004, -0.022, 6).rotation.x = 0; }
@@ -103,7 +103,7 @@ for (const s of [-1, 1]) {
 // ---- Control end
 const f = new THREE.Group(); f.position.z = hl; root.add(f); const DX0 = -hw + 0.05, DX1 = hw - 0.03, DY0 = Yf(0.575), DY1 = Yf(0.92);
 // The panel behind the window: gauge block, key switch, breaker and the 12 V overload
-const ink = '#dfe3e6', panel = print(0.505, H * 0.27, (x, w, h) => {
+const ink = '#dfe3e6'; print(0.505, H * 0.27, (x, w, h) => {
   x.fillStyle = '#0f1114'; x.fillRect(0, 0, w, h); x.strokeStyle = ink; x.fillStyle = ink; x.lineWidth = h * 0.009; const r = (a, b, c, d) => { x.beginPath(); x.roundRect(w * a, h * b, w * c, h * d, h * 0.05); x.stroke(); };
   r(0.015, 0.05, 0.22, 0.9); r(0.25, 0.05, 0.24, 0.56); r(0.25, 0.65, 0.24, 0.3); r(0.505, 0.05, 0.22, 0.9); r(0.74, 0.05, 0.245, 0.9);
   x.textAlign = 'center'; font(x, h * 0.066, 600); x.fillText('CENTRALIZE COMMAND', w * 0.125, h * 0.895, w * 0.2); x.fillText('STARTER SW', w * 0.37, h * 0.15); x.fillText('CIRCUIT', w * 0.615, h * 0.15); x.fillText('BREAKER', w * 0.615, h * 0.225); x.fillText('OVER LOAD', w * 0.862, h * 0.38); x.fillText('DC 20A', w * 0.862, h * 0.455); font(x, h * 0.05, 600); x.fillText('OFF', w * 0.315, h * 0.27); x.fillText('ON', w * 0.385, h * 0.25); x.fillText('START', w * 0.455, h * 0.35);
@@ -139,7 +139,7 @@ seam(f, (DX0 + DX1) / 2, DY0 - 0.003, DX1 - DX0, 0.005);
 // Cover box over the output terminals
 { const g = new THREE.Group(); g.position.set(0.232, Yf(0.47), 0); f.add(g); const o = ext(poly([[-0.1, -0.082], [0.125, -0.066], [0.125, 0.084], [-0.1, 0.084]]), 0.05, OR, g, 0.02, 0.004); o.castShadow = true; const q = ext(poly([[-0.145, 0.08], [-0.098, 0.084], [-0.098, -0.082], [-0.145, -0.06]]), 0.012, OR, g, 0.0, 0.002); q.rotation.y = -0.5; q.position.z = 0.016; bolt(g, -0.085, -0.055, 0.045); bolt(g, 0.11, -0.045, 0.045); cyl(0.005, 0.006, CHROME, g, -0.112, 0.06, 0.03, 14); }
 // Lower panel, its bolts and grille
-{ const a = Yf(0.03), b = Yf(0.365), x0 = -hw + 0.05, x1 = hw - 0.03, o = ext(poly([[x0, a], [x1, a], [x1, b], [x0, b]]), 0.006, OR, f, 0.002, 0.002); seam(f, (x0 + x1) / 2, b + 0.003, x1 - x0, 0.0045); seam(f, (x0 + x1) / 2, a - 0.003, x1 - x0, 0.0045); seam(f, x1 + 0.002, (a + b) / 2, 0.0035, b - a);
+{ const a = Yf(0.03), b = Yf(0.365), x0 = -hw + 0.05, x1 = hw - 0.03; ext(poly([[x0, a], [x1, a], [x1, b], [x0, b]]), 0.006, OR, f, 0.002, 0.002); seam(f, (x0 + x1) / 2, b + 0.003, x1 - x0, 0.0045); seam(f, (x0 + x1) / 2, a - 0.003, x1 - x0, 0.0045); seam(f, x1 + 0.002, (a + b) / 2, 0.0035, b - a);
   for (const [x, y] of [[-0.3, 0.385], [0.02, 0.39], [0.29, 0.38], [-0.28, 0.012], [0.05, 0.012], [0.32, 0.012]]) bolt(f, x, Yf(y), 0.004, 0.0085);
   const g = new THREE.Group(); g.position.z = 0.005; f.add(g); vents(g, 0.02, Yf(0.17), 13, 4, 0.032, 0.03, 0.01); }
 
@@ -151,7 +151,7 @@ floor(-0.004, 0.24); patch(root, 0, -0.002, 0, 1.25, 1.6, 0.5, 0.5);
 
 // ---- How it works: the panel door opens, and turning the key wakes the display
 const moving = { channels: ['door', 'on', 'sides'], pose: ({ door: u = 0, on: k = 0, sides: w = 0 }) => { for (const [g, way] of hung) g.rotation.y = way * 2.45 * w; bay.visible = w > 0.001; door.rotation.y = -1.95 * u; key.rotation.z = -1.05 * Math.min(1, k * 2); const live = k > 0.6; for (const [off, on] of shown) { on.visible = live; off.visible = !live; } lit[0].emissiveIntensity = live ? 1.6 : 0; },
-  work: [['Opening the side doors', { sides: 1 }, 2.4, 12], ['Closing them', { sides: 0 }, 2, 12], ['Opening the control panel', { door: 1 }, 2, -52], ['Turning the key', { on: 1 }, 1.8, -62], ['Display and running light on', {}, 2, -62], ['Switching off', { on: 0 }, 1.2, -62], ['Closing the panel', { door: 0 }, 1.8, -52]] };
+  work: [{ sides: 1 }, { sides: 0 }, { door: 1 }, { on: 1 }, { on: 0 }, { door: 0 }] };
 if (YARD) return working();
 return turntable({ scene, render, ground: root, keep: [...root.children], under: null, face: 72, moving, bright: 1.3 });
 

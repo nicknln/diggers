@@ -11,7 +11,7 @@
  "content": {
   "name": "Mini Diggers For Sale",
   "search": {
-   "title": "New mini excavators, loaders and tractors | Mini Diggers For Sale",
+   "title": "New Mini Excavators, Loaders and Tractors | Mini Diggers For Sale",
    "text": "New mini excavators, tracked loaders, tractors and rock buckets for sale in London, with delivery across the UK."
   },
   "nav": [
@@ -231,6 +231,7 @@
   },
   "quote_page": {
    "title": "Get a quote",
+   "seo": "Get a Quote",
    "text": "Tell us what you need and we’ll reply.\n\nQuicker by phone? Call [phone]."
   },
   "item_page": {
@@ -260,7 +261,7 @@
        "to": "machines"
       },
       {
-       "label": "Mini diggers in London",
+       "label": "Mini Diggers in London",
        "to": "mini-diggers-london"
       },
       {
@@ -292,10 +293,6 @@
        "to": "contact"
       }
      ]
-    },
-    {
-     "title": "Mini Excavators",
-     "shows": "diggers"
     }
    ],
    "proof": [
@@ -306,6 +303,7 @@
   },
   "contact_page": {
    "title": "Contact us",
+   "seo": "Contact Us",
    "text": "Ask a question, get a price or arrange a viewing in London.",
    "search": "Call, WhatsApp or email us about a mini digger or other machine. We’re in London, and we deliver across the UK.",
    "ways": "Get in touch",
@@ -349,6 +347,7 @@
   },
   "about_page": {
    "title": "About us",
+   "seo": "About Us",
    "text": "New machines, sold from London.",
    "heading": "Checked by us, kept in the UK",
    "story": "We’re SEBMM Limited, and we sell new mini diggers, skid steer loaders, tractors and attachments from London. Our customers can come and see a machine first, and we deliver across the UK.\n\nWe visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa. We also sell Huawai and Titan machines, and used excavators up to 40 tons.\n\nNot sure what you need? Tell us about the job, your access and how deep you need to dig, and we’ll suggest a machine. [See our mini diggers in London](mini-diggers-london.html).",
@@ -589,6 +588,7 @@
   },
   "delivery_page": {
    "title": "Collection and delivery",
+   "seo": "Collection and Delivery",
    "text": "Collect it from us in London, or have it delivered across the UK.",
    "search": "Collect your machine in London or have it delivered across the UK. How it works, what we need to give you a price, and how to order.",
    "deliver": [
@@ -728,7 +728,7 @@
      "words": "about company sebmm"
     },
     {
-     "name": "Mini diggers in London",
+     "name": "Mini Diggers in London",
      "to": "mini-diggers-london.html",
      "text": "Prices, gate widths, viewings and delivery",
      "words": "london local near me where location address viewing narrow access"
@@ -814,7 +814,7 @@
    ]
   },
   "london_page": {
-   "title": "Mini diggers for sale in London",
+   "title": "Mini Diggers for sale in London",
    "text": "See one, collect it, or have it delivered.",
    "search": [
     "Mini Diggers for Sale in London",
@@ -822,7 +822,7 @@
    ],
    "share": "img/share-hero.jpg",
    "prices": [
-    "Mini diggers and prices",
+    "Mini Diggers and prices",
     "These are the ones with a price on the website. Each comes with a 12-month warranty."
    ],
    "more": "We sell larger mini diggers too. [See all mini excavators](mini-excavators.html), or [ask us] for a price.",
@@ -1817,7 +1817,7 @@
    "slug": "rippa-r15-eco",
    "search": "Rippa R15 Eco 1.4 Ton Mini Digger for Sale",
    "section": "diggers",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa R15 Eco",
    "kind": "Mini Excavator",
    "gist": "For levelling ground, landscaping and garden projects.",
@@ -1911,7 +1911,7 @@
    "slug": "rippa-r18-pro",
    "search": "Rippa R18 Pro 1.8 Ton Mini Digger for Sale",
    "section": "diggers",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa R18 Pro",
    "kind": "Mini Excavator",
    "gist": "Digs to 2.63 m, for stumps, roots and deeper trenches.",
@@ -2005,7 +2005,7 @@
    "slug": "rippa-r22-pro",
    "search": "Rippa R22 Pro 2.4 Ton Mini Digger for Sale",
    "section": "diggers",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa R22 Pro",
    "kind": "Mini Excavator",
    "gist": "A 2.4 ton digger with a closed cab, for farm work.",
@@ -2095,7 +2095,7 @@
    "slug": "rippa-r32-pro",
    "search": "Rippa R32 Pro 3.2 Ton Mini Digger for Sale",
    "section": "diggers",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa R32 Pro",
    "kind": "Mini Excavator",
    "gist": "A 3.2 ton digger for pools, ponds and light building work.",
@@ -2185,7 +2185,7 @@
    "slug": "rippa-r57-pro",
    "search": "Rippa R57 Pro 5.8 Ton Excavator for Sale",
    "section": "small",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa R57 Pro",
    "kind": "Small Excavator",
    "gist": "A 5.8 ton digger for foundations and longer days on site.",
@@ -2271,7 +2271,7 @@
    "slug": "rippa-r65-pro",
    "search": "Rippa R65 Pro 6.6 Ton Excavator for Sale",
    "section": "small",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa R65 Pro",
    "kind": "Small Excavator",
    "gist": "A 6.6 ton digger for utility trenches up to 4.1 m deep.",
@@ -2361,7 +2361,7 @@
    "slug": "rippa-r82-pro",
    "search": "Rippa R82 Pro 8.3 Ton Excavator for Sale",
    "section": "small",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa R82 Pro",
    "kind": "Small Excavator",
    "gist": "An 8.3 ton digger for moving a lot of earth.",
@@ -2605,7 +2605,7 @@
    "slug": "rippa-rs03",
    "search": "Rippa RS03 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa RS03",
    "kind": "Skid Steer Loader",
    "gist": "A small stand-on loader for gardens and tight sites.",
@@ -2671,7 +2671,7 @@
    "slug": "rippa-rs04",
    "search": "Rippa RS04 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa RS04",
    "kind": "Skid Steer Loader",
    "gist": "A compact diesel loader, carrying 175 kg at a time.",
@@ -2732,7 +2732,7 @@
    "slug": "rippa-rs05",
    "search": "Rippa RS05 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa RS05",
    "kind": "Skid Steer Loader",
    "gist": "A mid-sized loader, carrying 320 kg at a time.",
@@ -2798,7 +2798,7 @@
    "slug": "rippa-rs06",
    "search": "Rippa RS06 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa RS06",
    "kind": "Skid Steer Loader",
    "gist": "More power for heavier attachments, carrying 325 kg.",
@@ -2860,7 +2860,7 @@
    "slug": "rippa-rs07",
    "search": "Rippa RS07 Skid Steer Loader with Cab for Sale",
    "section": "loaders",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa RS07",
    "kind": "Skid Steer Loader",
    "gist": "A sit-in loader with a cab, carrying 300 kg at a time.",
@@ -2926,7 +2926,7 @@
    "slug": "rippa-rs10",
    "search": "Rippa RS10 Wheeled Skid Steer Loader for Sale",
    "section": "loaders",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa RS10",
    "kind": "Skid Steer Loader",
    "gist": "A wheeled loader with a cab, for yards and hard ground.",
@@ -2992,7 +2992,7 @@
    "slug": "rippa-rs20",
    "search": "Rippa RS20 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
-   "in_stock": false,
+   "in_stock": true,
    "name": "Rippa RS20",
    "kind": "Skid Steer Loader",
    "gist": "The biggest loader in the range, carrying 1,050 kg.",

@@ -12,7 +12,7 @@ function skid(canvas, worked, o) {
 const { scene, sun, render, mat, S, G, DIRT, LAMP, AMBER, GLASS, SEAT, V, add, poly, ext, box, cyl, tube, hash, fbm, crumbs, put, ram, aim, at, rad, floor, patch, noise, ease, heapOf, exhaust, dust, prints, jolt, muddy } = createStage(canvas);
 const { onSide, print, hose } = details({ mat, add, tube });
 Object.assign(sun.shadow.camera, { left: -2.6, right: 3, top: 2.6, bottom: -2.6 }); sun.shadow.normalBias = 0.006; sun.shadow.camera.updateProjectionMatrix();
-const P = mat('#0b69c4', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), BL = mat('#424950', 0.46, { metalness: 0.35 }), K = mat('#1c2024', 0.6), HOSE = mat('#17191c', 0.75),
+const P = mat('#0b69c4', 0.42, { clearcoat: 0.4, clearcoatRoughness: 0.1, specularIntensity: 0.4 }), BL = mat('#424950', 0.46, { metalness: 0.35 }), K = mat('#1c2024', 0.6),
   RED = mat('#d3301f', 0.35), LED = mat('#eef3f7', 0.2), RUB = mat('#202225', 0.95), DARK = mat('#0c0e10', 0.9, { side: THREE.DoubleSide }), ARM = o.blueArms ? P : BL, BK = o.blueArms ? P : mat('#22272c', 0.4, { clearcoat: 0.5, clearcoatRoughness: 0.25 });
 const { TZ, TW, AX, AY } = o, HW = TZ - TW / 2 - 0.035, AZ = o.AZ ?? HW + 0.075, cabbed = !!o.cab;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-30);
@@ -68,7 +68,7 @@ box(1.0, 0.14, 2 * (TZ - TW / 2 + 0.03), K, root, -0.02, 0.26);
 const facing = (x1, y1, x2, y2) => { const g = new THREE.Group(); g.position.set((x1 + x2) / 2, (y1 + y2) / 2, 0); g.rotation.z = Math.atan2(y2 - y1, x2 - x1) - Math.PI; root.add(g); return g; };
 const vents = (x, y, n, z, w = 0.02, h = 0.11, gap = 0.045, fall = 0) => { for (const s of [-1, 1]) for (let i = 0; i < n; i++) slot(w, h - i * fall, x + i * gap, y - i * fall * 0.5, s * z); };
 const lampBar = (x, y, z, w = 0.1) => { const g = new THREE.Group(); g.position.set(x, y, z); root.add(g); box(0.035, 0.045, w, K, g, 0, 0, 0, 0.008); box(0.008, 0.03, w - 0.016, LAMP, g, 0.019, 0, 0, 0.002); return g; };
-const body = { HW, AZ, P, BL, K, RED, LED, RUB, DARK, HOSE, dot, slot, facing, vents, lampBar, rad, root, box, ext, poly, cyl, tube, V, S, G, LAMP, AMBER, GLASS, SEAT, add, mat, print, onSide, hose, AX, AY, TZ, TW };
+const body = { HW, AZ, P, BL, K, RED, LED, RUB, DARK, dot, slot, facing, vents, lampBar, rad, root, box, ext, poly, cyl, tube, V, S, G, LAMP, AMBER, GLASS, SEAT, add, mat, print, onSide, hose, AX, AY, TZ, TW };
 o.build(body); finish(body, o);
 
 // ---- Lift arms. Drawn lowered, relative to the rear pivot. The tip always ends up in the same place, just ahead of the machine
@@ -194,7 +194,7 @@ const moving = (() => {
   const low = (r, p) => AY + TIP[0] * Math.sin(r) + TIP[1] * Math.cos(r) + Math.min(LIP * Math.sin(p) + floorY * Math.cos(p), 0.1 * Math.sin(p) + floorY * Math.cos(p));
   const pose = ({ lift: u = 0, tip: k = 0 }) => { let r = rad(52 * u); const p = rad(-52 * k); while (low(r, p) < 0.015 && r < 1) r += 0.01; arms.rotation.z = r; bucket.rotation.z = p - r; root.updateWorldMatrix(true, true);
     rams(); };
-  return { channels: ['lift', 'tip'], pose, work: [['Rolling the bucket back', { tip: -0.55 }, 1.6], ['Lifting the load', { lift: 1, tip: -0.3 }, 2.8], ['Tipping it out', { tip: 1 }, 1.8], ['Levelling the bucket', { tip: 0 }, 1.6], ['Lowering to the ground', { lift: 0 }, 2.6]] };
+  return { channels: ['lift', 'tip'], pose, work: [{ tip: -0.55 }, { lift: 1, tip: -0.3 }, { tip: 1 }, { tip: 0 }, { lift: 0 }] };
 })();
 return turntable({ scene, render, ground, keep: [root], moving, bright: 1.45 });
 }
@@ -210,9 +210,9 @@ const controls = (b, x, y, grips) => { const { box, cyl, tube, V, root, K, RUB, 
   for (const z of [-0.05, 0.05]) { const o = cyl(0.026, 0.012, S, root, x - 0.122, y + 0.002, z, 28), q = cyl(0.021, 0.014, b.LAMP, root, x - 0.123, y + 0.002, z, 28); o.rotation.set(0, 0, Math.PI / 2); q.rotation.set(0, 0, Math.PI / 2); box(0.004, 0.018, 0.003, b.RED, root, x - 0.1315, y + 0.006, z, 0); }
   cyl(0.012, 0.016, S, root, x - 0.124, y + 0.002, 0.115, 16).rotation.set(0, 0, Math.PI / 2); cyl(0.032, 0.03, K, root, x + 0.07, y + 0.035, 0, 24).rotation.x = 0; cyl(0.013, 0.036, S, root, x + 0.07, y + 0.038, 0, 6).rotation.x = 0;
   for (const z of [-0.03, 0.03]) { cyl(0.007, 0.12, S, root, x - 0.04, y + 0.08, z, 10).rotation.x = 0; cyl(0.013, 0.04, z < 0 ? b.RED : RUB, root, x - 0.04, y + 0.15, z, 14).rotation.x = 0; } };
-const step = (b, m = b.P) => { const { box, root, slot, DARK } = b; box(0.24, 0.025, 0.56, m, root, -0.78, 0.3, 0, 0.005); for (const s of [-1, 1]) box(0.24, 0.05, 0.03, m, root, -0.68, 0.28, s * 0.25, 0.005); for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) { const h = box(0.03, 0.002, 0.045, DARK, root, -0.87 + i * 0.05, 0.3135, (j - 3) * 0.07, 0); h.castShadow = false; } };
+const step = (b, m = b.P) => { const { box, root, DARK } = b; box(0.24, 0.025, 0.56, m, root, -0.78, 0.3, 0, 0.005); for (const s of [-1, 1]) box(0.24, 0.05, 0.03, m, root, -0.68, 0.28, s * 0.25, 0.005); for (let i = 0; i < 4; i++) for (let j = 0; j < 7; j++) { const h = box(0.03, 0.002, 0.045, DARK, root, -0.87 + i * 0.05, 0.3135, (j - 3) * 0.07, 0); h.castShadow = false; } };
 
-const curvy = (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, facing, vents, tube, V, cyl, RED, S, dot } = b;
+const curvy = (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, facing, tube, V, cyl, RED, dot } = b;
   ext(poly([[0.6, 0.17], [0.62, 0.46], [0.5, 0.58], [0, 0.94], [-0.1, 1.12], [-0.34, 1.16], [-0.62, 1.14], [-0.66, 0.62], [-0.6, 0.17]]), HW * 2, BL, root, 0, 0.012);
   const f = facing(0.5, 0.58, 0, 0.94); for (let i = 0; i < 5; i++) for (const k of [-1, 1]) { const o = box(0.1, 0.004, 0.02, DARK, f, -0.1 + k * 0.08, 0.008, (i - 2) * 0.07, 0); o.castShadow = false; }
   for (const s of [-1, 1]) {
@@ -226,7 +226,7 @@ const curvy = (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slo
   tube([V(-0.66, 0.98, -0.24), V(-0.84, 0.98, -0.24), V(-0.9, 0.9, -0.24), V(-0.9, 0.62, -0.24), V(-0.8, 0.52, -0.24), V(-0.66, 0.5, -0.24)], 0.016, BL, root); tube([V(-0.66, 0.98, 0.24), V(-0.84, 0.98, 0.24), V(-0.9, 0.9, 0.24), V(-0.9, 0.62, 0.24), V(-0.8, 0.52, 0.24), V(-0.66, 0.5, 0.24)], 0.016, BL, root);
   controls(b, -0.3, 1.2, false); step(b); };
 
-const mesh = (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, facing, cyl, G, S, dot, add, hose, V } = b;
+const mesh = (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, facing, cyl, dot } = b;
   ext(poly([[0.6, 0.17], [0.62, 0.52], [0.5, 0.6], [0.5, 0.17]]), HW * 2, P, root, 0, 0.012); ext(poly([[0.5, 0.19], [0.5, 0.68], [0.42, 0.74], [-0.08, 1.16], [-0.34, 1.19], [-0.6, 1.17], [-0.62, 0.19]]), HW * 1.72, BL, root, 0, 0.018);
   const f = facing(0.42, 0.74, -0.08, 1.16); box(0.42, 0.01, 0.42, K, f, 0.03, 0.006, 0, 0.003); const ring = cyl(0.15, 0.004, BL, f, 0.03, 0.013, 0, 40); ring.rotation.x = 0;
   for (let i = 0; i < 15; i++) for (let j = 0; j < 15; j++) { const o = box(0.016, 0.002, 0.016, DARK, f, -0.16 + i * 0.027, 0.0155, (j - 7) * 0.027, 0); o.castShadow = false; } box(0.05, 0.03, 0.16, K, f, -0.24, 0.01, 0, 0.006); box(0.03, 0.01, 0.13, b.LAMP, f, -0.245, 0.024, 0, 0.003);
@@ -235,7 +235,7 @@ const mesh = (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot
   ext(poly([[-0.74, 0.5], [-0.86, 0.62], [-0.95, 0.98], [-0.9, 1.06], [-0.74, 1.08]]), 0.5, BL, root, 0, 0.03); controls(b, -0.3, 1.215, false); step(b); };
 
 // A rounded blue bonnet. big is the RS06, with its flared sides and counterweight
-const bonnet = (big) => (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, facing, cyl, dot, LAMP, V, tube } = b, lo = big ? 0 : 0.03;
+const bonnet = (big) => (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, facing, dot, LAMP } = b, lo = big ? 0 : 0.03;
   ext(poly([[0.6, 0.17], [0.62, 0.5], [0.5, 0.56], [-0.6, 0.56], [-0.62, 0.17]]), HW * 2, big ? P : BL, root, 0, 0.012);
   ext(poly([[0.55, 0.5], [0.57, 0.6, 0.48, 0.7], [0.06, 1.05 + lo], [-0.02, 1.1 + lo, -0.14, 1.1 + lo], [-0.34, 1.1 + lo], [-0.34, 0.5]]), HW * 1.7, P, root, 0, 0.05);
   ext(poly([[-0.3, 0.5], [-0.3, 1.13 + lo], [-0.62, 1.15 + lo], [-0.66, 0.5]]), HW * 1.8, big ? K : BL, root, 0, 0.02);
@@ -248,7 +248,7 @@ const bonnet = (big) => (b) => { const { root, ext, poly, box, P, BL, K, DARK, H
   controls(b, -0.46, 1.17 + lo, true); step(b, big ? K : P); };
 
 // ---- The bodies with a cab. c: x and y are the cab's back and front, bottom and top; w half its width; lean how far the front slopes; soft the corner radius
-const cabin = (c) => (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, cyl, dot, tube, V, LAMP, AMBER, GLASS, SEAT, RED, S, mat, RUB, lampBar, add } = b, { x: [xb, xf], y: [lo, hi], w, lean, soft: r } = c, C = c.black ? mat('#14171a', 0.3, { clearcoat: 0.6, clearcoatRoughness: 0.15 }) : BL, top = xf - lean, T = 0.035;
+const cabin = (c) => (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, AZ, slot, cyl, dot, tube, V, AMBER, GLASS, SEAT, RED, S, mat, RUB, lampBar, add } = b, { x: [xb, xf], y: [lo, hi], w, lean, soft: r } = c, C = c.black ? mat('#14171a', 0.3, { clearcoat: 0.6, clearcoatRoughness: 0.15 }) : BL, top = xf - lean, T = 0.035;
   // tub, engine cover and the tower at the back that carries the arms
   ext(poly([[0.56, 0.19], [0.6, 0.44], [0.5, 0.54], [-0.84, 0.54], [-0.88, 0.24], [-0.7, 0.19]]), HW * 2, P, root, 0, 0.014); ext(poly([[xb + 0.02, 0.5], [xb + 0.02, 0.98], [-0.8, 0.94], [-0.88, 0.5]]), HW * 1.9, c.black && !c.wheels ? BL : P, root, 0, 0.02);
   for (let i = 0; i < 6; i++) { const o = box(0.004, 0.018, HW * 1.3, DARK, root, -0.872 + i * 0.011, 0.58 + i * 0.045, 0, 0); o.castShadow = false; }
@@ -283,7 +283,7 @@ const cabin = (c) => (b) => { const { root, ext, poly, box, P, BL, K, DARK, HW, 
   if (!c.black) { const e = tube([V(-0.66, 0.92, -0.18), V(-0.66, 1.06, -0.18), V(-0.72, 1.12, -0.18)], 0.024, K, root); e.castShadow = true; } };
 
 // The small things every one of them has: labels, hoses, tow loops, fixings
-const finish = (b, o) => { const { root, box, cyl, tube, V, add, poly, ext, print, onSide, hose, S, K, G, P, DARK, LED, dot, slot, HW, AZ, AX, AY, mat } = b, cab = !!o.cab;
+const finish = (b, o) => { const { root, box, cyl, tube, V, add, print, onSide, hose, S, K, G, DARK, LED, HW, AZ, AX, AY, mat } = b, cab = !!o.cab;
   // front: tow loops, a lower grille and reflectors
   for (const s of [-1, 1]) { const g = add(new THREE.TorusGeometry(0.032, 0.008, 10, 28), K, root, 0.645, 0.3, s * HW * 0.6); g.rotation.y = Math.PI / 2; g.scale.y = 1.3; box(0.02, 0.045, 0.03, G, root, 0.622, 0.265, s * HW * 0.6, 0.004); const e = box(0.008, 0.05, 0.03, LED, root, 0.613, 0.4, s * (HW - 0.045), 0.002); e.rotation.z = 0.05; }
   for (let i = 0; i < 4; i++) { const g = box(0.004, 0.012, HW * 0.75, DARK, root, 0.6145 + i * 0.002, 0.34 + i * 0.026, 0, 0); g.castShadow = false; }

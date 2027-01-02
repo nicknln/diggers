@@ -90,7 +90,7 @@ for (const s of [-1, 1]) {
 }
 box(0.05, 0.1, 0.74, GLOSS, mast, -0.06, 1.72); box(0.05, 0.14, 0.74, GLOSS, mast, -0.06, -0.1); box(0.05, 0.09, 0.74, GLOSS, mast, -0.075, 0.75);
 const inner = new THREE.Group(); mast.add(inner);
-for (const s of [-1, 1]) { box(0.1, 1.86, 0.045, GLOSS, inner, 0, 0.79, s * 0.285, 0.005); box(0.018, 1.86, 0.075, GLOSS, inner, 0.04, 0.79, s * 0.262, 0.004); const w = cyl(0.045, 0.03, G, inner, 0.0, 1.62, s * 0.17); cyl(0.02, 0.05, S, inner, 0, 1.62, s * 0.17, 16); }
+for (const s of [-1, 1]) { box(0.1, 1.86, 0.045, GLOSS, inner, 0, 0.79, s * 0.285, 0.005); box(0.018, 1.86, 0.075, GLOSS, inner, 0.04, 0.79, s * 0.262, 0.004); cyl(0.045, 0.03, G, inner, 0.0, 1.62, s * 0.17); cyl(0.02, 0.05, S, inner, 0, 1.62, s * 0.17, 16); }
 box(0.05, 0.08, 0.6, GLOSS, inner, -0.02, 1.68); box(0.04, 0.08, 0.6, GLOSS, inner, -0.02, -0.08);
 const lift = [ram(0.032), ram(0.032)], tilt = [ram(0.036), ram(0.036)];
 
@@ -105,7 +105,7 @@ const chains = [-1, 1].map((s) => { const o = add(new THREE.BoxGeometry(0.014, 1
 
 // ---- The load: the orange generator on its pallet
 const load = new THREE.Group(); const DEPTH = 1.0, SPAN = 1.2;
-for (let i = 0; i < 7; i++) { const o = box(0.1, 0.02, SPAN, i % 2 ? WOOD : WOOD2, load, -DEPTH / 2 + 0.05 + i * 0.15, 0.128, 0, 0.002); }
+for (let i = 0; i < 7; i++) box(0.1, 0.02, SPAN, i % 2 ? WOOD : WOOD2, load, -DEPTH / 2 + 0.05 + i * 0.15, 0.128, 0, 0.002);
 for (const z of [-0.545, 0, 0.545]) { box(DEPTH, 0.018, 0.09, WOOD2, load, 0, 0.109, z, 0.002); box(DEPTH, 0.018, 0.09, WOOD, load, 0, 0.009, z, 0.002); for (const x of [-0.43, 0, 0.43]) box(0.13, 0.082, 0.09, x ? WOOD : WOOD2, load, x, 0.059, z, 0.003); }
 { const g = new THREE.Group(); g.position.y = 0.139; load.add(g); const W = 0.76, L = 1.14, H = 0.95;
   box(W - 0.03, 0.09, L - 0.02, K, g, 0, 0.045, 0, 0.008); box(W, H - 0.09, L, OR, g, 0, 0.09 + (H - 0.09) / 2, 0, 0.016); box(W + 0.012, 0.03, L + 0.012, OR, g, 0, H + 0.005, 0, 0.008);
@@ -114,7 +114,7 @@ for (const z of [-0.545, 0, 0.545]) { box(DEPTH, 0.018, 0.09, WOOD2, load, 0, 0.
     const z = s * L / 2; box(0.5, 0.26, 0.01, K, g, 0, 0.74, z, 0.003); box(0.44, 0.2, 0.006, DARK, g, 0, 0.74, z + s * 0.006, 0.002); for (const x of [-0.13, -0.02]) { cyl(0.04, 0.008, S, g, x, 0.77, z + s * 0.01, 28); cyl(0.033, 0.01, LAMP, g, x, 0.77, z + s * 0.011, 28); } box(0.12, 0.06, 0.006, IRON, g, 0.13, 0.77, z + s * 0.01, 0.002); for (let i = 0; i < 4; i++) cyl(0.01, 0.012, i ? G : P, g, -0.12 + i * 0.07, 0.68, z + s * 0.01, 14);
     box(0.34, 0.12, 0.008, K, g, -0.05, 0.5, z, 0.002); for (const x of [-0.14, -0.03]) cyl(0.035, 0.02, IRON, g, x, 0.5, z + s * 0.008, 24); slots(g, 0, 0.25, 8, 6, 'z', z + s * 0.001);
     const x = s * W / 2; box(0.004, 0.72, 0.006, DARK, g, x, 0.52, -0.02, 0); box(0.004, 0.72, 0.006, DARK, g, x, 0.52, 0.36, 0); for (const zz of [-0.09, 0.3]) box(0.014, 0.09, 0.035, K, g, x, 0.55, zz, 0.003); slots(g, -0.32, 0.36, 5, 9, 'x', x + s * 0.001); slots(g, 0.14, 0.26, 4, 5, 'x', x + s * 0.001); for (const zz of [-0.03, 0.37]) for (const y of [0.25, 0.8]) box(0.014, 0.07, 0.02, K, g, x, y, zz, 0.003); box(0.003, 0.1, 0.16, STICK, g, x + s * 0.001, 0.72, 0.16, 0.0005); box(0.003, 0.045, 0.24, K, g, x + s * 0.001, 0.8, -0.32, 0.0005); }
-  const lug = add(new THREE.TorusGeometry(0.04, 0.01, 10, 24), S, g, 0, H + 0.05, 0); cyl(0.03, 0.09, K, g, -0.2, H + 0.05, -0.38, 20).rotation.x = 0; }
+  add(new THREE.TorusGeometry(0.04, 0.01, 10, 24), S, g, 0, H + 0.05, 0); cyl(0.03, 0.09, K, g, -0.2, H + 0.05, -0.38, 20).rotation.x = 0; }
 
 // ---- Concrete yard with painted bays
 const X0 = -3.95, X1 = 3.3, Z0 = -3.0, Z1 = 2.4, MIDX = (X0 + X1) / 2, MIDZ = (Z0 + Z1) / 2, slab = new THREE.Group(); ground.add(slab);
@@ -176,9 +176,9 @@ function draw(t) {
   if (load.parent !== home) home.add(load);
   if (carried) { load.position.copy(onForks); load.rotation.set(0, 0, 0); } else if (s < 0.2) { load.position.copy(HOME); load.rotation.set(0, 0, 0); } else { load.position.copy(SPOT); load.rotation.set(0, Math.PI / 2, 0); }
   const d = rolled(t), turn = (drive(Math.min(1, t + 0.004), 3) - drive(Math.max(0, t - 0.004), 3)) / 0.008, go = (rolled(Math.min(1, t + 0.004)) - rolled(Math.max(0, t - 0.004))) / 0.008, steer = Math.max(-1.1, Math.min(1.1, -Math.atan2(rad(turn) * (FX - RX), Math.abs(go) + 0.8) * Math.sign(go || 1)));
-  wheels.forEach(({ g, R }) => { g.rotation.set(0, 0, 0); }); back.forEach(({ g }) => g.rotateY(steer)); wheels.forEach(({ g, R }) => g.rotateZ(-d / R)); col.rotation.set(0, 0, rad(27)); col.rotateY(steer * 3);
+  wheels.forEach(({ g }) => { g.rotation.set(0, 0, 0); }); back.forEach(({ g }) => g.rotateY(steer)); wheels.forEach(({ g, R }) => g.rotateZ(-d / R)); col.rotation.set(0, 0, rad(27)); col.rotateY(steer * 3);
   // It dips when it brakes, sits back when it pulls away, and settles as it takes the weight
-  const e = 0.004, wrap = (u) => ((u % 1) + 1) % 1, pace = (u) => { u = Math.min(1 - e, Math.max(e, u)); return (rolled(u + e) - rolled(u - e)) / (2 * e * SECONDS); }, push = (pace(t + 0.006) - pace(t - 0.006)) / (0.012 * SECONDS), sec = t * SECONDS;
+  const e = 0.004, pace = (u) => { u = Math.min(1 - e, Math.max(e, u)); return (rolled(u + e) - rolled(u - e)) / (2 * e * SECONDS); }, push = (pace(t + 0.006) - pace(t - 0.006)) / (0.012 * SECONDS), sec = t * SECONDS;
   root.rotation.order = 'YXZ'; root.rotation.z = Math.max(-0.014, Math.min(0.014, 0.011 * push)) - (carried ? 0.004 : 0) - 0.005 * jolt(t, 0.085, SECONDS, 8) + 0.005 * jolt(t, 0.43, SECONDS, 8); root.position.y = 0.0008 * Math.sin(sec * 58);
   flash(sec); REDL.emissiveIntensity = push * Math.sign(pace(t) || 1) < -0.12 || Math.abs(pace(t)) < 0.02 ? 1.1 : 0.12; WHITEL.emissiveIntensity = pace(t) < -0.03 ? 1 : 0;
   const v = (f) => Math.max(-1, Math.min(1, (f(Math.min(1, t + 0.003)) - f(Math.max(0, t - 0.003))) * 40)); levers[0].rotation.z = 0.08 + 0.16 * v(height); levers[1].rotation.z = 0.08 + 1.2 * v(lean);
@@ -193,6 +193,6 @@ const moving = { channels: ['lift', 'tilt'],
   pose: ({ lift: u = 0, tilt: k = 0 }) => { const h = height(0) + 1.85 * u; mast.rotation.z = rad(6 * k); inner.position.y = Math.max(0, h - 0.12) / 2; carriage.position.y = h - MY;
     const topY = 1.62 + inner.position.y, low = carriage.position.y + 0.55; chains.forEach((o) => { o.scale.y = Math.max(0.05, topY - low); o.position.y = (topY + low) / 2; }); root.updateWorldMatrix(true, true);
     [-1, 1].forEach((s, i) => { aim(lift[i], at(mast, -0.085, -0.1, s * 0.27), at(mast, -0.085, 1.66 + inner.position.y, s * 0.27), 1.55); aim(tilt[i], at(root, 0.32, 0.66, s * 0.3), at(mast, -0.08, 0.42, s * 0.3), 0.26); }); },
-  work: [['Tilting the mast back', { tilt: 1 }, 1.4], ['Lifting the forks', { lift: 1 }, 3.4], ['Levelling the forks', { tilt: 0 }, 1.4], ['Lowering the forks', { lift: 0 }, 3]] };
-return { draw, root, view: { cam, ground, scene, render, load, keep: [root], follow: root, moving } };
+  work: [{ tilt: 1 }, { lift: 1 }, { tilt: 0 }, { lift: 0 }] };
+return { draw, root, view: { ground, scene, render, load, keep: [root], follow: root, moving } };
 }
