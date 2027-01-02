@@ -6,7 +6,7 @@ const turn = (on) => { if (!model) return; model.hidden = !on; shot.hidden = on;
 cube?.addEventListener('click', () => { now = 0; turn(true); });
 // the maker's own pictures sit in a second row, so each says which photo it is
 const own = photos.length - document.querySelectorAll('.theirs button').length, place = (b, k) => +(b.dataset.n ?? k);
-const pick = (i) => { turn(false); shot.classList.toggle('whole', i >= own); shot.removeAttribute('srcset'); shot.src = photos[i].src; shot.alt = photos[i].alt; picks.forEach((b, k) => b.setAttribute('aria-pressed', place(b, k) === i)); now = i; };
+const pick = (i) => { turn(false); shot.classList.toggle('whole', i >= own || picks.some((b, k) => place(b, k) === i && 'whole' in b.dataset)); shot.removeAttribute('srcset'); shot.src = photos[i].src; shot.alt = photos[i].alt; picks.forEach((b, k) => b.setAttribute('aria-pressed', place(b, k) === i)); now = i; };
 picks.forEach((b, i) => b.addEventListener('click', () => pick(place(b, i))));
 const open = () => { from3d = !!model && !model.hidden; lightbox.open(photos, now); };
 $('open').addEventListener('click', open); shot.addEventListener('click', open);

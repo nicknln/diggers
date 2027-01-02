@@ -576,7 +576,7 @@ class Site:
 
     def item(self, m):
         s, photos, name, sold = m["section"], m["photos"], e(m["name"]), m["sold"]
-        thumbs = "".join(f'<li><button type="button" aria-pressed="{"false" if i else "true"}"><img src="{e(p["src"])}" alt="{e(p["text"])}"></button></li>' for i, p in enumerate(photos[:5]))
+        thumbs = "".join(f'<li><button type="button" aria-pressed="{"false" if i else "true"}"{" data-whole" if p.get("whole") else ""}><img src="{e(p["src"])}" alt="{e(p["text"])}"></button></li>' for i, p in enumerate(photos[:5]))
         every, maker = all_photos(m), m.get("maker_photos") or []
         strip = "".join(f'<li><a href="{e(p["src"])}">{e(p["text"])}</a></li>' for p in every)
         theirs = "".join(f'<li><button type="button" aria-pressed="false" data-n="{len(photos) + i}"><img src="{e(p["src"])}" alt="{e(p["text"])}"{LAZY}></button></li>' for i, p in enumerate(maker))

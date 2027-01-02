@@ -2113,6 +2113,16 @@
     {
      "src": "img/rippa-r22-white.webp",
      "text": "R22 Pro with a closed cab (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-r22-outdoors.webp",
+     "text": "R22 Pro outdoors with its arm raised (Rippa’s picture)",
+     "whole": true
+    },
+    {
+     "src": "img/rippa-r22-side.webp",
+     "text": "R22 Pro seen from the side (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -2293,6 +2303,11 @@
     {
      "src": "img/rippa-r57-white.webp",
      "text": "R57 Pro with a closed cab (Rippa’s picture)"
+    },
+    {
+     "src": "img/rippa-r57-outdoors.webp",
+     "text": "R57 Pro outside a warehouse (Rippa’s picture)",
+     "whole": true
     }
    ],
    "specs": [
@@ -2837,6 +2852,10 @@
    "price": null,
    "description": "For moving soil and materials, and for running attachments such as an auger. It carries 320 kg at a time and has a Kubota diesel engine.",
    "photos": [
+    {
+     "src": "img/rippa-rs05-white.webp",
+     "text": "RS05 with its bucket lowered (Rippa’s picture)"
+    },
     {
      "src": "img/rippa-rs05-outdoors.webp",
      "text": "Blue and black RS05 with its bucket lowered (Rippa’s picture)"
