@@ -87,6 +87,7 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
     "off-road-forklift": ("titan35", "Red Titan off-road forklift with a glass cab, big tyres, a tall mast and two forks."),
     "forklift": ("titan25", "Red Titan forklift with a roof guard, mast and two forks."),
     "dumper": ("dumper", "Yellow Titan tracked dumper with an open skip, a self-loading shovel in front and a step at the back."),
+    "tracked-tipper": ("tipper", "Green Titan tracked tipper with an open tray, black rubber tracks and a control box at the front."),
     "generator": ("generator", "Orange generator on its pallet."),
 }
 DIG = [("boom", "Lower boom", "Raise boom", 2, ""), ("arm", "Reach out", "Pull in", 2, ""), ("bucket", "Open bucket", "Curl bucket", 1.6, ""), ("slew", "Turn body", "Turn back", 2, "")]
@@ -98,6 +99,7 @@ MOVES = {  # what each 3D model can do: movement, button to start it, button to 
     "titan35": [("lift", "Lift forks", "Lower forks", 3.6, ""), ("tilt", "Tilt back", "Tilt level", 1.3, ""), ("steer", "Steer", "Steer straight", 1.6, "")],
     "titan25": [("lift", "Lift forks", "Lower forks", 3, ""), ("tilt", "Tilt back", "Tilt level", 1.3, "")],
     "dumper": [("lift", "Lift skip", "Lower skip", 2.6, ""), ("tip", "Tip skip", "Level skip", 2, "")],
+    "tipper": [("drop", "Drop side", "Shut side", 1.4, "24"), ("tip", "Tip tray", "Lower tray", 3, "24")],
     "generator": [("sides", "Open doors", "Close doors", 2.4, "12"), ("door", "Open panel", "Close panel", 1.8, "-52"), ("on", "Turn key on", "Turn key off", 1.2, "-62")],
 }
 RIPPA = "https://static.rippa.com/wp-content/uploads/"
@@ -498,12 +500,12 @@ class Site:
             about += f'<div data-about="{t}"{f" data-compare={chr(34)}{self.name[t]}{chr(34)}" if self.compare(t) else ""} hidden><p>{e(self.c["types"][t]["line"])}</p>{note}</div>'
             for m in self.by[t]:
                 low = min(prices(m)) if prices(m) else ""
-                cards += self.card(m, True).replace('<li class="card">', f'<li class="card" data-type="{t}" data-price="{low}" data-width="{millimetres(dict(m["specs"]).get("Width", ""))}">', 1)
+                cards += self.card(m, True).replace('<li class="card">', f'<li class="card" data-type="{t}" data-name="{e(m["name"])}" data-price="{low}" data-width="{millimetres(dict(m["specs"]).get("Width", ""))}">', 1)
             if kit:
                 cards += KIT
         body += f'''
 <section class="wrap block finder" aria-labelledby="found-h"><h2 class="vh" id="found-h">Machines and prices</h2>
-<div class="tools" hidden><div class="pills" role="group" aria-label="Type of machine">{pills}</div><label for="sort">Sort by <select id="sort"><option value="">Our order</option><option value="price">Lowest price</option><option value="width">Narrowest</option></select></label></div>
+<div class="tools" hidden><div class="pills" role="group" aria-label="Type of machine">{pills}</div><label for="sort">Sort by <select id="sort"><option value="">Our order</option><option value="price">Lowest price</option><option value="price-down">Highest price</option><option value="name">Name A to Z</option><option value="name-down">Name Z to A</option><option value="width">Narrowest</option></select></label></div>
 {about}<p class="found" role="status"></p><ul class="cards">{cards}</ul>
 <p class="see"><a class="more-link" id="to-compare" href="compare.html"><span>Compare machines</span>{ARROW}</a></p></section>'''
         return self.shell("machines.html", f'{self.c["machines_page"]["search"]} | {self.site}', "Every mini excavator, loader, tractor, rock bucket and forklift we sell, with prices.", body + self.viewer("Photos", '<a id="to" href="machines.html">See full details</a>'), script='<script src="js/lightbox.js"></script><script src="js/see.js"></script><script src="js/albums.js"></script><script src="js/finder.js"></script>', trail=(("Machines", ""),))

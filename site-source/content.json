@@ -5,7 +5,7 @@
   "address": "London, by appointment",
   "hours": "Monday to Friday, 9am to 5pm.",
   "company_no": "14769587",
-  "vat_no": "43786163",
+  "vat_no": "GB437864163",
   "registered_office": ""
  },
  "content": {
@@ -89,7 +89,7 @@
    },
    "other": {
     "name": "Other Machines",
-    "line": "Forklifts, tracked dumper and generator."
+    "line": "Forklifts, tracked dumper, tracked tipper and generator."
    },
    "used": {
     "name": "Used Excavators",
@@ -1934,7 +1934,7 @@
     ],
     [
      "Weight",
-     "About 1,500 kg"
+     "1,500 kg"
     ],
     [
      "Digs to",
@@ -2003,7 +2003,7 @@
     "Landscaping",
     "Garden projects"
    ],
-   "specs_note": "Sizes and performance are Rippa’s published figures for the R15 Eco. The weight is approximate, so ask us to confirm it before you tow."
+   "specs_note": "Sizes and performance are Rippa’s published figures for the R15 Eco. Check the weight with us before you tow."
   },
   {
    "slug": "rippa-r18-pro",
@@ -2919,7 +2919,7 @@
     ],
     [
      "Operating weight",
-     "About 1,500 kg"
+     "1,500 kg"
     ],
     [
      "Width",
@@ -3577,6 +3577,102 @@
      "Approval",
      "CE approved"
     ]
+   ]
+  },
+  {
+   "slug": "tracked-tipper",
+   "search": "Titan 2 Ton Tracked Tipper, Electric, for Sale",
+   "section": "other",
+   "in_stock": true,
+   "name": "Titan 2 Ton Tracked Tipper",
+   "gist": "An electric, remote-controlled carrier that tips sideways.",
+   "price": 4995,
+   "description": "A flat-bed carrier on rubber tracks that you walk beside and steer by remote control. It carries up to 2 tons, and two hydraulic rams tip the tray sideways to empty it.\n\nFold the side down and it’ll take a pallet too, as in our photo. It suits building sites, farms, gardens and landscaping jobs where a wheelbarrow is too small and the ground is too soft for wheels.\n\nIt runs on a 48 V lithium battery, so there are no fumes and no fuel to buy. Each track has its own electric motor and gearbox, and there’s an emergency stop button on the front. The battery, charger and remote are all included, and we can arrange delivery across the UK.",
+   "good_for": [
+    "Building sites",
+    "Farms and smallholdings",
+    "Gardens and landscaping"
+   ],
+   "photos": [
+    {
+     "src": "img/tipper-front.webp",
+     "text": "Green Titan tracked tipper with its remote control on top"
+    },
+    {
+     "src": "img/tipper-pallet.webp",
+     "text": "Carrying a full pallet with the side folded down"
+    },
+    {
+     "src": "img/tipper-tipped.webp",
+     "text": "Tray tipped sideways with the side folded down"
+    },
+    {
+     "src": "img/tipper-rams.webp",
+     "text": "The two red rams that tip the tray"
+    },
+    {
+     "src": "img/tipper-box.webp",
+     "text": "Control box with the emergency stop button"
+    },
+    {
+     "src": "img/tipper-back.webp",
+     "text": "Tray from the back, with the battery underneath"
+    },
+    {
+     "src": "img/tipper-motors.webp",
+     "text": "The two electric motors"
+    },
+    {
+     "src": "img/tipper-pump.webp",
+     "text": "Hydraulic pump, battery and rubber track"
+    },
+    {
+     "src": "img/tipper-battery.webp",
+     "text": "48 V lithium battery"
+    }
+   ],
+   "specs": [
+    [
+     "Carries",
+     "Up to 2 tons"
+    ],
+    [
+     "Controls",
+     "Remote control"
+    ],
+    [
+     "Tipping",
+     "Hydraulic, to the side"
+    ],
+    [
+     "Power",
+     "Electric, no fumes"
+    ],
+    [
+     "Battery",
+     "48 V, 80 Ah lithium iron phosphate"
+    ],
+    [
+     "Motors",
+     "Two electric motors with gearboxes"
+    ],
+    [
+     "Tracks",
+     "Rubber"
+    ],
+    [
+     "Emergency stop",
+     "Yes"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ]
+   ],
+   "comes": [
+    "Battery",
+    "Charger",
+    "Remote control"
    ]
   },
   {

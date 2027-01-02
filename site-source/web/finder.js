@@ -1,11 +1,12 @@
-// All machines: show one type at a time, and sort by price or width. The address keeps the type, so machines.html#loaders opens on Skid Steer Loaders.
+// All machines: show one type at a time, and sort by price, name or width. The address keeps the type, so machines.html#loaders opens on Skid Steer Loaders.
 {
 const root = document.querySelector('.finder'), pills = [...root.querySelectorAll('.pills button')], sort = root.querySelector('#sort'), list = root.querySelector('.cards'), cards = [...list.children], found = root.querySelector('.found'), link = root.querySelector('#to-compare');
 let type = 'all';
-const value = (card, by) => card.dataset[by] === '' ? Infinity : +card.dataset[by];
+// Machines with nothing to sort by go last, whichever way round. Names count their numbers, so R6 comes before R10
+const order = (by, way) => (a, b) => { const [x, y] = [a.dataset[by], b.dataset[by]]; return by === 'name' ? way * x.localeCompare(y, 'en', { numeric: true }) : (x === '') - (y === '') || (x === '' ? 0 : way * (x - y)); };
 const draw = () => {
-  const by = sort.value, shown = cards.filter((c) => 'extra' in c.dataset ? c.dataset.type === type : type === 'all' || c.dataset.type === type), machines = shown.filter((c) => !('extra' in c.dataset)), extras = shown.filter((c) => 'extra' in c.dataset);
-  if (by) machines.sort((a, b) => value(a, by) - value(b, by) || 0);
+  const [by, down] = sort.value.split('-'), shown = cards.filter((c) => 'extra' in c.dataset ? c.dataset.type === type : type === 'all' || c.dataset.type === type), machines = shown.filter((c) => !('extra' in c.dataset)), extras = shown.filter((c) => 'extra' in c.dataset);
+  if (by) machines.sort(order(by, down ? -1 : 1));
   cards.forEach((c) => { c.hidden = !shown.includes(c); });
   list.append(...machines, ...extras, ...cards.filter((c) => c.hidden));
   pills.forEach((p) => p.setAttribute('aria-pressed', p.dataset.type === type));
