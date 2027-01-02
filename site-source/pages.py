@@ -50,8 +50,8 @@ MODELS = {  # 3D model, still picture, what it shows
     "generator": ("generator", "generator-still", "Orange generator opening its control panel, starting up and lighting a site light"),
 }
 OTHERS = (("other", "forklift", "Forklift"), ("dumper", "dumper", "Tracked Dumper"), ("generator", "generator", "Generator"))  # 3D model, machine and short name. The home page heading adds an s
-FACTS = {"diggers": ["Width", "Weight", "Digs to"], "small": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Lift and tip", "Lifts", "Width", "Power", "Warranty"], "used": ["Year", "Hours", "Weight"]}
-OTHER_LINES = {"forklift": "Titan 2.5 ton diesel lift truck.", "dumper": "Loads itself, then lifts and tips. 700 mm wide.", "generator": "15 kW diesel in a quiet, closed cabinet."}
+FACTS = {"diggers": ["Width", "Weight", "Digs to"], "small": ["Width", "Weight", "Digs to"], "loaders": ["Bucket load", "Operating weight", "Width"], "tractors": ["Power", "Drive", "Warranty"], "other": ["Carries", "Controls", "Lifts", "Lift height", "Tipping height", "Width", "Power", "Fuel", "Sockets", "Warranty"], "used": ["Year", "Hours", "Weight"]}
+OTHER_BOXES = {"forklift": ("Forklifts", "2.5 ton, or 3.5 ton for rough ground.", "machines.html#other"), "dumper": ("Dumpers and tippers", "Petrol dumper, or an electric 2 ton tipper.", "machines.html#other"), "generator": ("Generator", "15 kW diesel in a quiet, closed cabinet.", "generator.html")}  # title, line and where the box goes
 SHORT = {"Operating weight": "Weight", "Maximum unloading height": "Unloads at", "Lift and tip": "Lifts to", "Four-wheel drive": "4x4"}
 SEARCH_WORDS = {"diggers": "mini excavator digger", "small": "small excavator digger", "loaders": "skid steer loader tracked", "tractors": "tractor", "buckets": "rock bucket"}  # other words people type
 LAZY, HEAD = ' loading="lazy"', '<th scope="col">Pin</th>'
@@ -233,7 +233,7 @@ class Site:
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html" aria-label="{brand}">{LOGO}</a>
   <nav class="top" aria-label="Main"><ul><li class="has-panel"><a href="machines.html"{here}>Machines</a><button type="button" class="panel-button only" aria-expanded="false" aria-controls="panel" aria-label="List of machines">{CHEVRON}</button>
-<div class="panel" id="panel" hidden><div class="wrap groups">{groups}<p><a class="more-link" href="machines.html">See all machines{ARROW}</a><a class="more-link" href="compare.html"{AT if path == "compare.html" else ""}>Compare machines{ARROW}</a><a class="more-link" href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators{ARROW}</a></p></div></div></li>
+<div class="panel" id="panel" hidden><div class="wrap groups"><p><a class="more-link" href="machines.html">See all machines{ARROW}</a><a class="more-link" href="compare.html"{AT if path == "compare.html" else ""}>Compare machines{ARROW}</a><a class="more-link" href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators{ARROW}</a></p>{groups}</div></div></li>
 <li class="has-panel"><button type="button" class="panel-button" aria-expanded="false" aria-controls="buying"{bought}>{e(buy["title"])}{CHEVRON}</button>
 <div class="panel" id="buying" hidden><div class="wrap buying"><ul>{buying}</ul><div class="talk"><h3>Talk to us</h3><a href="{self.tel}">{icon("phone")}{self.phone}</a><a href="{self.wa}">{icon("whatsapp")}WhatsApp us</a><p>{hours}</p></div></div></div></li>{pages}</ul></nav>
   <div class="ring-us"><a href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}<i>Call {self.phone}</i></a><a href="{self.wa}" aria-label="WhatsApp us">{icon("whatsapp")}<i>WhatsApp</i></a></div>
@@ -279,9 +279,9 @@ class Site:
         """The three or so facts on a machine's card."""
         spec, facts = dict(m["specs"]), []
         if m["section"] == "buckets" and m["options"]:
-            facts = [("Sizes", str(len(m["options"])))]
+            facts = [("Fits", "13 to 45 ton machines")]
         facts += [(SHORT.get(k, k), SHORT.get(spec[k], spec[k])) for k in FACTS.get(m["section"], ()) if spec.get(k, "Ask us") != "Ask us"]
-        return facts or [(k, v.replace("Up to ", "")) for k, v in m["specs"] if len(v) < 14][:3]
+        return facts[:3] or [(k, v.replace("Up to ", "")) for k, v in m["specs"] if len(v) < 14][:3]
 
     def card(self, m, album=False):
         facts = "".join(f"<div><dt>{e(k)}</dt><dd>{e(v)}</dd></div>" for k, v in self.key_facts(m))
@@ -483,6 +483,8 @@ class Site:
         """A table of the specs that every machine of this type has in common."""
         ms = [m for m in self.by[section] if not m["sold"]]
         labels = [k for k, _ in ms[0]["specs"] if k != "Warranty" and all(k in dict(m["specs"]) for m in ms)] if len(ms) > 1 else []
+        if section == "small":  # the other figures are on each machine's page
+            labels = [k for k in ("Width", "Weight", "Digs to", "Engine", "Reach") if k in labels]
         if len(labels) < 3:
             return ""
         price = lambda m: f'{pounds(min(prices(m)))}<b class="plus"> + VAT</b><br><span>{pounds(round(min(prices(m)) * 1.2, 2))} inc. VAT</span>' if prices(m) else f'<a href="{self.about(m)}">Ask us<span class="vh"> for the price of the {e(m["name"])}</span></a>'
@@ -508,7 +510,8 @@ class Site:
 <section class="wrap block finder" aria-labelledby="found-h"><h2 class="vh" id="found-h">Machines and prices</h2>
 <div class="tools" hidden><div class="pills" role="group" aria-label="Type of machine">{pills}</div><label for="sort">Sort by <select id="sort"><option value="">Our order</option><option value="price">Lowest price</option><option value="price-down">Highest price</option><option value="name">Name A to Z</option><option value="name-down">Name Z to A</option><option value="width">Narrowest</option></select></label></div>
 {about}<p class="found" role="status"></p><ul class="cards">{cards}</ul>
-<p class="see"><a class="more-link" id="to-compare" href="compare.html"><span>Compare machines</span>{ARROW}</a></p></section>'''
+<p class="see"><a class="more-link" id="to-compare" href="compare.html"><span>Compare machines</span>{ARROW}</a></p>
+<p class="bigger">Need something bigger? We sell used excavators up to 40 tons. <a href="used-excavators.html">Ask what’s in stock</a></p></section>'''
         return self.shell("machines.html", f'{self.c["machines_page"]["search"]} | {self.site}', "Every mini excavator, loader, tractor, rock bucket and forklift we sell, with prices.", body + self.viewer("Photos", '<a id="to" href="machines.html">See full details</a>'), script='<script src="js/lightbox.js"></script><script src="js/see.js"></script><script src="js/albums.js"></script><script src="js/finder.js"></script>', trail=(("Machines", ""),))
 
     def grouped(self):
@@ -523,7 +526,7 @@ class Site:
             cards = cards[:-len("</ul>")] + KIT + "</ul>"
         told = self.rows({"rows": [{**x, "text": x["text"].replace("{low}", low)} for x in c["questions"] if low or "{low}" not in x["text"]]})
         table = self.compare(s)
-        table = f'<section class="wrap block" aria-labelledby="sizes-h"><h2 id="sizes-h">Compare {self.name[s].lower()}</h2>{table}</section>' if table else ""
+        table = f'<section class="wrap block" aria-labelledby="sizes-h"><h2 id="sizes-h">Compare {self.name[s].lower()}</h2><p class="all-in"><a class="btn line" href="compare.html#{s}">Compare all {len(ms)} {self.name[s].lower()}</a></p>{table}</section>' if table else ""
         items = [{"@type": "ItemList", "name": unescape(self.name[s]), "itemListElement": [{"@type": "ListItem", "position": i, "name": m["name"], "url": address(m["slug"] + ".html")} for i, m in enumerate(ms, 1)]}]
         return self.shell(GROUP_PAGES[s], f'{c["search"][0]} | {self.site}', c["search"][1], f'''
 {self.head(self.c["types"][s]["name"], c["text"])}
@@ -538,7 +541,8 @@ class Site:
     def comparison(self):
         """The Compare page: one table for each type with more than one machine."""
         types = self.compared()
-        body = self.head("Compare machines", "Prices, sizes and weights, side by side.")
+        body = self.head("Compare machines", "Prices, sizes and weights for every digger and loader.")
+        body += '<nav class="wrap jump-to" aria-label="Jump to">' + "".join(f'<a class="btn line" href="#{s}">{self.name[s]}</a>' for s in types) + "</nav>"
         body += "".join(f'<section class="wrap block" id="{s}" aria-labelledby="{s}-h"><h2 id="{s}-h">{self.name[s]}</h2>{self.compare(s)}</section>' for s in types)
         return self.shell("compare.html", f"Compare Machines | {self.site}", "Compare prices, sizes, weights and engines for our mini excavators and skid steer loaders.", body, trail=(("Machines", "machines.html"), ("Compare", "")))
 
@@ -721,7 +725,7 @@ class Site:
 <section class="wrap block pick-up"><img src="{e(photo["src"])}" alt="{e(photo["text"])}"><div><h2>{e(c["collect"][0])}</h2><p>{e(c["collect"][1])}</p>
 <ul><li>{solid("calendar")}<div><h3>By appointment</h3><p>{e(self.d["hours"].rstrip("."))}</p></div></li><li>{solid("truck")}<div><h3>Bring a trailer that can carry it</h3><div class="tow"><label class="vh" for="tow">Your machine</label><select id="tow">{pick}</select><output for="tow">weighs <b>{e(rows[0][1])}</b>, plus fuel and attachments</output></div></div></li></ul>
 <div class="acts"><a class="btn yellow" href="{ask}">{e(c["collect"][2])}</a><a class="btn line" href="viewing.html">Arrange a viewing</a></div></div></section>
-<section class="uk block" id="delivery"><div class="wrap"><div class="say"><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p></div><img src="img/uk-map.svg" alt="Map of the UK, with England, Scotland, Wales and Northern Ireland marked" width="567" height="960"{LAZY}><div>{self.postcode()}<ul class="areas">{areas}</ul><h3>{e(c["need"][0])}</h3><ul class="ticks">{need}</ul></div></div></section>
+<section class="uk block" id="delivery"><div class="wrap"><div class="say"><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p>{self.postcode()}</div><img src="img/uk-map.svg" alt="Map of the UK, with England, Scotland, Wales and Northern Ireland marked" width="567" height="960"{LAZY}><div><ul class="areas">{areas}</ul><h3>{e(c["need"][0])}</h3><ul class="ticks">{need}</ul></div></div></section>
 <section class="block"><div class="wrap split"><div><h2>{e(c["order"])}</h2><p class="under">{e(c["order_text"])}</p></div><ol class="steps">{steps}</ol></div></section>
 <section class="tint block"><div class="wrap split"><div><h2 id="weigh-h">{e(c["weights"])}</h2><p class="under">{e(c["weights_text"])}</p></div><table class="spec weigh" aria-labelledby="weigh-h"><tbody>{weights}</tbody></table></div></section>''', trail=((e(c["title"]), ""),))
 
@@ -744,14 +748,14 @@ class Site:
         ready = [m for m in self.by["diggers"] if not m["sold"]]
         wide = lambda m: dict(m["specs"]).get("Width", "")
         narrow = sorted((m for m in ready if millimetres(wide(m)) and millimetres(wide(m)) < 1000), key=lambda m: millimetres(wide(m)))
-        rows = "".join(f'<tr><th scope="row"><a href="{m["slug"]}.html">{e(m["name"])}</a></th><td>{e(wide(m))}</td><td>{self.price(m)}</td></tr>' for m in narrow)
+        rows = "".join(f'<tr><th scope="row"><a href="{m["slug"]}.html">{e(m["name"]).replace("-", "&#8209;")}</a></th><td>{e(wide(m))}</td><td>{self.price(m).replace(" + VAT", "<span class=plus-each> + VAT</span>")}</td></tr>' for m in narrow)
         ticks = lambda words: '<ul class="ticks">' + "".join(f"<li>{e(x)}</li>" for x in words) + "</ul>"
         told = self.rows({"rows": [{**x, "text": x["text"].replace("{low}", low)} for x in c["questions"] if low or "{low}" not in x["text"]]})
         return self.shell("mini-diggers-london.html", f'{c["search"][0]} | {self.site}', c["search"][1].replace(", from {low}", f", from {low}" if low else ""), f'''
 {self.head(c["title"], c["text"])}
 <section class="wrap block"><h2>{e(c["prices"][0])}</h2><p class="under">{e(c["prices"][1])}</p>{self.cards([m for m in ready if prices(m)])}<p class="after">{self.words(c["more"])}</p></section>
-<section class="tint block"><div class="wrap"><h2 id="fit-h">{e(c["fit"][0])}</h2><p class="under">{e(c["fit"][1])}</p><div class="fit"><table class="widths" aria-labelledby="fit-h"><thead><tr><th scope="col">Machine</th><th scope="col">Width</th><th scope="col">Price</th></tr></thead><tbody>{rows}</tbody></table><div><h3>{e(c["measure"][0])}</h3>{ticks(c["measure"][1])}</div></div></div></section>
-<section class="uk block"><div class="wrap"><div class="say"><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p></div><div class="map"><img src="img/london-map.svg" alt="Map of London, with the River Thames running through it" width="960" height="742"{LAZY}><ul class="areas"><li>Central London</li><li>Greater London</li><li>River Thames</li></ul></div><div>{ticks(c["deliver"][2])}{self.postcode()}<div class="see-one"><h3>{e(c["see"][0])}</h3><p>{e(c["see"][1])}</p><div class="acts"><a class="btn yellow" href="viewing.html">Arrange a viewing</a><a class="btn call" href="{self.tel}">{icon("phone")}Call us</a></div></div></div></div></section>
+<section class="tint block"><div class="wrap"><h2 id="fit-h">{e(c["fit"][0])}</h2><p class="under">{e(c["fit"][1])}</p><div class="fit"><table class="widths" aria-labelledby="fit-h"><thead><tr><th scope="col">Machine</th><th scope="col">Width</th><th scope="col">Price<b class="plus-vat"> + VAT</b></th></tr></thead><tbody>{rows}</tbody></table><div><h3>{e(c["measure"][0])}</h3>{ticks(c["measure"][1])}</div></div></div></section>
+<section class="uk block"><div class="wrap"><div class="say"><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p></div><div class="map"><img src="img/london-map.svg" alt="Map of London, with the River Thames running through it" width="960" height="742"{LAZY}><ul class="areas"><li>Central London</li><li>Greater London</li><li>River Thames</li></ul></div><div><h3>It helps to know</h3>{ticks(c["deliver"][2])}{self.postcode()}<div class="see-one"><h3>{e(c["see"][0])}</h3><p>{e(c["see"][1])}</p><div class="acts"><a class="btn yellow" href="viewing.html">Arrange a viewing</a><a class="btn call" href="{self.tel}">{icon("phone")}Call us</a></div></div></div></div></section>
 <section class="tint block"><div class="wrap"><h2>Common questions</h2>{self.answers(told, "h3")}<div class="acts"><a class="btn yellow" href="enquire.html">Get a quote</a><a class="btn line" href="mini-excavators.html">See all mini excavators</a></div></div></section>''', image=c["share"], image_text="Mini diggers for sale in London", trail=((e(c["title"]), ""),))
 
     def rules(self, path, title, text, search, parts):
@@ -773,7 +777,8 @@ class Site:
                 for k, slug, n in OTHERS:
                     m = next((m for m in self.by[s] if m["slug"] == slug), None)
                     if m:
-                        tiles.append(f'<li><a href="{slug}.html"><div class="name"><h3>{n}</h3>{ARROW}</div><img src="img/{boxed(MODELS[k][1])}.webp" alt=""{LAZY}><p class="from">{pounds(min(prices(m)))} + VAT</p><p>{OTHER_LINES[slug]}</p></a></li>')
+                        title, line, to = OTHER_BOXES[slug]
+                        tiles.append(f'<li><a href="{to}"><div class="name"><h3>{title}</h3>{ARROW}</div><img src="img/{boxed(MODELS[k][1])}.webp" alt=""{LAZY}><p class="from">{FROM if to.startswith("machines") else ""}{pounds(min(prices(m)))} + VAT</p><p>{line}</p></a></li>')
                 continue
             low, to = self.lowest(s), SECTIONS[s] if self.by[s] else "used-excavators.html"
             picture = f'<img src="img/r82-3d.webp" alt=""{LAZY}>' if s == "small" else f'<img src="img/{boxed(MODELS[s][1])}.webp" alt=""{LAZY}>' if s in MODELS else f'<img class="fill" src="img/used.webp" alt=""{LAZY}>'

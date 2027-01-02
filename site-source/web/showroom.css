@@ -358,9 +358,8 @@ select { appearance: none; -webkit-appearance: none; padding-right: 3rem !import
 .paper a { display: inline-flex; align-items: center; gap: 0.5rem; min-height: 2.75rem; font-weight: 600; } .paper svg { flex: none; width: 1.375rem; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linejoin: round; stroke-linecap: round; }
 .paper > span { font-size: 0.9375rem; }
 
-/* Home page: seven 3D machines on one line, and eight kinds of machine four to a row */
+/* Home page: seven 3D machines on one line, and nine kinds of machine three to a row */
 .scene:is(.dumper, .generator) :is(canvas, img:not(.env)) { -webkit-mask: linear-gradient(90deg, transparent, #000 9%, #000 92%, transparent); mask: linear-gradient(90deg, transparent, #000 9%, #000 92%, transparent); }
-@media (min-width: 64.01rem) { .types .tiles { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
 
 /* Viewing page: pick a day and a time */
 .ask-for, .times legend { margin: 0 0 0.5rem; padding: 0; font-weight: 600; } .ask-for { margin-top: 1rem; } .cal-top { display: flex; align-items: center; justify-content: space-between; } .cal-top h3 { font-size: 1.125rem; }
@@ -627,3 +626,24 @@ a[href^="tel:"] { white-space: nowrap; }
   .card .album { pointer-events: none; } .card .album > span { pointer-events: auto; } .card .see-it { border: 1px solid var(--edge); background: #fff; color: var(--navy); }
 }
 @media (max-width: 22.5rem) { .card .see-it { padding-inline: 0.125rem; font-size: 0.6875rem; } }
+
+/* Words on the blue heading stay clear of the drawing */
+@media (min-width: 56.01rem) { :root .page-head .wrap > p { max-width: 27rem; } }
+/* Machines menu: links to everything come first, and the rows are closer so more fits on a laptop */
+.groups > p { grid-row: 1; } .groups .g-diggers { grid-row: 2; } .groups .g-loaders { grid-row: 2; } .top .groups li a { grid-template-columns: 3.25rem minmax(0, 1fr); min-height: 2.75rem; padding-block: 0.0625rem; } .top .groups .face { max-height: 2.5rem; } .top .groups .face img { max-height: 2.5rem; object-fit: contain; } .top .groups { row-gap: 0.625rem; } .top .groups > p a { min-height: 2rem; }
+/* The strip at the very top stays on one line */
+.strip li { white-space: nowrap; } @media (max-width: 66rem) { .strip li:nth-child(3) { display: none; } }
+/* Compare */
+.jump-to { display: flex; flex-wrap: wrap; gap: 0.75rem; margin-top: 2rem; } .all-in { display: none; margin-top: 1rem; }
+@media (max-width: 48rem) { .all-in { display: block; } .all-in .btn { width: 100%; } .all-in + .compare { display: none; } .jump-to .btn { flex: 1 1 100%; } }
+/* Delivery on phones: the postcode box, then a smaller map */
+.uk .say .post { margin-top: 1.5rem; } @media (max-width: 56rem) { .uk .wrap > img { max-width: 11rem; } }
+/* London */
+.plus-vat { display: none; font-weight: inherit; } @media (max-width: 40rem) { .plus-vat { display: inline; } .plus-each { display: none; } }
+.bigger { margin-top: 1.5rem; padding-top: 1.5rem; border-top: 1px solid var(--rule); }
+/* Forms beside "Get in touch" on middling screens: one box to a line */
+@media (min-width: 56.01rem) and (max-width: 64rem) { .contact .two { grid-template-columns: minmax(0, 1fr); } }
+/* Phones: a machine's page has Call and WhatsApp at the bottom, so the top bar doesn't repeat them */
+@media (max-width: 48rem) and (min-height: 26.01rem) { body:has(.dock) .bar .ring-us { display: none; } }
+/* Four boxes (the lost page) go four to a row, or two and two */
+@media (min-width: 64.01rem) { .types .tiles:has(> :nth-child(4):last-child) { grid-template-columns: repeat(4, minmax(0, 1fr)); } } @media (min-width: 40.01rem) and (max-width: 64rem) { .types .tiles:has(> :nth-child(4):last-child) { grid-template-columns: repeat(2, minmax(0, 1fr)); } }

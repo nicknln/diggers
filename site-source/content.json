@@ -173,10 +173,10 @@
     "picks": [
      "rippa-r13-pro",
      "rippa-r10-kubota",
-     "rippa-r06-eco",
-     "huawai-he-18b",
-     "dozer-r480",
-     "titan-504"
+     "rippa-r15-eco-glass-cab",
+     "rippa-rs04",
+     "tracked-tipper",
+     "off-road-forklift"
     ],
     "text": "Every price is shown plus VAT and including VAT."
    },
@@ -827,7 +827,7 @@
    "share": "img/share-hero-2.jpg",
    "prices": [
     "Mini Diggers and prices",
-    "These are the ones with a price on the website. Each comes with a 12-month warranty."
+    "These are the ones with a price on the website. Each comes with a 12‑month warranty."
    ],
    "more": "We sell larger mini diggers too. [See all mini excavators](mini-excavators.html), or [ask us] for a price.",
    "fit": [
@@ -850,7 +850,7 @@
    ],
    "deliver": [
     "Delivery in London",
-    "Send us your postcode and we’ll price delivery along with your machine. It helps to know:",
+    "Send us your postcode and we’ll price delivery along with your machine.",
     [
      "Where a lorry can stop and unload",
      "Any parking, width or weight limits on your road",
