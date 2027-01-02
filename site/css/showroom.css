@@ -629,8 +629,6 @@ a[href^="tel:"] { white-space: nowrap; }
 
 /* Words on the blue heading stay clear of the drawing */
 @media (min-width: 56.01rem) { :root .page-head .wrap > p { max-width: 27rem; } }
-/* Machines menu: links to everything come first, and the rows are closer so more fits on a laptop */
-.groups > p { grid-row: 1; } .groups .g-diggers { grid-row: 2; } .groups .g-loaders { grid-row: 2; } .top .groups li a { grid-template-columns: 3.25rem minmax(0, 1fr); min-height: 2.75rem; padding-block: 0.0625rem; } .top .groups .face { max-height: 2.5rem; } .top .groups .face img { max-height: 2.5rem; object-fit: contain; } .top .groups { row-gap: 0.625rem; } .top .groups > p a { min-height: 2rem; }
 /* The strip at the very top stays on one line */
 .strip li { white-space: nowrap; } @media (max-width: 66rem) { .strip li:nth-child(3) { display: none; } }
 /* Compare */
