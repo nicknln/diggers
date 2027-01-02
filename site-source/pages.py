@@ -521,7 +521,7 @@ class Site:
 <div class="tools" hidden><div class="pills" role="group" aria-label="Type of machine">{pills}</div><label for="sort">Sort by <select id="sort"><option value="">Our order</option><option value="price">Lowest price</option><option value="width">Narrowest</option></select></label></div>
 {about}<p class="found" role="status"></p><ul class="cards">{cards}</ul>
 <p class="see"><a class="more-link" id="to-compare" href="compare.html"><span>Compare machines</span>{ARROW}</a></p></section>'''
-        return self.shell("machines.html", f'{self.c["machines_page"]["title"]} | {self.site}', "Every mini excavator, loader, tractor, rock bucket and forklift we sell, with prices.", body + self.viewer("Photos", '<a id="to" href="machines.html">See full details</a>'), script='<script src="js/lightbox.js"></script><script src="js/see.js"></script><script src="js/albums.js"></script><script src="js/finder.js"></script>', trail=(("Machines", ""),))
+        return self.shell("machines.html", f'{self.c["machines_page"]["search"]} | {self.site}', "Every mini excavator, loader, tractor, rock bucket and forklift we sell, with prices.", body + self.viewer("Photos", '<a id="to" href="machines.html">See full details</a>'), script='<script src="js/lightbox.js"></script><script src="js/see.js"></script><script src="js/albums.js"></script><script src="js/finder.js"></script>', trail=(("Machines", ""),))
 
     def compared(self):
         return [s for s in self.open if self.compare(s)]
@@ -622,7 +622,7 @@ class Site:
         kin = bool(others)
         others = others or [self.by[t][0] for t in self.open if t not in (s, "used")][:3]
         more = f'<section class="block more-machines"><div class="wrap"><h2>{"More machines" if not kin or s == "other" else "More " + self.name[s]}</h2>{self.cards(others)}</div></section>' if others else ""
-        return self.shell(m["slug"] + ".html", f'{m["name"]} | {self.site}', f'{m["name"]}. {m["description"].split(chr(10))[0]}'.strip(), f'''
+        return self.shell(m["slug"] + ".html", f'{m["name"] if m["sold"] else m.get("search") or m["name"]} | {self.site}', f'{m["name"]}. {m["description"].split(chr(10))[0]}'.strip(), f'''
 {self.either_side(m)}<section class="wrap item" aria-labelledby="item-h">{shots}
   <div class="buy"><h1 id="item-h">{name}{f" <small>{e(m[KIND])}</small>" if m.get("kind") else ""}</h1>{f"<p class={chr(34)}gist{chr(34)}>{e(m[GIST])}</p>" if m.get("gist") else ""}{self.cost(m).replace('class="cost"', 'class="cost early"') if m["options"] and not sold else ""}{cost}{quick}
     <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn line" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn line wa" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">ask us to call you</a></p>{self.postcode(m[NAME])}'}{paper}

@@ -226,6 +226,7 @@
   ],
   "machines_page": {
    "title": "All machines",
+   "search": "Mini Diggers, Loaders and Tractors for Sale",
    "text": "Prices shown with and without VAT."
   },
   "quote_page": {
@@ -522,6 +523,7 @@
  "machines": [
   {
    "slug": "huawai-he-10b",
+   "search": "Huawai HE-10B Micro Digger, 750 mm Wide",
    "section": "diggers",
    "in_stock": true,
    "name": "Huawai HE-10B",
@@ -604,6 +606,7 @@
   },
   {
    "slug": "rippa-r06-eco",
+   "search": "Rippa R06 Eco Micro Digger, 747 mm Wide",
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R06 Eco",
@@ -798,6 +801,7 @@
   },
   {
    "slug": "rippa-r10-eco",
+   "search": "Rippa R10 Eco 1 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R10 Eco",
@@ -949,6 +953,7 @@
   },
   {
    "slug": "huawai-he-18b",
+   "search": "Huawai HE-18B 1.8 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": true,
    "name": "Huawai HE-18B",
@@ -1053,6 +1058,7 @@
   },
   {
    "slug": "rippa-r10-kubota",
+   "search": "Rippa R10 Kubota 1 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R10 Kubota",
@@ -1244,6 +1250,7 @@
   },
   {
    "slug": "rippa-r13-pro",
+   "search": "Rippa R13 Pro 1.4 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": true,
    "name": "Rippa R13 Pro",
@@ -1428,6 +1435,7 @@
   },
   {
    "slug": "rippa-r15-eco",
+   "search": "Rippa R15 Eco 1.4 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": false,
    "name": "Rippa R15 Eco",
@@ -1517,6 +1525,7 @@
   },
   {
    "slug": "rippa-r18-pro",
+   "search": "Rippa R18 Pro 1.8 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": false,
    "name": "Rippa R18 Pro",
@@ -1606,6 +1615,7 @@
   },
   {
    "slug": "rippa-r22-pro",
+   "search": "Rippa R22 Pro 2.4 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": false,
    "name": "Rippa R22 Pro",
@@ -1691,6 +1701,7 @@
   },
   {
    "slug": "rippa-r32-pro",
+   "search": "Rippa R32 Pro 3.2 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": false,
    "name": "Rippa R32 Pro",
@@ -1776,6 +1787,7 @@
   },
   {
    "slug": "rippa-r57-pro",
+   "search": "Rippa R57 Pro 5.8 Ton Excavator for Sale",
    "section": "small",
    "in_stock": false,
    "name": "Rippa R57 Pro",
@@ -1857,6 +1869,7 @@
   },
   {
    "slug": "rippa-r65-pro",
+   "search": "Rippa R65 Pro 6.6 Ton Excavator for Sale",
    "section": "small",
    "in_stock": false,
    "name": "Rippa R65 Pro",
@@ -1942,6 +1955,7 @@
   },
   {
    "slug": "rippa-r82-pro",
+   "search": "Rippa R82 Pro 8.3 Ton Excavator for Sale",
    "section": "small",
    "in_stock": false,
    "name": "Rippa R82 Pro",
@@ -2027,6 +2041,7 @@
   },
   {
    "slug": "dozer-r480",
+   "search": "Huawai Dozer R480 Tracked Skid Steer for Sale",
    "section": "loaders",
    "in_stock": true,
    "name": "Huawai Dozer R480",
@@ -2113,6 +2128,7 @@
   },
   {
    "slug": "dozer-r420",
+   "search": "Huawai Dozer R420 Tracked Skid Steer for Sale",
    "section": "loaders",
    "in_stock": true,
    "name": "Huawai Dozer R420",
@@ -2171,6 +2187,7 @@
   },
   {
    "slug": "rippa-rs03",
+   "search": "Rippa RS03 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
    "in_stock": false,
    "name": "Rippa RS03",
@@ -2232,6 +2249,7 @@
   },
   {
    "slug": "rippa-rs04",
+   "search": "Rippa RS04 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
    "in_stock": false,
    "name": "Rippa RS04",
@@ -2288,6 +2306,7 @@
   },
   {
    "slug": "rippa-rs05",
+   "search": "Rippa RS05 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
    "in_stock": false,
    "name": "Rippa RS05",
@@ -2349,6 +2368,7 @@
   },
   {
    "slug": "rippa-rs06",
+   "search": "Rippa RS06 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
    "in_stock": false,
    "name": "Rippa RS06",
@@ -2406,6 +2426,7 @@
   },
   {
    "slug": "rippa-rs07",
+   "search": "Rippa RS07 Skid Steer Loader with Cab for Sale",
    "section": "loaders",
    "in_stock": false,
    "name": "Rippa RS07",
@@ -2467,6 +2488,7 @@
   },
   {
    "slug": "rippa-rs10",
+   "search": "Rippa RS10 Wheeled Skid Steer Loader for Sale",
    "section": "loaders",
    "in_stock": false,
    "name": "Rippa RS10",
@@ -2528,6 +2550,7 @@
   },
   {
    "slug": "rippa-rs20",
+   "search": "Rippa RS20 Tracked Skid Steer Loader for Sale",
    "section": "loaders",
    "in_stock": false,
    "name": "Rippa RS20",
@@ -2592,6 +2615,7 @@
   },
   {
    "slug": "titan-504",
+   "search": "Titan 504 50hp 4WD Tractor for Sale",
    "section": "tractors",
    "in_stock": true,
    "name": "Titan 504 Tractor",
@@ -2694,6 +2718,7 @@
   },
   {
    "slug": "hardox-rock-bucket",
+   "search": "Hardox Rock Buckets for Excavators, 13 to 45 Ton",
    "section": "buckets",
    "in_stock": true,
    "name": "Hardox Rock Bucket",
@@ -2762,6 +2787,7 @@
   },
   {
    "slug": "forklift",
+   "search": "Titan 2.5 Ton Diesel Forklift for Sale",
    "section": "other",
    "in_stock": true,
    "name": "Titan 2.5 Ton Forklift",
@@ -2812,6 +2838,7 @@
   },
   {
    "slug": "dumper",
+   "search": "Titan Tracked Dumper, Self-Loading, for Sale",
    "section": "other",
    "in_stock": true,
    "name": "Titan Tracked Dumper",
@@ -2898,6 +2925,7 @@
   },
   {
    "slug": "generator",
+   "search": "15 kW Silent Diesel Generator for Sale",
    "section": "other",
    "in_stock": true,
    "name": "15 kW Silent Generator",
