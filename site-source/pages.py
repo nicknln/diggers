@@ -333,7 +333,7 @@ class Site:
     # ---- What search engines read, in the format they ask for (schema.org). It only repeats what the page already says
     def business(self):
         d = self.d
-        return {"@type": "Organization", "@id": URL + "#business", "name": self.site, "legalName": "SEBMM Limited", "url": URL, "logo": URL + "img/icon.png", "email": d["email"], "telephone": "+44 " + d["phone"].lstrip("0")}
+        return {"@type": "Organization", "@id": URL + "#business", "name": self.site, "legalName": "SEBMM Limited", "url": URL, "logo": URL + "img/icon.png", "email": d["email"], "telephone": "+44 " + d["phone"].lstrip("0"), "address": {"@type": "PostalAddress", "addressLocality": "London", "addressCountry": "GB"}}
 
     def product(self, m):
         """One machine. Prices include VAT, because that is what Google shows UK shoppers."""
@@ -670,20 +670,20 @@ class Site:
         c, photo = self.c["about_page"], next(b["photo"] for b in self.c["home"] if b["kind"] == "photo")
         shot = f'<img class="wide" src="{e(photo["src"])}" alt="{e(photo["text"])}">'
         find = f'<section><h2>{e(c["find"])}</h2>{f"<p class={chr(34)}lines{chr(34)}>{e(self.d[ADDRESS])}</p>" if self.d["address"] else ""}<p class="lines">{e(self.d["hours"])}</p><p><a href="mailto:{self.email}">{self.email}</a></p><div class="acts"><a class="btn yellow" href="contact.html">Contact us</a></div></section>'
-        return self.shell("about.html", f'{c["title"]} | {self.site}', c["text"], f'''
+        return self.shell("about.html", f'{c["title"]} | {self.site}', c["search"], f'''
 {self.head(c["title"], c["text"], "about")}
 <section class="contact"><div class="wrap">{shot}<div class="prose"><h2>{e(c["heading"])}</h2>{self.prose(c["story"])}</div></div></section>
 <section class="tint block"><div class="wrap thirds"><section><h2>{e(c["visit"])}</h2>{self.prose(c["visit_text"])}<div class="acts"><a class="btn yellow" href="viewing.html">Arrange a viewing</a></div></section>{find}<section><h2>Need it delivered?</h2><p>Send us your postcode and we’ll give you a price.</p><div class="acts"><a class="btn line" href="delivery.html">See how delivery works</a></div></section></div></section>''', trail=((e(c["title"]), ""),))
 
     def ways(self, callback=True):
-        ways = [("phone", "Phone", f'<a href="{self.tel}">{self.phone}</a>' + ('<br><a href="callback.html">Ask us to call you</a>' if callback else "")), ("mail", "Email", f'<a href="mailto:{self.email}">{self.email}</a>'), ("pin", "Yard", e(self.d["address"])), ("clock", "Opening hours", e(self.d["hours"]))]
+        ways = [("phone", "Phone", f'<a href="{self.tel}">{self.phone}</a>' + ('<br><a href="callback.html">Ask us to call you</a>' if callback else "")), ("mail", "Email", f'<a href="mailto:{self.email}">{self.email}</a>'), ("pin", "Where we are", e(self.d["address"])), ("clock", "Opening hours", e(self.d["hours"]))]
         return '<ul class="ways">' + "".join(f'<li>{icon(k)}<div><h3>{name}</h3><p class="lines">{text}</p></div></li>' for k, name, text in ways if text) + "</ul>"
 
     def contact(self, viewing=False):
         scene = "yard" if viewing else "contact"
         c = self.c["contact_page"]
         if viewing:
-            c = {**c, "title": "Arrange a viewing", "search": "Choose a machine and tell us when suits you, and we’ll reply to agree a time.", "text": "Tell us which machine and when suits you.", "form": "Book your visit"}
+            c = {**c, **c["viewing"]}
         topics = "".join(f"<option>{e(x)}</option>" for x in c["topics"])
         machines = "".join(f'<option>{e(m["name"])}</option>' for m in self.all if not m["sold"])
         which = f'<label for="about-f">Machine (optional)</label><select id="about-f" name="about"><option value="">{"Not sure yet" if viewing else "Not sure, or not about a machine"}</option>{machines}<option>Used excavator</option></select>'
@@ -693,7 +693,7 @@ class Site:
 <div class="week" aria-hidden="true">{"".join(f"<span>{d}</span>" for d in ("Mon", "Tue", "Wed", "Thu", "Fri", "Sat", "Sun"))}</div><div class="days"></div>
 <fieldset class="times"><legend>What time?</legend><label><input type="radio" name="time" value="Morning" checked>Morning</label><label><input type="radio" name="time" value="Afternoon">Afternoon</label></fieldset>
 <p class="picked"><span id="picked" role="status"></span><button type="button" id="clear-day" hidden>Clear the day</button></p><p class="hint">{e(self.d["hours"])} We’ll reply to confirm your time.</p></div>''' if viewing else ""
-        return self.shell("viewing.html" if viewing else "contact.html", f'{c["title"]} | {self.site}', c["search"], f'''
+        return self.shell("viewing.html" if viewing else "contact.html", f'{c.get("seo", c["title"])} | {self.site}', c["search"], f'''
 {self.head(c["title"], c["text"], scene)}
 <section class="contact"><div class="wrap">
 <form id="ask" class="sheet"><h2>{e(c["form"])}</h2>{FORM_TOP}
@@ -701,7 +701,7 @@ class Site:
 {MAIL}
 {about}
 <label for="msg-f">{"Anything else? (optional)" if viewing else "Your message"}</label><textarea id="msg-f" name="message" rows="{3 if viewing else 5}" maxlength="3000"{"" if viewing else " required"}></textarea>
-{FORM_END}<div><h2>{e(c["ways"])}</h2>{self.ways()}</div></div></section>''', script='<script src="js/ask.js"></script>' + ('<script type="module" src="js/calendar.js"></script>' if viewing else ""), trail=((e(c["title"]), ""),))
+{FORM_END}<div><h2>{e(c["ways"])}</h2>{self.ways()}<div class="tips"><h2>{e(c["more"][0])}</h2><p>{e(c["more"][1])}</p><ul class="ticks">{"".join(f"<li>{e(x)}</li>" for x in c["more"][2])}</ul><p>{self.words(c["more"][3])}</p></div></div></div></section>''', script='<script src="js/ask.js"></script>' + ('<script type="module" src="js/calendar.js"></script>' if viewing else ""), trail=((e(c["title"]), ""),))
 
     def callback(self):
         """A short form for people who'd rather be rung."""
@@ -748,6 +748,22 @@ class Site:
 <section class="block"><div class="wrap split"><div><h2>{e(c["order"])}</h2><div class="acts"><a class="btn line" href="viewing.html?about=Used%20excavator">Arrange a viewing</a></div></div><ol class="steps">{steps}</ol></div></section>
 <section class="tint block"><div class="wrap"><h2>{e(c["smaller"][0])}</h2><p class="under">{e(c["smaller"][1])}</p><div class="acts"><a class="btn" href="mini-excavators.html">See mini excavators</a><a class="btn line" href="compare.html">Compare machines</a></div></div></section>''', image="img/share-used.jpg", image_text=c["photo"], trail=((e(c["title"]), ""),))
 
+    def london(self):
+        """Buying in London: real prices, narrow access, viewings and delivery."""
+        c, low = self.c["london_page"], self.lowest("diggers")
+        ready = [m for m in self.by["diggers"] if not m["sold"]]
+        wide = lambda m: dict(m["specs"]).get("Width", "")
+        narrow = sorted((m for m in ready if millimetres(wide(m)) and millimetres(wide(m)) < 1000), key=lambda m: millimetres(wide(m)))
+        rows = "".join(f'<tr><th scope="row"><a href="{m["slug"]}.html">{e(m["name"])}</a></th><td>{e(wide(m))}</td><td>{self.price(m)}</td></tr>' for m in narrow)
+        ticks = lambda words: '<ul class="ticks">' + "".join(f"<li>{e(x)}</li>" for x in words) + "</ul>"
+        told = self.rows({"rows": [{**x, "text": x["text"].replace("{low}", low)} for x in c["questions"] if low or "{low}" not in x["text"]]})
+        return self.shell("mini-diggers-london.html", f'{c["search"][0]} | {self.site}', c["search"][1].replace(", from {low}", f", from {low}" if low else ""), f'''
+{self.head(c["title"], c["text"])}
+<section class="wrap block"><h2>{e(c["prices"][0])}</h2><p class="under">{e(c["prices"][1])}</p>{self.cards([m for m in ready if prices(m)])}<p class="after">{self.words(c["more"])}</p></section>
+<section class="tint block"><div class="wrap"><h2 id="fit-h">{e(c["fit"][0])}</h2><p class="under">{e(c["fit"][1])}</p><div class="fit"><table class="widths" aria-labelledby="fit-h"><thead><tr><th scope="col">Machine</th><th scope="col">Width</th><th scope="col">Price</th></tr></thead><tbody>{rows}</tbody></table><div><h3>{e(c["measure"][0])}</h3>{ticks(c["measure"][1])}</div></div></div></section>
+<section class="wrap block fit"><div><h2>{e(c["see"][0])}</h2><p>{e(c["see"][1])}</p><div class="acts"><a class="btn yellow" href="viewing.html">Arrange a viewing</a><a class="btn line" href="{self.tel}">Call us</a></div></div><div><h2>{e(c["deliver"][0])}</h2><p>{e(c["deliver"][1])}</p>{ticks(c["deliver"][2])}{self.postcode()}</div></section>
+<section class="tint block"><div class="wrap"><h2>Common questions</h2>{self.answers(told, "h3")}<div class="acts"><a class="btn yellow" href="enquire.html">Get a quote</a><a class="btn line" href="mini-excavators.html">See all mini excavators</a></div></div></section>''', image=c["share"], image_text="Mini diggers for sale in London", trail=((e(c["title"]), ""),))
+
     def rules(self, path, title, text, search, parts):
         """The privacy and terms pages. Their words are in legal.py."""
         office = e(self.d["registered_office"])
@@ -763,7 +779,7 @@ class Site:
 
     def pages(self):
         """Every page on the site, by address."""
-        out = {"index.html": self.home(), "machines.html": self.machines(), "enquire.html": self.enquire(), "contact.html": self.contact(), "viewing.html": self.contact(True), "callback.html": self.callback(), "delivery.html": self.delivery(), "used-excavators.html": self.used(), **{GROUP_PAGES[s]: self.group(s) for s in self.grouped()}, "about.html": self.our_story(),
+        out = {"index.html": self.home(), "machines.html": self.machines(), "enquire.html": self.enquire(), "contact.html": self.contact(), "viewing.html": self.contact(True), "callback.html": self.callback(), "delivery.html": self.delivery(), "used-excavators.html": self.used(), "mini-diggers-london.html": self.london(), **{GROUP_PAGES[s]: self.group(s) for s in self.grouped()}, "about.html": self.our_story(),
                "privacy.html": self.rules("privacy.html", "Privacy", "What we do with your details.", "How SEBMM Limited uses and looks after your details.", legal.PRIVACY),
                "terms.html": self.rules("terms.html", "Terms", "How buying from us works, and your rights.", "Terms for using this website and buying machines from SEBMM Limited.", legal.TERMS), "404.html": self.missing()}
         if self.compared():
@@ -773,5 +789,5 @@ class Site:
         return {**out, **{m["slug"] + ".html": self.item(m) for m in self.all}}
 
     def sitemap(self):
-        names = ["", "machines.html", *(GROUP_PAGES[s] for s in self.grouped()), *(["compare.html"] if self.compared() else []), *(m["slug"] + ".html" for m in self.all), "used-excavators.html", *(["questions.html"] if self.questions() else []), "enquire.html", "contact.html", "viewing.html", "callback.html", "delivery.html", "about.html", "privacy.html", "terms.html"]
+        names = ["", "machines.html", *(GROUP_PAGES[s] for s in self.grouped()), *(["compare.html"] if self.compared() else []), *(m["slug"] + ".html" for m in self.all), "used-excavators.html", "mini-diggers-london.html", *(["questions.html"] if self.questions() else []), "enquire.html", "contact.html", "viewing.html", "callback.html", "delivery.html", "about.html", "privacy.html", "terms.html"]
         return '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n' + "".join(f"  <url><loc>{address(n)}</loc></url>\n" for n in names) + "</urlset>\n"

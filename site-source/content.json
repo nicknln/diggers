@@ -2,7 +2,7 @@
  "details": {
   "phone": "07901 863 646",
   "email": "sales@sebmm.co.uk",
-  "address": "",
+  "address": "London, by appointment",
   "hours": "Monday to Friday, 9am to 5pm.",
   "company_no": "14769587",
   "vat_no": "43786163",
@@ -12,7 +12,7 @@
   "name": "Mini Diggers For Sale",
   "search": {
    "title": "New mini excavators, loaders and tractors | Mini Diggers For Sale",
-   "text": "New mini excavators, tracked loaders, tractors and rock buckets, in the UK and ready to go."
+   "text": "New mini excavators, tracked loaders, tractors and rock buckets for sale in London, with delivery across the UK."
   },
   "nav": [
    {
@@ -100,7 +100,7 @@
    {
     "kind": "hero",
     "title": "Mini Excavators and machinery, in the UK and ready to go",
-    "text": "New machines from Rippa, Huawai and Titan. We check them at the factory, and you can see one before you buy.",
+    "text": "New machines from Rippa, Huawai and Titan. We check them at the factory, and you can see one in London before you buy.",
     "button": {
      "label": "See all machines",
      "to": "machines"
@@ -183,7 +183,7 @@
    {
     "kind": "photo",
     "title": "Checked by us, kept in the UK",
-    "text": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa.",
+    "text": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe sell from London, and we’re the authorised UK supplier for Rippa.",
     "button": {
      "label": "Arrange a viewing",
      "to": "viewing"
@@ -199,7 +199,7 @@
     "rows": [
      {
       "title": "Collect it straight from us",
-      "text": "See it at our yard, then take it home with you. By appointment, Monday to Friday.",
+      "text": "See it in London, then take it home with you. By appointment, Monday to Friday.",
       "button": "How collecting works",
       "to": "delivery.html"
      },
@@ -260,6 +260,10 @@
        "to": "machines"
       },
       {
+       "label": "Mini diggers in London",
+       "to": "mini-diggers-london"
+      },
+      {
        "label": "Compare machines",
        "to": "compare"
       },
@@ -302,8 +306,8 @@
   },
   "contact_page": {
    "title": "Contact us",
-   "text": "Ask a question or arrange a viewing.",
-   "search": "Call, email or send a message to ask about a machine, get a price or arrange a viewing.",
+   "text": "Ask a question, get a price or arrange a viewing in London.",
+   "search": "Call, WhatsApp or email us about a mini digger or other machine. We’re in London, and we deliver across the UK.",
    "ways": "Get in touch",
    "form": "Send us a message",
    "topics": [
@@ -313,16 +317,45 @@
     "Warranty",
     "Delivery or collection",
     "Something else"
-   ]
+   ],
+   "more": [
+    "Before you get in touch",
+    "We can answer faster if you tell us:",
+    [
+     "The machine you’re interested in, or the job you need it for",
+     "Your narrowest gate or passage",
+     "Your postcode, if you’d like it delivered"
+    ],
+    "Want to see one first? [Arrange a viewing in London](viewing.html)."
+   ],
+   "viewing": {
+    "title": "Arrange a viewing",
+    "seo": "See a Mini Digger in London",
+    "text": "See a machine in London before you buy.",
+    "search": "Arrange to see a mini digger or other machine in London before you buy. Choose a machine and a day, and we’ll reply to agree a time.",
+    "form": "Book your visit",
+    "more": [
+     "What to expect",
+     "Viewings are in London, by appointment. We’ll send you the address when we agree a time.",
+     [
+      "Look over the machine and its attachments",
+      "Ask us about sizes, servicing and the warranty",
+      "Bring your gate width and the depth you need to dig",
+      "Collecting the same day? Tell us first, and bring a trailer that can carry it"
+     ],
+     "Can’t get to London? [See how delivery works](delivery.html)."
+    ]
+   }
   },
   "about_page": {
    "title": "About us",
-   "text": "New machines, checked by us at the factory.",
+   "text": "New machines, sold from London.",
    "heading": "Checked by us, kept in the UK",
-   "story": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa.",
-   "visit": "Come and see one",
-   "visit_text": "Tell us which machine you’d like to look at and we’ll arrange a time.",
-   "find": "When we’re open"
+   "story": "We’re SEBMM Limited, and we sell new mini diggers, skid steer loaders, tractors and attachments from London. Our customers can come and see a machine first, and we deliver across the UK.\n\nWe visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa. We also sell Huawai and Titan machines, and used excavators up to 40 tons.\n\nNot sure what you need? Tell us about the job, your access and how deep you need to dig, and we’ll suggest a machine. [See our mini diggers in London](mini-diggers-london.html).",
+   "visit": "See one in London",
+   "visit_text": "Viewings are by appointment. Tell us which machine you’d like to look at, and we’ll agree a time and send you the address.",
+   "find": "Where and when",
+   "search": "We sell new mini diggers, loaders and machinery from London. We check them at the factory, and you can see one before you buy."
   },
   "group_pages": {
    "diggers": {
@@ -375,7 +408,7 @@
      },
      {
       "title": "Can I see one before I buy?",
-      "text": "Yes. [Arrange a viewing](viewing.html) and tell us which machine you’d like to look at."
+      "text": "Yes. [Arrange a viewing in London](viewing.html) and tell us which machine you’d like to look at. [More about buying in London](mini-diggers-london.html)."
      }
     ]
    },
@@ -556,15 +589,15 @@
   },
   "delivery_page": {
    "title": "Collection and delivery",
-   "text": "Collect it straight from our yard, or have it delivered across the UK.",
-   "search": "How collection and UK-wide delivery work, what we need to give you a price, and how to order your machine.",
+   "text": "Collect it from us in London, or have it delivered across the UK.",
+   "search": "Collect your machine in London or have it delivered across the UK. How it works, what we need to give you a price, and how to order.",
    "deliver": [
     "We deliver across the UK",
     "England, Scotland, Wales and Northern Ireland. Send us your postcode and we’ll price delivery along with your machine, so you know the full cost before you decide."
    ],
    "collect": [
-    "Collect it straight from us",
-    "Pick your machine up from our yard. Look it over with us first, then load it up and take it home with you.",
+    "Collect it from us in London",
+    "Pick your machine up in London. Look it over with us first, then load it up and take it home with you.",
     "Arrange a collection"
    ],
    "need": [
@@ -693,6 +726,12 @@
      "to": "about.html",
      "text": "Who we are and how we check machines",
      "words": "about company sebmm"
+    },
+    {
+     "name": "Mini diggers in London",
+     "to": "mini-diggers-london.html",
+     "text": "Prices, gate widths, viewings and delivery",
+     "words": "london local near me where location address viewing narrow access"
     }
    ]
   },
@@ -773,6 +812,66 @@
      ]
     }
    ]
+  },
+  "london_page": {
+   "title": "Mini diggers for sale in London",
+   "text": "See one, collect it, or have it delivered.",
+   "search": [
+    "Mini Diggers for Sale in London",
+    "New mini diggers for sale in London, from {low}. Compare widths for narrow access, arrange a viewing, and collect or have it delivered."
+   ],
+   "share": "img/share-hero.jpg",
+   "prices": [
+    "Mini diggers and prices",
+    "These are the ones with a price on the website. Each comes with a 12-month warranty."
+   ],
+   "more": "We sell larger mini diggers too. [See all mini excavators](mini-excavators.html), or [ask us] for a price.",
+   "fit": [
+    "Will it fit through your side gate?",
+    "Many London gardens can only be reached by a side passage or through the house, so start with the narrowest gap. These all go under 1 m wide at their narrowest setting."
+   ],
+   "measure": [
+    "Before you buy, measure",
+    [
+     "The narrowest point, including gate posts, pipes and meter boxes",
+     "The height, if there’s an arch or doorway",
+     "Any steps or slopes on the way in",
+     "Room to turn at corners",
+     "Where the soil will go, and how a skip or lorry gets to it"
+    ]
+   ],
+   "see": [
+    "See one in London",
+    "Viewings are by appointment, Monday to Friday, 9am to 5pm. Tell us which machine you’d like to look at, and we’ll agree a time and send you the address."
+   ],
+   "deliver": [
+    "Delivery in London",
+    "Send us your postcode and we’ll price delivery along with your machine. It helps to know:",
+    [
+     "Where a lorry can stop and unload",
+     "Any parking, width or weight limits on your road",
+     "Any times your site or street won’t allow deliveries",
+     "Who will be there to meet the driver"
+    ]
+   ],
+   "questions": [
+    {
+     "title": "How much is a mini digger in London?",
+     "text": "Ours start at {low}. Prices are the same wherever you are, and we price delivery separately."
+    },
+    {
+     "title": "Which mini digger is best for a small garden?",
+     "text": "The [Rippa R06 Eco](rippa-r06-eco.html) is our narrowest, at 747 mm. The [Huawai HE-10B](huawai-he-10b.html) is 750 mm wide and costs less."
+    },
+    {
+     "title": "Do London’s emission rules affect mini diggers?",
+     "text": "They can on building sites. London’s main rules for site machines cover engines from 37 kW, and all our mini diggers are below that. Some councils go further. Westminster is bringing in zero-emission rules that include smaller machines, and ours run on diesel or petrol. Check with the council or main contractor before you buy. [Read about London’s rules](https://www.london.gov.uk/what-we-do/environment/pollution-and-air-quality/nrmm)."
+    },
+    {
+     "title": "Do you only sell in London?",
+     "text": "No, we deliver across the UK. [See how delivery works](delivery.html)."
+    }
+   ]
   }
  },
  "machines": [
@@ -786,7 +885,11 @@
    "gist": "Our lowest-priced digger, narrow enough for most garden gates.",
    "price": 2500,
    "description": "Our lowest-priced digger, for small garden jobs, shallow trenches and planting holes. At 750 mm wide, it fits through most doorways and garden gates.\n\nIt suits homeowners and anyone who wants a simple digger without spending more than they need to. It weighs 980 kg, digs down to 1.2 m and reaches 2.45 m, with a diesel engine, rubber tracks and a canopy. It comes with one bucket, so tell us if you need other sizes.\n\nNeed to dig deeper? The Rippa R10 Eco digs down to 1.83 m and comes with three buckets and a breaker. It’s 912 mm wide, so measure your gate first.",
-   "good_for": ["Small garden jobs", "Shallow trenches", "Narrow gates and doorways"],
+   "good_for": [
+    "Small garden jobs",
+    "Shallow trenches",
+    "Narrow gates and doorways"
+   ],
    "photos": [
     {
      "src": "img/d-he10b-1.webp",
@@ -1225,7 +1328,11 @@
    "gist": "Our biggest Huawai digger, digging to 2 m.",
    "price": 7500,
    "description": "Our biggest Huawai, for drainage trenches, footings and landscaping. It digs down to 2 m and reaches 3.3 m, with a swing boom and retractable tracks.\n\nIt suits builders and landscapers who need more depth than a 1 ton digger gives. The tracks pull in to 950 mm for tighter access, then widen to 1,100 mm for a steadier base. The boom swings to each side, which helps when you’re digging along a wall or fence.\n\nIt has a water-cooled, three-cylinder Kubota diesel engine, and comes with three buckets, a breaker and a tool kit.\n\nNeed to go deeper? The Rippa R18 Pro weighs about the same, but digs down to 2.63 m and reaches 3.98 m.",
-   "good_for": ["Drainage trenches", "Footings", "Landscaping"],
+   "good_for": [
+    "Drainage trenches",
+    "Footings",
+    "Landscaping"
+   ],
    "photos": [
     {
      "src": "img/d-he18b-1.webp",
@@ -2958,7 +3065,11 @@
    "name": "Titan 504 Tractor",
    "gist": "50hp and four-wheel drive, for fields and paddocks.",
    "description": "A 50hp, four-wheel drive tractor for fields, paddocks and smallholdings. It comes fully assembled, not in a crate, and we can arrange delivery.\n\nIt suits anyone who wants a straightforward tractor. It has a manual gearbox and a mechanical fuel pump, with no computers. The three-point linkage, PTO shaft and two hydraulic services let you run attachments such as a flail or topper.\n\nChoose agri tyres for grip in fields and soft ground, or turf tyres if you’ll mostly be on grass you want to look after. The price is for the tractor on its own.",
-   "good_for": ["Fields and paddocks", "Cutting grass", "Smallholdings"],
+   "good_for": [
+    "Fields and paddocks",
+    "Cutting grass",
+    "Smallholdings"
+   ],
    "photos": [
     {
      "src": "img/tractor.webp",
@@ -3063,7 +3174,11 @@
    "kind": "Excavator Bucket",
    "gist": "Tough Hardox steel, for 13 to 45 ton machines.",
    "description": "A heavy-duty excavator bucket for rock, rubble and stony ground, in three sizes for 13 to 45 ton machines. It’s made from Hardox, a hard steel that stands up well to wear.\n\nIt suits groundworks, demolition and quarry work, where an ordinary digging bucket would wear quickly. Each of the six teeth can be replaced, the side cutters are bolted on, and wear blocks protect the front edge. The pins come fitted.\n\nChoose by the weight of your machine, then check the pin size matches: 65 mm for 13 to 14 tons, 80 mm for 20 tons, or 90 mm for 30 to 45 tons. If your machine falls between sizes, tell us the make and model and we’ll help you check.",
-   "good_for": ["Rock and stony ground", "Demolition rubble", "Groundworks"],
+   "good_for": [
+    "Rock and stony ground",
+    "Demolition rubble",
+    "Groundworks"
+   ],
    "photos": [
     {
      "src": "img/bucket-front.webp",
@@ -3192,7 +3307,11 @@
    "gist": "Loads itself, then lifts and tips. Only 700 mm wide.",
    "price": 3000,
    "description": "A stand-on tracked barrow for moving soil, sand, gravel and rubble. It loads itself with a hydraulic scoop, then lifts and tips.\n\nIt suits landscapers, builders and anyone tired of filling a wheelbarrow by hand. At 700 mm wide, it’s narrower than any of our diggers or loaders, so it can get through gates they can’t. Rubber tracks help it over soft or uneven ground.\n\nThe skip lifts and tips at 970 mm high, so check that against the trailer or skip you want to fill. It has a 7hp petrol engine, and it’s a new 2025 model with a 12-month warranty.\n\nMoving bigger loads? Our skid steer loaders tip from 1.54 m and higher, but most are at least 1,100 mm wide.",
-   "good_for": ["Moving soil and rubble", "Narrow gates", "Garden and landscaping jobs"],
+   "good_for": [
+    "Moving soil and rubble",
+    "Narrow gates",
+    "Garden and landscaping jobs"
+   ],
    "photos": [
     {
      "src": "img/dumper.webp",
