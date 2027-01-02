@@ -66,6 +66,7 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
     "rippa-r10-kubota": ("r10", "Blue and grey Rippa R10 Kubota with a four-post roof, work lights, seat with headrest, bucket, thumb and front blade."),
     "rippa-r13-pro": ("r13", "Blue and grey Rippa R13 Pro with a front mesh guard, roof, work lights, steel tracks, bucket and thumb."),
     "rippa-r15-eco": ("r15", "Blue and black Rippa R15 Eco with a four-post roof, front mesh guard, seat with headrest, bucket, thumb and front blade."),
+    "rippa-r15-eco-glass-cab": ("r15cab", "Blue and dark grey Rippa R15 Eco with a closed glass cab, mesh guard over the lower front window, mirrors, bucket, thumb and front blade."),
     "rippa-r18-pro": ("r18", "Blue and grey Rippa R18 Pro with a four-post roof, front mesh guard, work lights, bucket, thumb and front blade."),
     "rippa-r22-pro": ("r22", "Blue and grey Rippa R22 Pro with a closed cab, bucket, thumb, front blade and rubber tracks."),
     "rippa-r32-pro": ("r32", "Blue and black Rippa R32 Pro with a closed cab, bucket, thumb, front blade and rubber tracks."),
@@ -90,7 +91,7 @@ SPINS = {  # each machine's own 3D model: file name, and what it shows
 DIG = [("boom", "Lower boom", "Raise boom", 2, ""), ("arm", "Reach out", "Pull in", 2, ""), ("bucket", "Open bucket", "Curl bucket", 1.6, ""), ("slew", "Turn body", "Turn back", 2, "")]
 LOAD = [("lift", "Lift arms", "Lower arms", 2.4, ""), ("tip", "Tip bucket", "Level bucket", 1.6, "")]
 MOVES = {  # what each 3D model can do: movement, button to start it, button to undo it, seconds, and which way to turn first
-    "he10b": [("boom", "Raise boom", "Lower boom", 2, ""), *DIG[1:]], "r06": DIG, "r10eco": DIG, "he18b": DIG, "r10": DIG, "r13": DIG, **{k: DIG for k in ("r15", "r18", "r22", "r32", "r57", "r65", "r82")}, "r480": LOAD, "r420": LOAD, **{k: LOAD for k in ("rs03", "rs04", "rs05", "rs06", "rs07", "rs10", "rs20")},
+    "he10b": [("boom", "Raise boom", "Lower boom", 2, ""), *DIG[1:]], "r06": DIG, "r10eco": DIG, "he18b": DIG, "r10": DIG, "r13": DIG, **{k: DIG for k in ("r15", "r15cab", "r18", "r22", "r32", "r57", "r65", "r82")}, "r480": LOAD, "r420": LOAD, **{k: LOAD for k in ("rs03", "rs04", "rs05", "rs06", "rs07", "rs10", "rs20")},
     "titan504": [("lift", "Lift linkage", "Lower linkage", 2, "148"), ("steer", "Steer", "Straighten up", 1.6, "-48")],
     "rockbucket": [],
     "titan25": [("lift", "Lift forks", "Lower forks", 3, ""), ("tilt", "Tilt back", "Tilt level", 1.3, "")],
@@ -224,14 +225,14 @@ class Site:
         groups = "".join(f'<section class="g-{s}"><h3><a href="{SECTIONS[s]}"{AT if SECTIONS[s] == path else ""}>{self.name[s]}</a></h3>{self.links(s)}</section>' for s in self.open)
         every = lambda s: f'<p class="all-of"><a href="{SECTIONS[s]}"{AT if SECTIONS[s] == path else ""}>All {self.name[s].lower()}</a></p>' if s in GROUP_PAGES else ""
         folds = "".join(f'<details name="types"{" open" if s == section else ""}><summary>{self.name[s]} <span>{len(self.by[s])}</span>{CHEVRON}</summary>{every(s)}{self.links(s)}</details>' for s in self.open)
-        return f'''<div class="strip"><div class="wrap"><ul><li>{e(self.c["badge"])}</li><li>{e(self.c["uk"])}</li><li>{hours}</li><li><a href="mailto:{self.email}">{self.email}</a></li><li><a href="{self.tel}">{self.phone}</a></li></ul></div></div>
+        return f'''<div class="strip"><div class="wrap"><ul><li><a href="about.html">{e(self.c["badge"])}</a></li><li><a href="delivery.html">{e(self.c["uk"])}</a></li><li><a href="contact.html">{hours}</a></li><li><a href="mailto:{self.email}">{self.email}</a></li><li><a href="{self.tel}">{self.phone}</a></li></ul></div></div>
 <header class="bar"><div class="wrap">
   <a class="brand" href="index.html" aria-label="{brand}">{LOGO}</a>
   <nav class="top" aria-label="Main"><ul><li class="has-panel"><button type="button" class="panel-button" aria-expanded="false" aria-controls="panel"{here}>Machines{CHEVRON}</button>
 <div class="panel" id="panel" hidden><div class="wrap groups">{groups}<p><a class="more-link" href="machines.html">See all machines{ARROW}</a><a class="more-link" href="compare.html"{AT if path == "compare.html" else ""}>Compare machines{ARROW}</a><a class="more-link" href="used-excavators.html"{AT if path == "used-excavators.html" else ""}>Used excavators{ARROW}</a></p></div></div></li>
 <li class="has-panel"><button type="button" class="panel-button" aria-expanded="false" aria-controls="buying"{bought}>{e(buy["title"])}{CHEVRON}</button>
 <div class="panel" id="buying" hidden><div class="wrap buying"><ul>{buying}</ul><div class="talk"><h3>Talk to us</h3><a href="{self.tel}">{icon("phone")}{self.phone}</a><a href="{self.wa}">{icon("whatsapp")}WhatsApp us</a><p>{hours}</p></div></div></div></li>{pages}</ul></nav>
-  <div class="dial"><button type="button" class="btn line ring-us" aria-expanded="false" aria-controls="pair" aria-label="Call or WhatsApp us">{icon("phone")}</button><div class="pair" id="pair"><a href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}<i>Call<b> {self.phone}</b></i></a><a href="{self.wa}" aria-label="WhatsApp us">{icon("whatsapp")}<i>WhatsApp</i></a></div></div>
+  <div class="ring-us"><a href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}<i>Call {self.phone}</i></a><a href="{self.wa}" aria-label="WhatsApp us">{icon("whatsapp")}<i>WhatsApp</i></a></div>
   <button type="button" class="btn line find-open" aria-haspopup="dialog" aria-label="Search">{GLASS}</button>
   {self.go(self.c["button"], "btn quote")}
   <button class="btn" id="menu-button" type="button" aria-expanded="false" aria-controls="menu">Menu</button></div>

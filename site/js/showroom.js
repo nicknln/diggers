@@ -51,17 +51,6 @@ fit(); addEventListener('resize', fit); document.fonts.ready.then(fit);
 // Phones: the footer's lists fold up
 document.querySelectorAll('.foot .fold').forEach((b) => b.addEventListener('click', () => b.setAttribute('aria-expanded', b.getAttribute('aria-expanded') !== 'true')));
 }
-
-{ // The phone button splits into phone and WhatsApp: point at it, tap it, or press Enter
-const ring = document.querySelector('.dial'), b = ring.querySelector('button'), first = ring.querySelector('.pair a'); let t = 0;
-  const set = (on) => { clearTimeout(t); ring.classList.toggle('open', on); b.setAttribute('aria-expanded', on); };
-  ring.addEventListener('pointerenter', (e) => { if (e.pointerType === 'mouse') set(true); });
-  ring.addEventListener('pointerleave', (e) => { if (e.pointerType === 'mouse') t = setTimeout(() => { if (!ring.querySelector(':focus-visible')) set(false); }, 250); });
-  b.addEventListener('click', () => { set(true); first.focus({ focusVisible: false }); });
-  ring.addEventListener('focusout', (e) => { if (!ring.contains(e.relatedTarget) && !ring.matches(':hover')) set(false); });
-  document.addEventListener('keydown', (e) => { if (e.key === 'Escape' && ring.classList.contains('open')) { const inside = ring.contains(document.activeElement); set(false); if (inside) b.focus(); } });
-  document.addEventListener('click', (e) => { if (!ring.contains(e.target)) set(false); });
-}
 { // The first line of the home page heading names the machine on show
 const box = document.querySelector('.turning');
   if (box) { const stage = document.querySelector('.hero .stage'); let now = box.textContent;

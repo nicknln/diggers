@@ -1,8 +1,9 @@
-// Twelve excavators: five modelled from the yard photos, and seven from Rippa's pictures and measurements. Parts they share are here once; each machine is a short list of differences at the end.
+// Thirteen excavators: five modelled from the yard photos, and eight from Rippa's pictures and measurements. Parts they share are here once; each machine is a short list of differences at the end.
 import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { digging } from './dig.js';
+import { glassCab } from './glass-cab.js';
 import { details, danger, tag, words, grille, fuel, plate, badged, engrave } from './labels.js';
 
 function excavator(canvas, o) {
@@ -14,7 +15,7 @@ const B = mat(o.paint, 0.42, paint), IRON = o.frame === 'black' ? BLACK : GREY, 
   RED = mat('#d3222a', 0.4, { clean: true }), PIN = o.body === 'huawai10' ? BLACK : S, TEETH = o.teeth ? mat(o.teeth, 0.5) : BK, STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true }), ARROW = o.arrow === 'yellow' ? mat('#e6e000', 0.4, { clean: true }) : RED, DARK = mat('#0b0d0f', 0.9, { clean: true }), LID = mat('#1d2126', 0.55, { clean: true, clearcoat: 0.25, clearcoatRoughness: 0.5 });
 const PAD = mat('#1d1f22', 0.85), SCUFFED = mat('#35363a', 0.9, { clean: true });
 if (o.fine) { SEAT.color.set('#1a1d21'); SEAT.roughness = 0.4; SEAT.map = null; }
-const OURS = o.body === 'rippa' || o.body === 'cab'; // the Rippas
+const OURS = o.body === 'rippa' || o.body === 'cab' || o.body === 'glass'; // the Rippas
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); root.add(mover);
 const BW = 2 * (o.tz ?? 0.52) + (o.tw ?? 0.3), FX = o.foot?.[0] ?? 1.1, FY = o.foot?.[1] ?? 0.8;
@@ -146,6 +147,7 @@ if (o.body === 'cab') { // a closed cab, with the engine behind it and a cover d
   tube([V(x1 - 0.01, y0 + 0.2, z0 - 0.01), V(x1 + 0.03, y0 + 0.24, z0 - 0.03), V(x1 + 0.03, waist + 0.1, z0 - 0.03), V(x1 - 0.03, waist + 0.16, z0 - 0.01)], 0.011, K, upper);
   for (const [z, s] of [[z0, -1], [z1, 1]]) { const y = y1 - tall * 0.3, x = f(y); tube([V(x - 0.01, y + 0.08, z), V(x + 0.09, y + 0.07, z + s * 0.06), V(x + 0.1, y, z + s * 0.08)], 0.009, K, upper); box(0.025, 0.17, 0.1, K, upper, x + 0.1, y - 0.03, z + s * 0.09, 0.012); box(0.006, 0.145, 0.08, SILVER, upper, x + 0.086, y - 0.03, z + s * 0.09, 0.002); }
 }
+if (o.body === 'glass') glassCab({ upper, B, K, T, S, LAMP, AMBER, SEAT, SILVER, DARK, RED, V, mat, add, ext, plan, box, cyl, tube, poly, onSide, print, boot });
 if (o.body === 'huawai10') {
   // Open frame: black base, yellow side plates at the back, engine and tank behind the seat
   box(1.72, 0.08, 0.86, BLACK, upper, -0.16, 0.68); box(0.62, 0.02, 0.8, T, upper, 0.12, 0.735, 0, 0.005);
@@ -341,6 +343,7 @@ export const createHE10B = (c, scene) => excavator(c, { scene, fine: true, paint
 // The bigger Rippas, from Rippa's pictures and measurements
 const MESH = { mesh: [0.56, 1.85, 0.52, 2.93], lights: true, beacon: [-0.9, 2.72, 0.6] };
 export const createR15 = (c, scene) => excavator(c, { ...RIPPA, scene, name: 'R15 ECO', frame: 'black', headrest: true, tz: 0.61, reach: 2.05, dipper: 1.15, roof: { ...FOUR, ...MESH } });
+export const createR15Cab = (c, scene) => excavator(c, { ...RIPPA, scene, name: 'R15 ECO', body: 'glass', wide: 0.602, headrest: true, tz: 0.61, reach: 2.05, dipper: 1.15, seat: [-0.38, 1.47], seatSize: 0.94, pods: 'tall', podZ: 0.37 });
 const KNEE = { ...RIPPA, boom: 'knee', headrest: true, lift: 54, dip: -136, curl: 102, ramTo: [0.55, 0.59], crowd: [0.77, 0.56] };
 export const createR18 = (c, scene) => excavator(c, { ...KNEE, scene, name: 'R18 PRO', vents: true, pods: 'tall', podZ: 0.44, tz: 0.64, tw: 0.31, reach: 2.25, dipper: 1.38, roof: { ...FOUR, hump: 0.07, w: 0.6, ...MESH } });
 const CAB = { ...KNEE, body: 'cab', bucketW: 0.54, seat: [-0.14, 1.12], seatSize: 0.78, podZ: 0.3 };

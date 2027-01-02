@@ -22,6 +22,7 @@ const MACHINES = {
   r10: digger('excavator', 'createR10Kubota', { up: '3.02 m', digs: '1.83 m', reach: '3.23 m', tips: '2.25 m high', weight: '1,142 kg', engine: 'Kubota Z482, 8.2 kW' }, true),
   r13: digger('excavator', 'createR13', { up: '3.07 m', digs: '1.97 m', reach: '3.5 m', tips: '1.96 m high', weight: '1,355 kg', engine: 'Kubota D722, 10.2 kW' }, true),
   r15: digger('excavator', 'createR15', { up: '3.05 m', digs: '1.81 m', reach: '3.27 m', tips: '2.28 m high', weight: '1,445 kg', engine: 'Kubota D722, 10.2 kW' }, true),
+  r15cab: digger('excavator', 'createR15Cab', { up: '3.05 m', digs: '1.81 m', reach: '3.27 m', tips: '2.28 m high', weight: 'about 1,500 kg', engine: 'Kubota D722, 10.2 kW' }, true),
   r18: digger('excavator', 'createR18', { up: '3.34 m', digs: '2.63 m', reach: '3.98 m', tips: '2.05 m high', weight: '1,848 kg', engine: 'Kubota D902, 11.8 kW' }, true),
   r22: digger('excavator', 'createR22', { up: '3.76 m', digs: '2.29 m', reach: '4.14 m', tips: '2.5 m high', weight: '2,439 kg', engine: 'Kubota D1105, 17.1 kW' }, true),
   r32: digger('excavator', 'createR32', { up: '4.56 m', digs: '2.83 m', reach: '4.83 m', tips: '3.18 m high', weight: '3,219 kg', engine: 'Kubota V1505, 17.1 kW' }, true),
