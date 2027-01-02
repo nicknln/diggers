@@ -4,6 +4,7 @@ import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { digging } from './dig.js';
 import { glassCab } from './glass-cab.js';
+import { bigBody } from './big-body.js';
 import { details, danger, tag, words, grille, fuel, plate, badged, engrave } from './labels.js';
 
 function excavator(canvas, o) {
@@ -15,7 +16,7 @@ const B = mat(o.paint, 0.42, paint), IRON = o.frame === 'black' ? BLACK : GREY, 
   RED = mat('#d3222a', 0.4, { clean: true }), PIN = o.body === 'huawai10' ? BLACK : S, TEETH = o.teeth ? mat(o.teeth, 0.5) : BK, STICK = mat('#f6c200', 0.45, { clean: true }), PAPER = mat('#eef0f1', 0.5, { clean: true }), ARROW = o.arrow === 'yellow' ? mat('#e6e000', 0.4, { clean: true }) : RED, DARK = mat('#0b0d0f', 0.9, { clean: true }), LID = mat('#1d2126', 0.55, { clean: true, clearcoat: 0.25, clearcoatRoughness: 0.5 });
 const PAD = mat('#1d1f22', 0.85), SCUFFED = mat('#35363a', 0.9, { clean: true });
 if (o.fine) { SEAT.color.set('#1a1d21'); SEAT.roughness = 0.4; SEAT.map = null; }
-const OURS = o.body === 'rippa' || o.body === 'cab' || o.body === 'glass'; // the Rippas
+const OURS = o.body === 'rippa' || o.body === 'big' || o.body === 'glass'; // the Rippas
 const root = new THREE.Group(); scene.add(root);
 const mover = new THREE.Group(); root.add(mover);
 const BW = 2 * (o.tz ?? 0.52) + (o.tw ?? 0.3), FX = o.foot?.[0] ?? 1.1, FY = o.foot?.[1] ?? 0.8;
@@ -33,6 +34,13 @@ const nut = (x, y, z, r, p, axis = 'z') => { const q = cyl(r, 0.035, S, p, x, y,
 // ---- Tracks and frame
 const L = 0.72, R = 0.25, TW = o.tw ?? 0.3, TZ = o.tz ?? 0.52, N = 34, per = 4 * L + 2 * Math.PI * R;
 const onTrack = (d, r) => { if (d < 2 * L) return [-L + d, r, 0]; if ((d -= 2 * L) < Math.PI * R) { const a = d / R; return [L + r * Math.sin(a), r * Math.cos(a), -a]; } if ((d -= Math.PI * R) < 2 * L) return [L - d, -r, Math.PI]; const a = (d - 2 * L) / R; return [-L - r * Math.sin(a), -r * Math.cos(a), Math.PI - a]; };
+// An open track frame: a beam with the drive motor behind, the idler wheel in front and rollers along the bottom
+const frameOf = (t, s) => { const z = s * (TW / 2 - 0.02), w = TW - 0.06;
+  ext(poly([[-0.52, -0.045], [-0.46, -0.075], [0.5, -0.075], [0.56, -0.05], [0.56, 0.075], [0.5, 0.1], [-0.46, 0.1], [-0.52, 0.07]]), TW - 0.03, IRON, t, 0, 0.012); ext(poly([[-0.4, 0.09], [0.4, 0.09], [0.3, 0.155], [-0.3, 0.155]]), w * 0.55, IRON, t, 0, 0.008); box(0.96, 0.012, 0.006, DARK, t, 0.02, 0.083, z + s * 0.006, 0).castShadow = false;
+  cyl(0.155, w * 0.5, IRON, t, -L, 0); for (let i = 0; i < 14; i++) { const a = i * Math.PI / 7, q = box(0.05, 0.04, w * 0.3, G, t, -L + 0.172 * Math.cos(a), 0.172 * Math.sin(a), 0, 0.01); q.rotation.z = a; } cyl(0.118, TW - 0.01, IRON, t, -L, 0); cyl(0.1, TW + 0.03, IRON, t, -L, 0); cyl(0.045, TW + 0.042, K, t, -L, 0); for (let i = 0; i < 8; i++) cyl(0.011, 0.014, S, t, -L + 0.077 * Math.cos(i * 0.785), 0.077 * Math.sin(i * 0.785), s * (TW / 2 + 0.018), 6);
+  cyl(0.185, w * 0.42, IRON, t, L, 0); cyl(0.155, w * 0.72, IRON, t, L, 0); cyl(0.06, TW - 0.02, IRON, t, L, 0); cyl(0.032, TW, S, t, L, 0, 0, 24); for (const k of [-1, 1]) ext(poly([[0.5, -0.05], [0.7, -0.045], [0.76, 0.0], [0.7, 0.045], [0.5, 0.05]]), 0.03, IRON, t, k * (w / 2 - 0.01), 0.006);
+  for (const x of [-0.39, -0.15, 0.09, 0.33]) { cyl(0.05, w - 0.02, G, t, x, -0.15); for (const k of [-1, 1]) { cyl(0.062, 0.02, IRON, t, x, -0.148, k * (w / 2 - 0.025)); box(0.075, 0.065, 0.02, IRON, t, x, -0.105, k * (w / 2 + 0.003), 0.006); cyl(0.018, 0.016, S, t, x, -0.148, k * (w / 2 + 0.008), 6); } }
+  cyl(0.032, w, G, t, 0.02, 0.172); box(0.1, 0.07, 0.008, K, t, -0.02, 0.02, z + s * 0.007, 0.006); cyl(0.014, 0.012, S, t, -0.02, 0.02, z + s * 0.012, 6); };
 for (const s of [-1, 1]) {
   const t = new THREE.Group(); t.position.set(0, R + 0.045, s * TZ); mover.add(t);
   const band = new THREE.Shape(), hole = new THREE.Path(), r2 = R - 0.045;
@@ -40,13 +48,13 @@ for (const s of [-1, 1]) {
   ext(band, TW, T, t, 0, 0.008);
   for (let i = 0; i < N; i++) for (const k of [-1, 1]) { const [x, y, q] = onTrack(((i + (k > 0 ? 0.5 : 0)) % N) * per / N, R + 0.01), b = o.steel ? null : box(0.066, 0.07, TW / 2 + 0.03, T, t, x, y, k * TW / 4, 0.012); if (b) b.rotation.z = q; }
   if (o.steel) for (let i = 0; i < 34; i++) { const [x, y, q] = onTrack(i * per / 34, R + 0.02), b = box(0.108, 0.034, TW + 0.02, STEELPAD, t, x, y, 0, 0.007); b.rotation.z = q; if (o.fine) { const a = onTrack(i * per / 34, R + 0.05), n = box(0.082, 0.034, TW * 0.9, PAD, t, a[0], a[1], 0, 0.011); n.rotation.z = q; const g = onTrack(i * per / 34, R + 0.068), f = box(0.05, 0.005, TW * 0.72, SCUFFED, t, g[0], g[1], 0, 0.002); f.rotation.z = q; for (const k of [-1, 1]) { const c = onTrack(i * per / 34 + 0.05, R - 0.018), e = box(0.085, 0.045, 0.03, STEELPAD, t, c[0], c[1], k * (TW / 2 - 0.012), 0.01); e.rotation.z = onTrack(i * per / 34 + 0.05, R)[2]; cyl(0.014, 0.024, S, t, c[0], c[1], k * (TW / 2 + 0.01), 6); } } else for (const k of [-1, 1]) { const n = box(0.05, 0.02, 0.05, WORN, t, ...onTrack(i * per / 34, R + 0.042).slice(0, 2), k * TW * 0.3, 0.004); n.rotation.z = q; cyl(0.013, 0.02, S, t, ...onTrack(i * per / 34 + 0.05, R - 0.03).slice(0, 2), k * (TW / 2 + 0.004), 6); } }
-  if (o.fine) { ext(poly([[-0.5, -0.175], [0.66, -0.175], [0.8, -0.1], [0.86, 0.0], [0.78, 0.13], [0.7, 0.16], [-0.5, 0.16]]), TW - 0.012, TF, t, 0, 0.006); box(0.012, 0.3, 0.004, DARK, t, 0.16, -0.01, s * (TW / 2 - 0.005), 0.001); } else ext(poly([[-0.56, -0.15], [0.6, -0.15], [0.55, 0.13], [-0.56, 0.13]]), TW - 0.05, TF, t);
-  if (o.fine) { cyl(0.19, TW - 0.03, K, t, L, 0); cyl(0.185, TW - 0.02, IRON, t, -L, 0); cyl(0.15, 0.03, IRON, t, -L, 0, s * (TW / 2 + 0.002)); for (let i = 0; i < 9; i++) cyl(0.012, 0.012, DARK, t, -L + 0.115 * Math.cos(i * 0.698), 0.115 * Math.sin(i * 0.698), s * (TW / 2 + 0.014), 12); cyl(0.045, 0.012, K, t, -L, 0, s * (TW / 2 + 0.014)); } else for (const x of [-L, L]) { cyl(0.19, TW - 0.05, IRON, t, x, 0); cyl(0.12, 0.03, K, t, x, 0, s * (TW / 2 - 0.02)); cyl(0.05, 0.05, SILVER, t, x, 0, s * (TW / 2 - 0.015)); for (let i = 0; i < 6; i++) cyl(0.013, 0.02, S, t, x + 0.09 * Math.cos(i * 1.0472), 0.09 * Math.sin(i * 1.0472), s * (TW / 2 - 0.002), 6); }
-  for (const x of [-0.4, 0, 0.4]) cyl(0.065, TW - 0.03, G, t, x, -0.15);
+  if (o.open) frameOf(t, s); else if (o.fine) { ext(poly([[-0.5, -0.175], [0.66, -0.175], [0.8, -0.1], [0.86, 0.0], [0.78, 0.13], [0.7, 0.16], [-0.5, 0.16]]), TW - 0.012, TF, t, 0, 0.006); box(0.012, 0.3, 0.004, DARK, t, 0.16, -0.01, s * (TW / 2 - 0.005), 0.001); } else ext(poly([[-0.56, -0.15], [0.6, -0.15], [0.55, 0.13], [-0.56, 0.13]]), TW - 0.05, TF, t);
+  if (o.open) {} else if (o.fine) { cyl(0.19, TW - 0.03, K, t, L, 0); cyl(0.185, TW - 0.02, IRON, t, -L, 0); cyl(0.15, 0.03, IRON, t, -L, 0, s * (TW / 2 + 0.002)); for (let i = 0; i < 9; i++) cyl(0.012, 0.012, DARK, t, -L + 0.115 * Math.cos(i * 0.698), 0.115 * Math.sin(i * 0.698), s * (TW / 2 + 0.014), 12); cyl(0.045, 0.012, K, t, -L, 0, s * (TW / 2 + 0.014)); } else for (const x of [-L, L]) { cyl(0.19, TW - 0.05, IRON, t, x, 0); cyl(0.12, 0.03, K, t, x, 0, s * (TW / 2 - 0.02)); cyl(0.05, 0.05, SILVER, t, x, 0, s * (TW / 2 - 0.015)); for (let i = 0; i < 6; i++) cyl(0.013, 0.02, S, t, x + 0.09 * Math.cos(i * 1.0472), 0.09 * Math.sin(i * 1.0472), s * (TW / 2 - 0.002), 6); }
+  if (!o.open) for (const x of [-0.4, 0, 0.4]) cyl(0.065, TW - 0.03, G, t, x, -0.15);
   // red arrow on the track cover, pointing to the front
-  const arrow = o.arrow === 'none' ? new THREE.Group() : ext(poly([[-0.17, -0.03], [-0.13, 0.0], [-0.17, 0.03], [0.03, 0.03], [0.02, 0.075], [0.17, 0.0], [0.02, -0.075], [0.03, -0.03]]), 0.008, ARROW, t, s * (TW / 2 - 0.023), 0.001); arrow.position.x = o.arrow === 'yellow' ? -0.5 : o.fine ? 0.5 : 0.22; if (o.arrow === 'yellow') arrow.scale.set(1.3, 1.25, 1); if (o.fine) arrow.position.z = s * (TW / 2 - 0.004);
-  for (const x of o.fine ? [-0.4, 0.04, 0.26] : [-0.42, 0.5]) cyl(0.014, 0.014, S, t, x, 0.07, s * (TW / 2 - (o.fine ? 0.002 : 0.02)), 6);
-  if (!OURS) { for (const x of [-0.36, 0.1, 0.5]) { cyl(0.05, 0.012, IRON, t, x, -0.1, s * (TW / 2 - 0.002), 20); cyl(0.024, 0.016, S, t, x, -0.1, s * (TW / 2 + 0.002), 6); } } else if (o.fine) box(0.045, 0.045, 0.004, PAPER, t, -0.18, 0.02, s * (TW / 2 - 0.004), 0.001).rotation.z = 0.785; else box(0.1, 0.05, 0.006, PAPER, t, -0.24, 0.02, s * (TW / 2 - 0.02), 0.001);
+  const arrow = o.arrow === 'none' ? new THREE.Group() : ext(poly([[-0.17, -0.03], [-0.13, 0.0], [-0.17, 0.03], [0.03, 0.03], [0.02, 0.075], [0.17, 0.0], [0.02, -0.075], [0.03, -0.03]]), 0.008, ARROW, t, s * (TW / 2 - 0.023), 0.001); arrow.position.x = o.arrow === 'yellow' ? -0.5 : o.fine ? 0.5 : 0.22; if (o.arrow === 'yellow') arrow.scale.set(1.3, 1.25, 1); if (o.open) { arrow.position.set(0.3, 0.02, s * (TW / 2 - 0.0085)); arrow.scale.setScalar(0.9); } else if (o.fine) arrow.position.z = s * (TW / 2 - 0.004);
+  for (const x of o.open ? [-0.3, -0.22, 0.47, 0.53] : o.fine ? [-0.4, 0.04, 0.26] : [-0.42, 0.5]) cyl(0.014, 0.014, S, t, x, o.open ? 0.02 : 0.07, s * (TW / 2 - (o.open ? 0.01 : o.fine ? 0.002 : 0.02)), 6);
+  if (!OURS) { for (const x of [-0.36, 0.1, 0.5]) { cyl(0.05, 0.012, IRON, t, x, -0.1, s * (TW / 2 - 0.002), 20); cyl(0.024, 0.016, S, t, x, -0.1, s * (TW / 2 + 0.002), 6); } } else if (o.open) {} else if (o.fine) box(0.045, 0.045, 0.004, PAPER, t, -0.18, 0.02, s * (TW / 2 - 0.004), 0.001).rotation.z = 0.785; else box(0.1, 0.05, 0.006, PAPER, t, -0.24, 0.02, s * (TW / 2 - 0.02), 0.001);
 }
 box(0.86, 0.16, 2 * TZ - 0.1, IRON, mover, 0, 0.42); cyl(0.36, 0.1, G, mover, 0, 0.545).rotation.x = 0; cyl(0.4, 0.035, IRON, mover, 0, 0.6).rotation.x = 0;
 for (let i = 0; i < 18; i++) cyl(0.013, 0.025, S, mover, 0.33 * Math.cos(i * Math.PI / 9), 0.62, 0.33 * Math.sin(i * Math.PI / 9), 6).rotation.x = 0;
@@ -62,7 +70,7 @@ for (const z of [-0.24, 0.24]) ext(poly([[1.1, 0.1], [1.2, 0.08], [1.2, 0.42], [
 // ---- Upper body
 const boot = (p, x, y, z, r, h, n = 5) => { for (let i = 0; i < n; i++) add(new THREE.CylinderGeometry(r * (1 - 0.62 * (i + 0.9) / n), r * (1 - 0.62 * i / n), h / n * 0.96, 24), T, p, x, y + h * (i + 0.5) / n, z); };
 const upper = new THREE.Group(); mover.add(upper);
-if (o.body === 'huawai10') engrave(upper, 0.44, -0.62, 0.9, 0.475); else if (o.body === 'huawai18') engrave(upper, 0.72, -0.1, 0.83, 0.58, { steel: true }); else engrave(upper, 0.7, -0.33, 0.86, o.wide ?? 0.6, { steel: !o.cab?.skirt });
+if (o.body === 'huawai10') engrave(upper, 0.44, -0.62, 0.9, 0.475); else if (o.body === 'huawai18') engrave(upper, 0.72, -0.1, 0.83, 0.58, { steel: true }); else engrave(upper, 0.7, -0.33, 0.86, o.wide ?? 0.6, { steel: o.kind !== 'r65' });
 const tail = (x0, x1, w, r) => poly([[x1, -w], [x1, w], [x0 + r, w], [x0, w, x0 - 0.02, w * 0.45], [x0 - 0.05, 0, x0 - 0.02, -w * 0.45], [x0, -w, x0 + r, -w]]); // seen from above, with a rounded back
 const label = (x, y, z, s, w = 0.09, h = 0.09, m = STICK) => { box(w, h, 0.005, m, upper, x, y, s * z, 0.001); if (m === STICK) { box(w * 0.55, h * 0.12, 0.006, T, upper, x, y - h * 0.25, s * z, 0.0005); box(w * 0.38, h * 0.38, 0.0065, T, upper, x, y + h * 0.12, s * z, 0.0005).rotation.z = 0.785; } };
 const deckMat = (x0, x1, w) => { box(x1 - x0, 0.03, w, T, upper, (x0 + x1) / 2, 1.012, 0, 0.01); for (const s of [-1, 1]) for (let i = 0; i < 7; i++) for (const a of [0.7, -0.7]) { const q = box(0.2, 0.004, 0.006, SEAT, upper, x0 + 0.09 + i * (x1 - x0 - 0.18) / 6, 1.029, s * w * 0.36, 0.001); q.rotation.y = a; } };
@@ -101,53 +109,8 @@ if (o.body === 'rippa' || o.body === 'huawai18') {
     for (const z of [-0.42, 0.42]) box(0.02, 0.05, 0.13, RED, upper, -1.075, 0.86, z, 0.004);
   }
 }
-if (o.body === 'cab') { // a closed cab, with the engine behind it and a cover down the right-hand side
-  const c = o.cab, W2 = o.wide ?? 0.66, big = c.big, [x0, x1] = c.x, [z0, z1] = c.z, y0 = 1.0, y1 = c.y, H = c.hood, FRAME = mat('#25292e', 0.38, { clearcoat: 0.6, clearcoatRoughness: 0.15 }), SHELL = c.grey ? GREY : FRAME, FLAT = mat('#1d2125', 0.8), COVER = mat('#16191c', 0.3, { clearcoat: 0.7, clearcoatRoughness: 0.15 });
-  const PANE = mat('#9fb4bd', 0.04, { clean: true, transparent: true, opacity: 0.2, depthWrite: false, metalness: 0.1, clearcoat: 1, clearcoatRoughness: 0.02, side: THREE.DoubleSide });
-  const pane = (q) => { q.castShadow = false; q.renderOrder = 3; return q; };
-  plan(tail(-1.1, 0.72, W2, 0.34), 0.31, c.skirt ? B : c.grey ? GREY : BLACK, upper, 0.69, 0.035); box(1.3, 0.06, 0.8, K, upper, -0.1, 0.665);
-  plan(tail(-1.07, x0 - 0.02, W2 - 0.03, 0.32), H - 1.0, B, upper, 1.0, c.soft ?? 0.08); // engine cover
-  plan(poly([[x0 - 0.05, z1 + 0.02], [0.62, z1 + 0.02], [0.66, W2 - 0.1], [0.56, W2 - 0.03], [x0 - 0.05, W2 - 0.03]].map(([x, z]) => [x, -z])), 0.1, c.grey ? GREY : FLAT, upper, 0.98, 0.02);
-  { // the cover beside the cab slopes down to the front
-    const end = c.side ?? 0.3, deep = W2 - 0.03 - z1 - 0.02, mid = (W2 - 0.03 + z1 + 0.02) / 2;
-    round(poly([[x0 - 0.12, 1.0], [end, 1.0], [end + 0.03, 1.08], [end - 0.06, 1.16, x0 + 0.28, H - 0.06], [x0 + 0.12, H, x0 - 0.12, H]]), deep, c.box && !c.blue ? (c.grey ? GREY : BLACK) : B, upper, mid, c.blue ? 0.09 : 0.045);
-    if (!c.box) round(poly([[x0 - 0.1, H - 0.1], [x0 + 0.16, H - 0.13], [end - 0.1, 1.13], [end - 0.02, 1.13], [end - 0.06, 1.185, x0 + 0.28, H - 0.03], [x0 + 0.12, H + 0.025, x0 - 0.1, H + 0.02]]), deep + 0.02, COVER, upper, mid, 0.03); }
-  for (const s of [-1, 1]) for (let i = 0; i < 2; i++) { const y = 1.0 + (H - 1.0) * (0.34 + i * 0.34), z = W2 - 0.03; box(0.24, 0.085, 0.012, DARK, upper, -0.74, y, s * (z + 0.001), 0.003); for (let k = 0; k < 4; k++) box(0.23, 0.007, 0.016, B, upper, -0.74, y - 0.03 + k * 0.02, s * (z + 0.002), 0.001); }
-  onSide(print(0.085, 0.1, danger, upper), -0.5, 1.0 + (H - 1) * 0.4, W2 - 0.026, 1); onSide(print(0.1, 0.1, fuel, upper), -0.38, 1.0 + (H - 1) * 0.4, W2 - 0.026, 1);
-  for (const s of [-1, 1]) for (const [x, y] of [[0.62, 0.78], [0.62, 0.92], [-0.1, 0.76], [-0.84, 0.76]]) cyl(0.014, 0.014, S, upper, x, y, s * (W2 + 0.001), 6);
-  { const q = print(0.52, 0.12, words('RIPPA', '#eef2f6', 0.84), upper); q.position.set(-1.1585, 0.86, 0); q.rotation.y = -Math.PI / 2; }
-  for (let i = 0; i < 5; i++) box(0.02, 0.014, 0.5, DARK, upper, -1.115, 1.07 + i * 0.035, 0, 0.003);
-  // panel joins, hinges, latches, lamps, tie-downs and labels
-  for (const s of [-1, 1]) { const z = s * (W2 - 0.0295), h = H - 1.1; box(0.006, h, 0.004, DARK, upper, -0.585, 1.02 + h / 2, z, 0).castShadow = false; for (const y of [1.06, H - 0.12]) cyl(0.014, 0.06, S, upper, -0.572, y, z, 14).rotation.x = 0; box(0.075, 0.03, 0.014, K, upper, -0.9, 1.05, s * (W2 - 0.08), 0.005).rotation.y = s * 0.35;
-    const a = s * 0.42, x = -1.082; box(0.022, 0.085, 0.15, K, upper, x, 0.87, a, 0.006).rotation.y = s * 0.3; box(0.022, 0.03, 0.13, RED, upper, x - 0.007, 0.89, a, 0.003).rotation.y = s * 0.3; box(0.022, 0.026, 0.13, AMBER, upper, x - 0.007, 0.852, a, 0.003).rotation.y = s * 0.3;
-    const g = add(new THREE.TorusGeometry(0.03, 0.009, 10, 24), S, upper, 0.5, 0.75, s * (W2 + 0.012)); g.rotation.y = 0.3; box(0.3, 0.02, 0.002, DARK, upper, 0.1, 0.945, s * (W2 + 0.0005), 0).castShadow = false; }
-  onSide(print(0.1, 0.066, tag, upper), 0.34, 0.86, W2 + 0.0015, 1); onSide(print(0.1, 0.066, plate, upper), 0.34, 0.86, W2 + 0.0015, -1); onSide(print(0.075, 0.088, danger, upper), 0.5, 0.87, W2 + 0.0015, -1);
-  if (c.cap) { cyl(0.045, 0.12, K, upper, -0.72, H + 0.05, W2 - 0.24, 24).rotation.x = 0; cyl(0.075, 0.05, K, upper, -0.72, H + 0.12, W2 - 0.24, 28).rotation.x = 0; cyl(0.05, 0.03, S, upper, -0.72, H + 0.15, W2 - 0.24, 24).rotation.x = 0; } // air intake
-  // the cab: two side frames with windows, glass front and back, and a roof
-  const tall = y1 - y0, waist = y0 + tall * (big ? 0.36 : 0.42), lean = c.lean ?? 0.12, wide = z1 - z0, mid = (z0 + z1) / 2, f = (y) => x1 - Math.max(0, (y - waist) / (y1 - waist)) * lean, b = (y) => x0 + Math.max(0, (y - waist) / (y1 - waist)) * 0.05, t = 0.055;
-  const side = (z) => { const shape = poly([[x0, y0], [x1, y0], [x1, waist], [f(y1 - 0.05), y1 - 0.05], [f(y1) - 0.04, y1, f(y1) - 0.1, y1], [b(y1) + 0.1, y1], [b(y1) + 0.02, y1, b(y1 - 0.06), y1 - 0.08], [x0, waist]]);
-    const wins = [[[b(waist) + t, waist + 0.03], [x1 - t * 1.3, waist + 0.03], [f(y1 - 0.1) - t * 1.2, y1 - 0.1], [b(y1 - 0.1) + t, y1 - 0.1]]]; if (z < mid) wins.push([[x0 + 0.34, y0 + 0.1], [x1 - t * 1.3, y0 + 0.1], [x1 - t * 1.3, waist - 0.03], [x0 + 0.34, waist - 0.03]]);
-    for (const w of wins) { const h = new THREE.Path(); w.forEach(([x, y], i) => i ? h.lineTo(x, y) : h.moveTo(x, y)); h.closePath(); shape.holes.push(h); pane(ext(poly(w), 0.012, PANE, upper, z, 0)); }
-    ext(shape, 0.045, SHELL, upper, z, 0.008); const m = (b(waist) + x1) / 2 - 0.02; box(0.022, y1 - waist - 0.13, 0.05, FRAME, upper, m, (waist + y1) / 2 - 0.035, z, 0.004); };
-  side(z0 + 0.0225); side(z1 - 0.0225);
-  const sheet = (xa, ya, xb, yb, m, d, w = wide - 0.08) => { const q = box(Math.hypot(xb - xa, yb - ya), d, w, m, upper, (xa + xb) / 2, (ya + yb) / 2, mid, d > 0.02 ? 0.006 : 0); q.rotation.z = Math.atan2(yb - ya, xb - xa); return q; };
-  pane(sheet(x1 - 0.02, y0 + 0.14, x1 - 0.02, waist, PANE, 0.01)); pane(sheet(x1 - 0.02, waist, f(y1 - 0.08) - 0.02, y1 - 0.08, PANE, 0.01)); pane(sheet(b(waist) + 0.02, waist + 0.02, b(y1) + 0.02, y1 - 0.1, PANE, 0.01));
-  for (const [x, y, h] of [[x1 - 0.025, y0 + 0.07, 0.14], [x1 - 0.025, waist, 0.035], [f(y1 - 0.06) - 0.03, y1 - 0.06, 0.07], [b(y1) + 0.03, y1 - 0.06, 0.07]]) box(0.045, h, wide - 0.05, SHELL, upper, x, y, mid, 0.008);
-  box(0.04, waist - y0, wide - 0.05, SHELL, upper, x0 + 0.02, (waist + y0) / 2, mid, 0.008); box(x1 - x0, 0.04, wide - 0.04, K, upper, (x0 + x1) / 2, y0 + 0.02, mid, 0.008);
-  plan(poly([[x0 + 0.05, z0 - 0.015], [f(y1) - 0.06, z0 - 0.015], [f(y1) + 0.03, z0 - 0.01, f(y1) + 0.035, z0 + 0.1], [f(y1) + 0.035, z1 - 0.1], [f(y1) + 0.03, z1 + 0.01, f(y1) - 0.06, z1 + 0.015], [x0 + 0.05, z1 + 0.015], [x0 - 0.005, z1 + 0.01, x0, z1 - 0.1], [x0, z0 + 0.1], [x0 - 0.005, z0 - 0.01, x0 + 0.05, z0 - 0.015]].map(([x, z]) => [x, -z])), 0.07, c.grey ? GREY : FLAT, upper, y1 - 0.02, 0.022);
-  { const z = z0 - 0.008, hx = x0 + 0.27; for (const y of [y0 + 0.2, waist + 0.14]) { cyl(0.016, 0.075, S, upper, x1 - 0.025, y, z, 14).rotation.x = 0; box(0.06, 0.05, 0.01, K, upper, x1 - 0.06, y, z + 0.004, 0.003); } box(0.11, 0.05, 0.014, K, upper, hx, waist - 0.06, z, 0.006); box(0.085, 0.014, 0.02, S, upper, hx, waist - 0.055, z - 0.01, 0.004); cyl(0.009, 0.03, S, upper, hx + 0.045, waist - 0.085, z, 14); // door hinges, handle and lock
-    const sq = box(0.3, 0.022, wide * 0.5, K, upper, (x0 + x1) / 2 - 0.04, y1 + 0.056, mid, 0.008); sq.castShadow = false; box(0.26, 0.022, wide * 0.5 - 0.04, mat('#10161a', 0.1, { clearcoat: 1, clearcoatRoughness: 0.04 }), upper, (x0 + x1) / 2 - 0.04, y1 + 0.059, mid, 0.006); // roof window
-    box(0.2, 0.02, 0.1, K, upper, x1 - 0.14, 0.72, z0 - 0.06, 0.004); for (let i = 0; i < 4; i++) box(0.012, 0.006, 0.09, S, upper, x1 - 0.2 + i * 0.04, 0.732, z0 - 0.06, 0.001); } // step
-  // inside: levers and screen. Outside: lamps, beacon, wiper, handles and mirror
-  for (const z of [-0.07, 0.07]) { boot(upper, x1 - 0.2, y0 + 0.04, mid + z, 0.04, 0.07); tube([V(x1 - 0.2, y0 + 0.1, mid + z), V(x1 - 0.2, y0 + 0.28, mid + z), V(x1 - 0.24, waist + 0.08, mid + z)], 0.012, K, upper); }
-  { const q = box(0.03, 0.15, 0.2, K, upper, x1 - 0.12, waist + 0.1, z1 - 0.17, 0.01); q.rotation.z = 0.2; box(0.012, 0.12, 0.17, mat('#27527d', 0.2, { clean: true, emissive: '#27527d', emissiveIntensity: 0.35 }), upper, x1 - 0.138, waist + 0.1, z1 - 0.17, 0.002).rotation.z = 0.2; }
-  for (const s of [-1, 1]) { const z = mid + s * (wide / 2 - 0.12), x = f(y1) - 0.02; cyl(0.011, 0.08, S, upper, x, y1 + 0.07, z, 12).rotation.x = 0; box(0.06, 0.11, 0.11, K, upper, x, y1 + 0.14, z, 0.01); box(0.012, 0.085, 0.088, LAMP, upper, x + 0.034, y1 + 0.14, z, 0.002); }
-  { const x = x0 + 0.1, z = z1 - 0.1; cyl(0.04, 0.03, K, upper, x, y1 + 0.06, z).rotation.x = 0; cyl(0.034, 0.1, AMBER, upper, x, y1 + 0.12, z).rotation.x = 0; cyl(0.036, 0.015, K, upper, x, y1 + 0.175, z).rotation.x = 0; }
-  tube([V(x1 + 0.01, waist + 0.06, mid + 0.05), V((x1 + f(y1)) / 2 + 0.012, (waist + y1) / 2, mid - 0.04), V(f(y1 - 0.12) + 0.01, y1 - 0.12, mid - 0.1)], 0.008, K, upper);
-  tube([V(x1 - 0.01, y0 + 0.2, z0 - 0.01), V(x1 + 0.03, y0 + 0.24, z0 - 0.03), V(x1 + 0.03, waist + 0.1, z0 - 0.03), V(x1 - 0.03, waist + 0.16, z0 - 0.01)], 0.011, K, upper);
-  for (const [z, s] of [[z0, -1], [z1, 1]]) { const y = y1 - tall * 0.3, x = f(y); tube([V(x - 0.01, y + 0.08, z), V(x + 0.09, y + 0.07, z + s * 0.06), V(x + 0.1, y, z + s * 0.08)], 0.009, K, upper); box(0.025, 0.17, 0.1, K, upper, x + 0.1, y - 0.03, z + s * 0.09, 0.012); box(0.006, 0.145, 0.08, SILVER, upper, x + 0.086, y - 0.03, z + s * 0.09, 0.002); }
-}
 if (o.body === 'glass') glassCab({ upper, B, K, T, S, LAMP, AMBER, SEAT, SILVER, DARK, RED, V, mat, add, ext, plan, box, cyl, tube, poly, onSide, print, boot });
+if (o.body === 'big') bigBody(o.kind, o, { upper, tail, B, K, T, S, G, LAMP, AMBER, SEAT, SILVER, DARK, RED, V, mat, add, ext, plan, box, cyl, tube, poly, onSide, print, boot });
 if (o.body === 'huawai10') {
   // Open frame: black base, yellow side plates at the back, engine and tank behind the seat
   box(1.72, 0.08, 0.86, BLACK, upper, -0.16, 0.68); box(0.62, 0.02, 0.8, T, upper, 0.12, 0.735, 0, 0.005);
@@ -245,6 +208,9 @@ box(0.06, 0.16, 0.24, IRON, upper, 0.92, 0.87);
 for (const [x, y] of [[FX, FY], [1.02, 1.235]]) { cyl(0.05, 0.36, IRON, upper, x, y); cyl(0.034, 0.385, S, upper, x, y, 0, 24); }
 for (const z of [-0.07, -0.025, 0.02, 0.065]) tube([V(0.72, 0.9, z), V(0.86, 0.93 + z * 0.4, z * 2.6), V(1.0, 0.95, z * 1.1), V(1.06, 1.06, z)], 0.013, T, upper);
 
+} else if (o.body === 'big') { // the boom is pinned straight to the body
+  for (const s of [-1, 1]) { ext(poly([[FX - 0.24, 0.72], [FX + 0.36, 0.72], [FX + 0.36, 0.86], [FX + 0.2, 0.94], [FX + 0.09, FY + 0.06], [FX + 0.07, FY + 0.1, FX, FY + 0.1], [FX - 0.07, FY + 0.1, FX - 0.09, FY + 0.04], [FX - 0.24, 0.92]]), 0.035, IRON, upper, s * 0.165, 0.006); cyl(0.05, 0.02, IRON, upper, FX, FY, s * 0.19); cyl(0.03, 0.03, S, upper, FX, FY, s * 0.195, 24); cyl(0.045, 0.02, IRON, upper, ...o.ramFrom, s * 0.19); cyl(0.026, 0.03, S, upper, ...o.ramFrom, s * 0.195, 24); }
+  box(0.5, 0.05, 0.34, IRON, upper, FX + 0.06, 0.74, 0);
 }
 // ---- Boom
 const BL = o.reach, D = o.dipper ?? 1.02;
@@ -268,6 +234,22 @@ if (o.boom === 'banana') { // Rippa: one long curve with the lift ram on top
       for (const [k, y] of [[0, 0], [1, 0.035]]) hose([V(0.78, 0.47 + y * 0.4, s * (0.045 + k * 0.03)), V(1.05, 0.49 + y * 0.5, s * (0.05 + k * 0.03)), V(1.42, 0.43 + y, s * (0.06 + k * 0.03)), V(BL - 0.22, 0.27 + y, s * (0.085 + k * 0.03)), V(BL - 0.02, 0.17 + y * 1.5, s * (0.115 + k * 0.03)), V(BL + 0.12, 0.0 + y, s * (0.125 + k * 0.025))], 0.0125, boom, k === 0);
       for (const x of [1.08, 1.45, 1.78]) box(0.03, 0.02, 0.1, K, boom, x, x < 1.2 ? 0.475 : x < 1.6 ? 0.42 : 0.315, s * 0.07, 0.004); hose([V(0.16, 0.12, s * 0.05), V(0.3, 0.24, s * 0.06), V(0.5, 0.36, s * 0.065), V(0.72, 0.5, s * 0.055)], 0.0125, boom); }
   } else for (const s of [-1, 1]) tube([V(0.95, 0.42, s * 0.06), V(1.4, 0.33 + X * 0.1, s * 0.07), V(BL - 0.25, 0.2, s * 0.1), V(BL - 0.05, 0.13, s * 0.12)], 0.013, T, boom);
+}
+let line = null;
+if (o.boom === 'goose') { // the bigger Rippas: a long lower run, a smooth bend high up, and the lift ram underneath
+  const kx = BL * 0.4, ky = BL * 0.205, h0 = 0.075, h1 = o.deep ?? 0.165, h2 = 0.07, unit = (x, y) => { const d = Math.hypot(x, y); return [x / d, y / d]; }, [ax, ay] = unit(kx, ky), [bx, by] = unit(BL - kx, -ky), go = (x, y, ux, uy, u, v) => [x + ux * u - uy * v, y + uy * u + ux * v];
+  const first = (u, v) => go(0, 0, ax, ay, u, v), second = (u, v) => go(kx, ky, bx, by, u, v), one = Math.hypot(kx, ky), two = Math.hypot(BL - kx, ky), turn = Math.atan2(ax * by - ay * bx, ax * bx + ay * by), c = h1 * Math.tan(-turn / 2), a1 = Math.atan2(ay, ax), a2 = Math.atan2(by, bx);
+  const shape = (i = 0) => poly([first(0, h0 - i), first(one - 0.3, h1 - i), [...first(one + c, h1 - i), ...second(0.3, h1 - i)], second(two - 0.02, h2 - i), [...second(two + 0.09, h2 - i), ...second(two + 0.085, 0)], [...second(two + 0.09, i - h2), ...second(two - 0.02, i - h2)], second(0.17, i - h1), [...second(-c, i - h1), ...first(one - 0.17, i - h1)], first(0, i - h0), [...first(-0.09, i - h0), ...first(-0.085, 0)], [...first(-0.09, h0 - i), ...first(0, h0 - i)]]);
+  ext(shape(), 0.17, B, boom, 0, 0.012); for (const s of [-1, 1]) ext(shape(0.016), 0.012, B, boom, s * 0.084, 0.004);
+  o.ramTo = first(one - 0.12, -h1 - 0.035); o.crowd = second(0.02, h1 + 0.075);
+  for (const s of [-1, 1]) { ext(poly([first(one - 0.34, -h1 + 0.03), first(one + 0.04, -h1 + 0.03), first(one - 0.06, -h1 - 0.07), first(one - 0.14, -h1 - 0.09), first(one - 0.19, -h1 - 0.06)]), 0.026, B, boom, s * 0.072, 0.005); ext(poly([second(-0.16, h1 - 0.05), second(0.24, h1 - 0.03), second(0.08, h1 + 0.11), second(0.02, h1 + 0.13), second(-0.05, h1 + 0.1)]), 0.026, B, boom, s * 0.072, 0.005); ext(poly([second(two - 0.3, h2 + 0.02), second(two - 0.02, h2 + 0.014), [...second(two + 0.105, h2 + 0.01), ...second(two + 0.1, 0)], [...second(two + 0.105, -h2 - 0.01), ...second(two - 0.02, -h2 - 0.014)], second(two - 0.24, -h2 - 0.025)]), 0.016, B, boom, s * 0.088, 0.004); }
+  pinAt([[0, 0, 0.21, 0.06], [BL, 0, 0.25, 0.058], [...o.ramTo, 0.2, 0.036], [...o.crowd, 0.2, 0.036]]); warn(...first(one * 0.52, 0.0), 0.0905, a1);
+  for (const s of [-1, 1]) { onSide(print(0.66, 0.13, badged(o.name, s), boom), ...second(two * 0.42, 0.0), 0.0908, s).rotation.z = s * a2;
+    // steel pipes along the back, held by clamps, with hoses at each end
+    for (const [k, v] of [[0, 0.02], [1, 0.05]]) { const z = s * (0.03 + k * 0.03), run = [first(0.34, 0.09 + v), first(one - 0.34, h1 + v * 0.8), first(one - 0.02, h1 + 0.02 + v), second(0.1, h1 + 0.0 + v), second(0.34, h1 - 0.01 + v), second(two * 0.55, 0.11 + v), second(two - 0.28, h2 + 0.01 + v)].map(([x, y]) => V(x, y, z)); tube(run, 0.0095, o.pipes ? S : K, boom);
+      hose([first(0.02, 0.1 + v), first(0.14, 0.14 + v), first(0.36, 0.09 + v)].map(([x, y]) => V(x, y, z)), 0.012, boom, k === 0); hose([...[second(two - 0.3, h2 + 0.01 + v), second(two - 0.16, h2 + 0.07 + v), second(two - 0.02, h2 + 0.09 + v)].map(([x, y]) => V(x, y, s * (0.05 + k * 0.03))), V(...second(two + 0.1, 0.07 + v), s * (0.11 + k * 0.02)), V(...second(two + 0.13, -0.06), s * (0.125 + k * 0.02))], 0.0125, boom, k === 0); }
+    for (const [x, y] of [first(one * 0.62, h1 * 0.78 + 0.03), second(0.36, h1 + 0.02), second(two * 0.62, 0.125)]) box(0.03, 0.05, 0.085, K, boom, x, y, s * 0.045, 0.005).rotation.z = x < kx ? a1 : a2; }
+  { const [x, y] = second(-0.12, -h1 - 0.05), q = box(0.08, 0.1, 0.13, K, boom, x + 0.1, y, -0.0, 0.01); q.visible = false; }
 }
 if (o.boom === 'elbow') { // Huawai 1.8 ton: a sharp bend, with the lift ram underneath
   ext(poly([[-0.06, -0.06], [0.05, -0.1], [0.86, 0.3], [0.98, 0.33, 1.1, 0.29], [BL, -0.085], [BL + 0.08, 0], [BL + 0.02, 0.085], [1.0, 0.52], [0.86, 0.6, 0.72, 0.53], [-0.06, 0.09]]), 0.19, B, boom, 0, 0.012);
@@ -295,16 +277,21 @@ for (const [x, y, w] of [[-0.255, 0.095, 0.18], [0.135, 0.17, 0.18], [D - 0.2, 0
 for (const s of [-1, 1]) hose([V(-0.14, 0.0, s * 0.1), V(-0.2, 0.12, s * 0.1), V(-0.14, 0.24, s * 0.095), V(0.0, 0.28, s * 0.075), V(0.16, 0.235, s * 0.05), V(0.24, 0.2, s * 0.035)], 0.012, dip);
 if (o.fine) { for (const s of [-1, 1]) { hose([V(-0.1, 0.02, s * 0.12), V(0.06, 0.11, s * 0.115), V(0.3, 0.1, s * 0.1), V(0.52 * D, 0.06, s * 0.098), V(0.72 * D, 0.075, s * 0.1), V(0.86 * D, 0.13, s * 0.08), V(0.94 * D, 0.06, s * 0.1)], 0.0115, dip); nut(-0.1, 0.02, s * 0.12, 0.018, dip, 'x'); nut(0.94 * D, 0.055, s * 0.1, 0.018, dip, 'x'); } }
 
-if (o.thumb) { // black gripping thumb and its bracket on the inside of the dipper
+if (o.boom === 'goose') { // a curved gripping thumb with its own ram, and a hitch that holds the bucket
+  const m = o.grip ? B : BLACK, claw = [[0.99, -0.055], [0.93, -0.03], [0.86, -0.075], [0.72, -0.12], [0.55, -0.16, 0.44, -0.3], [0.41, -0.345], [0.47, -0.35], [0.5, -0.315], [0.54, -0.335], [0.57, -0.29], [0.61, -0.31], [0.64, -0.265], [0.69, -0.28], [0.72, -0.235], [0.77, -0.25], [0.81, -0.205], [0.87, -0.2], [1.0, -0.13], [1.02, -0.09]].map((p) => p.map((v, i) => i % 2 ? v : v * D));
+  for (const z of o.fins ?? [-0.075, 0.075]) ext(poly(claw), 0.022, m, dip, z, 0.004); for (const [x, y] of [[0.6, -0.21], [0.78, -0.155]]) cyl(0.02, 0.16, m, dip, x * D, y); cyl(0.03, 0.2, m, dip, 0.95 * D, -0.07); cyl(0.02, 0.225, S, dip, 0.95 * D, -0.07, 0, 20);
+  cyl(0.028, 0.34 * D, K, dip, 0.36 * D, -0.105, 0, 24).rotation.set(0, 0, Math.PI / 2 - 0.06); cyl(0.016, 0.3 * D, S, dip, 0.6 * D, -0.12, 0, 20).rotation.set(0, 0, Math.PI / 2 - 0.06); for (const s of [-1, 1]) ext(poly([[0.14, -0.05], [0.26, -0.05], [0.22, -0.13], [0.17, -0.13]]), 0.018, B, dip, s * 0.045, 0.004); cyl(0.018, 0.13, S, dip, 0.195, -0.1, 0, 18);
+  box(0.1, 0.07, 0.05, SILVER, dip, 0.4 * D, 0.02, 0.09, 0.006); for (const k of [0, 1]) hose([V((0.37 + k * 0.05) * D, 0.03, 0.115), V(0.27 * D, 0.06 + k * 0.03, 0.135), V(0.12 * D, 0.13, 0.13), V(-0.02, 0.2 + k * 0.02, 0.115)], 0.0115, dip, k === 0); cyl(0.018, 0.05, RED, dip, 0.45 * D, 0.0, 0.125, 14); for (const x of [0.3, 0.55, 0.8]) for (const s of [-1, 1]) box(0.028, 0.03, 0.02, K, dip, x * D, 0.075, s * 0.072, 0.004);
+} else if (o.thumb) { // black gripping thumb and its bracket on the inside of the dipper
   for (const s of [-1, 1]) ext(poly([[0.36, -0.05], [0.44, -0.2], [0.52, -0.27], [0.6, -0.2], [0.68, -0.25], [0.76, -0.185], [0.84, -0.22], [0.92, -0.15], [1.0, -0.17], [1.03, -0.1], [0.98, -0.06], [0.6, -0.09]].map(([x, y]) => [x * D, y])), 0.022, o.grip ? B : BLACK, dip, s * 0.075, 0.004);
   for (const x of [0.5, 0.92]) { cyl(0.03, 0.18, S, dip, x * D, -0.13, 0, 18); } box(0.4, 0.02, 0.15, BLACK, dip, 0.74 * D, -0.12, 0, 0.004);
   box(0.09, 0.07, 0.06, SILVER, dip, 0.42 * D, 0.03, 0.095, 0.006); tube([V(0.36 * D, 0.03, 0.1), V(0.25 * D, 0.06, 0.13), V(0.12 * D, 0.1, 0.12), V(-0.02, 0.2, 0.11)], 0.014, T, dip); tube([V(0.48 * D, 0.03, 0.1), V(0.56 * D, 0.0, 0.13), V(0.52 * D, -0.08, 0.12)], 0.012, T, dip); cyl(0.02, 0.06, RED, dip, 0.54 * D, -0.02, 0.13, 14);
 }
-if (o.fine && o.thumb) for (const s of [-1, 1]) { const q = onSide(print(0.13, 0.06, tag, dip), 0.62 * D, -0.165, 0.0875, s); q.rotation.z = s * -0.1; }
+if (o.fine && o.thumb && o.boom !== 'goose') for (const s of [-1, 1]) { const q = onSide(print(0.13, 0.06, tag, dip), 0.62 * D, -0.165, 0.0875, s); q.rotation.z = s * -0.1; }
 if (o.arm && o.body === 'huawai18' && o.fine) for (const s of [-1, 1]) onSide(print(0.095, 0.14, danger, dip), 0.56 * D, 0.015, 0.0668, s).rotation.z = s * Math.PI / 2;
 else if (o.arm) for (const s of [-1, 1]) { onSide(print(0.1, 0.16, (x, w, h) => { x.fillStyle = '#d3222a'; x.fillRect(0, 0, w, h * 0.3); x.fillStyle = '#f6c200'; x.fillRect(0, h * 0.32, w, h * 0.68); x.fillStyle = '#14171a'; x.beginPath(); x.moveTo(w * 0.2, h * 0.7); x.lineTo(w * 0.5, h * 0.4); x.lineTo(w * 0.8, h * 0.7); x.fill(); x.fillRect(w * 0.15, h * 0.8, w * 0.7, h * 0.07); }, dip), 0.5 * D, 0.02, 0.0668, s).rotation.z = s * Math.PI / 2; }
 
-widen(dip, 1.35);
+widen(dip, o.boom === 'goose' ? o.stout ?? 1.45 : 1.35);
 // ---- Bucket
 const bucket = new THREE.Group(); bucket.position.x = D; dip.add(bucket);
 const W = o.bucketW ?? 0.6, prof = [[0.08, 0.05], [0.12, -0.1], [0.11, -0.36, -0.1, -0.44], [-0.34, -0.5, -0.55, -0.27]];
@@ -316,14 +303,18 @@ for (const s of [-1, 1]) ext(poly([[-0.06, 0.03], [0.0, 0.07], [0.17, 0.05], [0.
 for (const x of [0, 0.165]) { cyl(0.034, 0.26, BK, bucket, x, 0); cyl(0.022, 0.29, S, bucket, x, 0, 0, 20); }
 for (const y of [-0.24, -0.3]) box(0.02, 0.014, W - 0.06, BK, bucket, 0.085 - (y + 0.24) * -0.6, y, 0, 0.004);
 
+if (o.boom === 'goose') for (const s of [-1, 1]) ext(poly([[-0.075, 0.03], [-0.05, 0.07, 0.0, 0.075], [0.16, 0.07], [0.235, 0.05, 0.225, -0.02], [0.19, -0.12], [0.08, -0.15], [-0.03, -0.09]]), 0.03, o.grip ? B : BLACK, bucket, s * 0.15, 0.006);
+
 // ---- Rams and bucket links. dig.js moves them
 bucket.rotation.z = rad(o.curl ?? 16);
 mover.updateMatrixWorld(true);
 const P = (o, x, y, z = 0) => at(o, x, y, z);
 const link = (a, b, fixed, r) => { const o = ram(r); aim(o, a, b, fixed); root.attach(o.g); return o; }, loose = (r) => { const o = ram(r); root.attach(o.g); return o; };
 const strut = (len, z) => { const o = ext(poly([[-0.035, -0.032], [len + 0.035, -0.032], [len + 0.035, 0.032], [-0.035, 0.032]]), 0.03, LK, dip, z, 0.008); o.position.z = z; return o; };
+const own = { liftRam: loose(0.055), crowdRam: loose(0.05), tiltRam: loose(0.04) };
+if (o.boom === 'goose') for (const [k, way, long, wide] of [['liftRam', 1, 0.52, 0.15], ['crowdRam', -1, 0.6, 0.12], ['tiltRam', -1, 0.34, 0.11]]) { const q = own[k], g = q.guard = new THREE.Group(), x = way * (q.r + 0.022); q.g.add(g); box(0.014, long, wide, k === 'crowdRam' ? BLACK : IRON, g, x, -long / 2 - 0.03, 0, 0.005); for (const s of [-1, 1]) box(0.05, long, 0.01, k === 'crowdRam' ? BLACK : IRON, g, x - way * 0.022, -long / 2 - 0.03, s * (wide / 2 - 0.006), 0.003); } // plates that shield the polished rods
 const moving = digging({ V, at, aim, upper, boom, dip, bucket, foot: [FX, FY], BL, D, rest: [o.lift, o.dip ?? -131, o.curl ?? 16], low: o.low ?? 27, out: o.out ?? -84,
-  rams: { liftRam: loose(0.055), crowdRam: loose(0.05), tiltRam: loose(0.04), from: o.ramFrom, to: o.ramTo, crowd: o.crowd },
+  rams: { ...own, from: o.ramFrom, to: o.ramTo, crowd: o.crowd },
   links: { a: [-1, 1].map((s) => strut(0.25, s * 0.085)), b: [-1, 1].map((s) => strut(0.235, s * 0.06)), pin: [cyl(0.032, 0.2, LK, dip, 0, 0), cyl(0.02, 0.225, S, dip, 0, 0, 0, 20)] } });
 link(P(mover, 0.52, 0.52), P(mover, 1.17, 0.36), 0.36, 0.045);
 
@@ -346,10 +337,10 @@ export const createR15 = (c, scene) => excavator(c, { ...RIPPA, scene, name: 'R1
 export const createR15Cab = (c, scene) => excavator(c, { ...RIPPA, scene, name: 'R15 ECO', body: 'glass', wide: 0.602, headrest: true, tz: 0.61, reach: 2.05, dipper: 1.15, seat: [-0.38, 1.47], seatSize: 0.94, pods: 'tall', podZ: 0.37 });
 const KNEE = { ...RIPPA, boom: 'knee', headrest: true, lift: 54, dip: -136, curl: 102, ramTo: [0.55, 0.59], crowd: [0.77, 0.56] };
 export const createR18 = (c, scene) => excavator(c, { ...KNEE, scene, name: 'R18 PRO', vents: true, pods: 'tall', podZ: 0.44, tz: 0.64, tw: 0.31, reach: 2.25, dipper: 1.38, roof: { ...FOUR, hump: 0.07, w: 0.6, ...MESH } });
-const CAB = { ...KNEE, body: 'cab', bucketW: 0.54, seat: [-0.14, 1.12], seatSize: 0.78, podZ: 0.3 };
-export const createR22 = (c, scene) => excavator(c, { ...CAB, scene, name: 'R22 PRO', tz: 0.64, tw: 0.32, wide: 0.62, reach: 2.15, dipper: 1.38, seatZ: -0.06, cab: { grey: true, x: [-0.5, 0.56], z: [-0.56, 0.42], y: 2.5, hood: 1.42, side: 0.36, lean: 0.1 } });
-export const createR32 = (c, scene) => excavator(c, { ...CAB, scene, name: 'R32 PRO', tz: 0.66, tw: 0.33, wide: 0.66, reach: 2.25, dipper: 1.52, seatZ: -0.1, cab: { x: [-0.5, 0.58], z: [-0.62, 0.38], y: 2.4, hood: 1.38, side: 0.38, lean: 0.2, soft: 0.11 } });
-const SMALL = { ...CAB, seatSize: 0.66, podZ: 0.26, seat: [-0.1, 1.08], bucketW: 0.56 };
-export const createR57 = (c, scene) => excavator(c, { ...SMALL, scene, name: 'R57 PRO', tz: 0.62, tw: 0.34, wide: 0.68, reach: 2.4, dipper: 1.32, seatZ: -0.3, cab: { big: true, cap: true, box: true, blue: true, x: [-0.42, 0.56], z: [-0.65, 0.06], y: 2.16, hood: 1.42, side: 0.16, lean: 0.14, soft: 0.14 } });
-export const createR65 = (c, scene) => excavator(c, { ...SMALL, scene, name: 'R65 PRO', grip: true, tz: 0.64, tw: 0.34, wide: 0.68, reach: 2.45, dipper: 1.35, seatZ: -0.28, cab: { big: true, cap: true, skirt: true, x: [-0.42, 0.56], z: [-0.65, 0.1], y: 2.18, hood: 1.4, side: 0.48, lean: 0.14, soft: 0.05 } });
-export const createR82 = (c, scene) => excavator(c, { ...SMALL, scene, name: 'R82 PRO', grip: true, tz: 0.64, tw: 0.36, wide: 0.7, reach: 2.6, dipper: 1.36, bucketW: 0.62, seatZ: -0.32, cab: { big: true, box: true, grey: true, x: [-0.4, 0.56], z: [-0.67, 0.04], y: 2.06, hood: 1.36, side: 0.42, lean: 0.12, soft: 0.04 } });
+const BIG = { ...RIPPA, body: 'big', open: true, boom: 'goose', thumb: true, headrest: true, lift: 54, dip: -128, curl: 84, seatSize: 0.72, podZ: 0.28, ramFrom: [1.2, 0.76] };
+export const createR22 = (c, scene) => excavator(c, { ...BIG, scene, kind: 'r22', name: 'R22 PRO', tz: 0.64, tw: 0.32, wide: 0.62, reach: 2.15, dipper: 1.38, bucketW: 0.54, seat: [-0.1, 1.2] });
+export const createR32 = (c, scene) => excavator(c, { ...BIG, scene, kind: 'r32', name: 'R32 PRO', tz: 0.66, tw: 0.33, wide: 0.66, reach: 2.25, dipper: 1.52, bucketW: 0.56, seat: [-0.1, 1.2] });
+const WIDE = { ...BIG, pipes: true, seatSize: 0.64, podZ: 0.25, seat: [-0.06, 1.12] };
+export const createR57 = (c, scene) => excavator(c, { ...WIDE, scene, kind: 'r57', name: 'R57 PRO', fins: [-0.075, 0, 0.075], tz: 0.62, tw: 0.34, wide: 0.68, reach: 2.4, dipper: 1.32, bucketW: 0.6, seatZ: -0.29 });
+export const createR65 = (c, scene) => excavator(c, { ...WIDE, scene, kind: 'r65', name: 'R65 PRO', grip: true, tz: 0.64, tw: 0.34, wide: 0.68, reach: 2.45, dipper: 1.35, bucketW: 0.6, seatZ: -0.26 });
+export const createR82 = (c, scene) => excavator(c, { ...WIDE, scene, kind: 'r82', name: 'R82 PRO', grip: true, swing: false, foot: [0.62, 1.02], ramFrom: [0.9, 0.82], tz: 0.64, tw: 0.36, wide: 0.7, reach: 2.75, dipper: 1.45, deep: 0.18, stout: 1.55, bucketW: 0.66, seatZ: -0.42, seatSize: 0.56, podZ: 0.21 });

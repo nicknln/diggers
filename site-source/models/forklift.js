@@ -5,21 +5,23 @@ import * as THREE from 'three';
 import { createStage } from './machine-kit.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
-import { details, words, engrave } from './labels.js';
+import { details, words, engrave, plate } from './labels.js';
+import { bodywork, path, rr } from './bodywork.js';
+import { sculpt, both, carve, step, clamp } from './sculpt.js';
 
 // Seconds for one lift
 export const SECONDS = 26;
 
 export function createForklift(canvas, worked = false) {
-const { scene, sun, render, mat, muddy, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, floor, patch, exhaust, beacon, prints, jolt } = createStage(canvas);
+const { scene, sun, render, mat, muddy, S, G, SEAT, LAMP, AMBER, V, add, poly, ext, box, cyl, tube, hash, fbm, ram, aim, at, rad, ease, floor, patch, exhaust, prints, jolt } = createStage(canvas);
 const YARD = canvas.dataset.scene === 'yard'; // YARD: the home page, where the concrete is part of the picture behind
 sun.position.set(3, 7.5, 5.5); sun.shadow.normalBias = 0.008; sun.shadow.camera.updateProjectionMatrix();
-const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K = mat('#1a1d21', 0.45), GLOSS = mat('#15181c', 0.28, { clearcoat: 0.6 }), SILVER = mat('#8b9196', 0.32, { metalness: 0.6, clearcoat: 0.4 }),
-  RUB = mat('#24272b', 0.93), IRON = mat('#59616a', 0.5, { metalness: 0.4 }), DARK = mat('#0c0e10', 0.9), WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), OR = mat('#f39200', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), YEL = mat('#f5b800', 0.7), STICK = mat('#f6c200', 0.5);
+const P = mat('#d8050f', 0.3, { clearcoat: 0.8, clearcoatRoughness: 0.15 }), K = mat('#16181b', 0.5, { clean: true }), GLOSS = mat('#0f1113', 0.42, { clean: true, clearcoat: 0.55, clearcoatRoughness: 0.22 }), SILVER = mat('#8f9498', 0.36, { clean: true, metalness: 0.45, clearcoat: 0.5, clearcoatRoughness: 0.25, vertexColors: true }), PAINT = mat('#d8050f', 0.34, { clean: true, clearcoat: 0.85, clearcoatRoughness: 0.12, vertexColors: true }),
+  RUB = mat('#24272b', 0.93), IRON = mat('#454c52', 0.5, { metalness: 0.4 }), DARK = mat('#0c0e10', 0.9), WOOD = mat('#c39a63', 0.85), WOOD2 = mat('#ad8450', 0.88), OR = mat('#f39200', 0.36, { clearcoat: 0.5, clearcoatRoughness: 0.25 }), YEL = mat('#f5b800', 0.7), STICK = mat('#f6c200', 0.5);
 
 const shoot = worked ? outdoors({ render, scene, size: 4.4, mid: [0, 1.6, 0] }) : render;
 const ground = new THREE.Group(); scene.add(ground); ground.rotation.y = rad(-33);
-const root = new THREE.Group(); ground.add(root); engrave(root, 0.6, -1.0, 0.76, 0.55);
+const root = new THREE.Group(); ground.add(root); const { onSide, print } = details({ mat, add, tube }), { soft, lamp, PLASTIC, upright } = bodywork({ upper: root, T: K, S, LAMP, AMBER, SEAT, SILVER: S, DARK, V, mat, add, ext, box, cyl, tube, onSide, print, boot: () => {} }); engrave(root, 0.6, -0.34, 0.325, 0.5585);
 
 // ---- Wheels
 const lathe = (pts, m, p) => { const o = add(new THREE.LatheGeometry(pts.map(([r, z]) => new THREE.Vector2(r, z)), 64), m, p); o.rotation.x = Math.PI / 2; m.side = THREE.DoubleSide; return o; };
@@ -39,52 +41,69 @@ cyl(0.09, 0.8, K, root, FX, FR); cyl(0.06, 0.75, K, root, RX, RR);
 
 // ---- Red body: the side profile, then the wings over the front wheels
 const arch = (x, y, r, a0, a1, n = 18) => Array.from({ length: n + 1 }, (_, i) => { const a = rad(a0 + (a1 - a0) * i / n); return [x + r * Math.cos(a), y + r * Math.sin(a)]; });
-const shell = poly([[-1.43, 0.62], [-1.43, 0.86], [-1.41, 1.0, -1.3, 1.1], [-1.2, 1.17, -1.04, 1.18], [-0.84, 1.18], [-0.8, 1.03], [-0.44, 0.69], [0.13, 0.755], [0.13, 0.52], [0.09, 0.42], [0.05, 0.2], [-0.68, 0.24], [-0.695, 0.3], ...arch(RX, RR, 0.355, 5, 160), [-1.41, 0.45]]);
-ext(shell, 1.1, P, root, 0, 0.022);
-for (const s of [-1, 1]) { // pressed panel along the flank
-  ext(poly([[-0.52, 0.62], [-0.34, 0.5], [0.05, 0.5], [0.09, 0.66], [-0.4, 0.61]]), 0.01, P, root, s * 0.552, 0.004);
-  ext(poly([[-0.77, 0.94], [-0.74, 0.96], [-0.32, 0.43], [0.06, 0.4], [0.055, 0.37], [-0.34, 0.4]]), 0.012, P, root, s * 0.553, 0.004);
+// Distance from a point to an outline (below 0 inside it)
+const outline = (pts) => { const n = pts.length; return (x, y) => { let d = 1e9, inside = false; for (let i = 0, j = n - 1; i < n; j = i++) { const [ax, ay] = pts[i], [bx, by] = pts[j], ex = bx - ax, ey = by - ay, wx = x - ax, wy = y - ay, t = clamp((wx * ex + wy * ey) / (ex * ex + ey * ey)), u = wx - ex * t, v = wy - ey * t; d = Math.min(d, u * u + v * v); if ((ay > y) !== (by > y) && x < ex * (y - ay) / ey + ax) inside = !inside; } return (inside ? -1 : 1) * Math.sqrt(d); }; };
+// Works a flat shape out once over a fine grid, so that it can be looked up quickly
+const table = (f, x0, y0, x1, y1, e = 0.005) => { const w = Math.ceil((x1 - x0) / e) + 2, h = Math.ceil((y1 - y0) / e) + 2, D = new Float32Array(w * h); for (let j = 0; j < h; j++) for (let i = 0; i < w; i++) D[j * w + i] = f(x0 + i * e, y0 + j * e); return (x, y) => { const u = clamp((x - x0) / e, 0, w - 1.001), v = clamp((y - y0) / e, 0, h - 1.001), i = Math.floor(u), j = Math.floor(v), a = u - i, b = v - j, k = j * w + i; return (D[k] * (1 - a) + D[k + 1] * a) * (1 - b) + (D[k + w] * (1 - a) + D[k + w + 1] * a) * b; }; };
+const flat = (pts) => path(pts, new THREE.Shape()).getPoints(14).slice(0, -1).map((p) => [p.x, p.y]);
+const line = ([ax, ay], [bx, by]) => { const l = Math.hypot(bx - ax, by - ay), nx = -(by - ay) / l, ny = (bx - ax) / l; return (x, y) => (x - ax) * nx + (y - ay) * ny; };
+{ // Red bodywork: a round counterweight, a band sweeping down the flank, and a pressed pocket in front of it
+  const side = outline(flat([[-1.38, 0.44], [-1.42, 0.52], [-1.44, 0.66, -1.44, 0.84], [-1.43, 1.02, -1.3, 1.11], [-1.18, 1.18, -1.02, 1.19], [-0.84, 1.19], [-0.77, 1.02], [-0.44, 0.67], [0.14, 0.745], [0.14, 0.5], [0.08, 0.17], [-0.79, 0.17], [-0.79, 0.44]])), pocket = outline(flat([[-0.3, 0.595], [0.02, 0.655], [0.07, 0.49], [-0.16, 0.475]])), a = line([-0.9, 1.16], [-0.3, 0.44]), b = line([-0.3, 0.44], [0.14, 0.42]);
+  const half = (x, y) => { const r = Math.max(0, -1.08 - x) / 0.36, t = Math.max(0, y - 0.84) / 0.35, ahead = Math.min(a(x, y), b(x, y)); return 0.556 - 0.2 * r ** 2.4 - 0.075 * t ** 2.2 * step(-0.6, -1.0, x) - 0.03 * step(-0.008, 0.062, ahead) - 0.016 * step(0.03, -0.03, pocket(x, y)) - 0.02 * step(0.3, 0.17, y); };
+  const S2 = table(side, -1.6, 0.02, 0.3, 1.34), H2 = table(half, -1.6, 0.02, 0.3, 1.34), f = (x, y, z) => { const d = both(S2(x, y), (Math.abs(z) - H2(x, y)) * 0.9, 0.05); return carve(d, Math.hypot(x - RX, y - RR) - 0.352, 0.022); };
+  add(sculpt(f, [-1.47, 0.13, -0.6], [0.18, 1.23, 0.6], 0.0135, { fine: 0.018, deep: 0.55 }), PAINT, root);
+  // Silver engine cover, with the soft swoosh pressed into its side
+  const top = outline(flat([[-0.84, 1.0], [-0.84, 1.1], [-0.72, 1.145, -0.56, 1.14], [-0.2, 1.1], [-0.02, 1.07, 0.0, 0.95], [-0.015, 0.72], [-0.44, 0.655], [-0.79, 1.02]])), swoosh = outline(flat([[-0.78, 1.02], [-0.42, 1.0], [-0.27, 0.98, -0.23, 0.86], [-0.18, 0.6], [-0.6, 0.6]]));
+  const wide = (x, y) => 0.535 - 0.1 * Math.max(0, (y - 0.9) / 0.24) ** 2 - 0.05 * Math.max(0, (x + 0.3) / 0.3) ** 2 - 0.018 * step(0.03, -0.03, swoosh(x, y));
+  const T2 = table(top, -1.05, 0.5, 0.2, 1.34), W2 = table(wide, -1.05, 0.5, 0.2, 1.34); add(sculpt((x, y, z) => both(T2(x, y), (Math.abs(z) - W2(x, y)) * 0.9, 0.075), [-0.9, 0.62, -0.58], [0.05, 1.19, 0.58], 0.0125, { fine: 0.01, deep: 0.4 }), SILVER, root);
+  for (const s of [-1, 1]) onSide(print(0.15, 0.085, words('25', '#101214', 0.98), root), -0.4, 0.83, wide(-0.4, 0.83) + 0.004, s); }
+box(0.5, 0.5, 0.9, K, root, -0.35, 0.45, 0, 0.02);
+for (const s of [-1, 1]) {
   // Wing over the front wheel
-  const top = arch(FX, FR, 0.43, 168, 66); ext(poly([...top, [0.86, 0.765], [0.86, 0.79], [0.5, 0.815], [0.12, 0.775], [0.1, 0.45]]), 0.25, P, root, s * 0.425, 0.012);
+  const top = arch(FX, FR, 0.43, 168, 66); ext(poly([...top, [0.86, 0.758], [0.87, 0.775, 0.85, 0.79], [0.5, 0.812], [0.12, 0.765], [0.1, 0.45]]), 0.27, P, root, s * 0.425, 0.014);
   // Tail lamp and vents in the counterweight
-  for (let i = 0; i < 3; i++) box(0.012, 0.03, 0.3, DARK, root, -1.434, 0.72 + i * 0.07, s * 0.2, 0.002);
+  for (let i = 0; i < 3; i++) box(0.012, 0.03, 0.2, DARK, root, -1.436, 0.72 + i * 0.07, s * 0.14, 0.002);
 }
 box(0.9, 0.34, 0.62, K, root, 0.42, 0.5); box(0.1, 0.25, 0.5, K, root, -1.4, 0.45); // chassis between the wheels, tow block
-// Silver engine cover, deck and seat
-ext(poly([[-0.83, 1.05], [-0.76, 1.12, -0.62, 1.13], [-0.14, 1.11], [-0.02, 1.1, -0.0, 0.99], [-0.03, 0.74], [-0.44, 0.685], [-0.8, 1.03]]), 1.04, SILVER, root, 0, 0.026);
-box(0.62, 0.02, 0.98, K, root, 0.28, 0.775, 0, 0.004); for (let i = 0; i < 7; i++) box(0.012, 0.008, 0.9, IRON, root, 0.06 + i * 0.055, 0.788, 0, 0.002);
-ext(poly([[-0.62, 1.13], [-0.62, 1.2], [-0.2, 1.24], [-0.12, 1.21], [-0.13, 1.13]]), 0.46, SEAT, root, 0, 0.028); ext(poly([[-0.66, 1.18], [-0.77, 1.56], [-0.73, 1.64], [-0.67, 1.62], [-0.54, 1.2]]), 0.42, SEAT, root, 0, 0.028); for (const s of [-1, 1]) ext(poly([[-0.58, 1.24], [-0.58, 1.34], [-0.3, 1.36], [-0.29, 1.32], [-0.54, 1.3], [-0.54, 1.24]]), 0.04, SEAT, root, s * 0.24, 0.008);
-{ const { onSide, print } = details({ mat, add, tube }); onSide(print(0.15, 0.085, words('25', '#14171a', 0.98), root), -0.4, 0.9, 0.5222, 1); }
+// Deck with a ribbed rubber mat, and a padded seat on runners
+box(0.62, 0.02, 0.98, K, root, 0.28, 0.765, 0, 0.004); for (let i = 0; i < 9; i++) box(0.018, 0.008, 0.9, PLASTIC, root, 0.045 + i * 0.045, 0.778, 0, 0.003);
+{ const PAD = mat('#15171a', 0.52, { clean: true, clearcoat: 0.25, clearcoatRoughness: 0.5 }); box(0.4, 0.05, 0.36, K, root, -0.4, 1.15, 0, 0.01); for (const s of [-1, 1]) box(0.44, 0.02, 0.03, S, root, -0.4, 1.13, s * 0.15, 0.004);
+  soft(-0.64, -0.14, 1.17, 1.275, -0.235, 0.235, 0.05, PAD, (x, y, z) => { const u = (y - 1.17) / 0.105, e = (Math.abs(z) / 0.235) ** 4; return [x, y + u * (0.03 * e + 0.018 * Math.sin((x + 0.64) * 5.2) - 0.012), z]; }, root);
+  soft(-0.72, -0.61, 1.22, 1.68, -0.22, 0.22, 0.05, PAD, (x, y, z) => { const v = (y - 1.22) / 0.46, e = (Math.abs(z) / 0.22) ** 4, front = (x + 0.72) / 0.11; return [x - 0.16 * v + 0.03 * front * e - 0.03 * front * Math.sin(v * 3.1) + 0.03, y, z * (1 - 0.16 * v ** 3)]; }, root);
+  for (const z of [-0.09, -0.03, 0.03, 0.09]) tube([V(-0.6, 1.3, z), V(-0.648, 1.4, z), V(-0.69, 1.5, z), V(-0.735, 1.6, z)], 0.0035, DARK, root); for (const z of [-0.1, 0, 0.1]) tube([V(-0.56, 1.272, z), V(-0.4, 1.28, z), V(-0.2, 1.272, z)], 0.0032, DARK, root);
+  for (const s of [-1, 1]) { ext(path([[-0.66, 1.16], [-0.68, 1.3], [-0.66, 1.34, -0.62, 1.34], [-0.52, 1.22], [-0.46, 1.16]], new THREE.Shape()), 0.016, K, root, s * 0.245, 0.005); cyl(0.022, 0.02, S, root, -0.62, 1.25, s * 0.255, 24); } }
 // Cowl, steering wheel, levers
-ext(poly([[0.44, 0.78], [0.38, 1.2], [0.42, 1.24], [0.52, 1.18], [0.58, 0.78]]), 0.92, GLOSS, root, 0, 0.014); ext(poly([[0.4, 1.0], [0.24, 1.32], [0.3, 1.36], [0.46, 1.2]]), 0.13, K, root, 0, 0.015);
-const col = new THREE.Group(); col.position.set(0.245, 1.375, 0); col.rotation.z = rad(27); root.add(col); add(new THREE.TorusGeometry(0.155, 0.014, 12, 44), SEAT, col).rotation.x = Math.PI / 2; for (let i = 0; i < 3; i++) { const o = box(0.15, 0.01, 0.03, G, col, 0.075 * Math.cos(i * 2.094), 0, -0.075 * Math.sin(i * 2.094), 0.002); o.rotation.y = i * 2.094; } cyl(0.035, 0.03, K, col, 0, 0.004).rotation.x = 0; { const k = cyl(0.016, 0.05, K, col, -0.12, 0.04, 0.09); k.rotation.x = 0; }
-const stick = (x, z, h, a, c) => { const g = new THREE.Group(); g.position.set(x, 0.78, z); g.rotation.z = a; root.add(g); cyl(0.008, h, IRON, g, 0, h / 2, 0, 12).rotation.x = 0; cyl(0.017, 0.07, c, g, 0, h + 0.02, 0, 16).rotation.x = 0; return g; };
+ext(poly([[0.46, 0.76], [0.4, 1.17], [0.43, 1.19], [0.5, 0.76]]), 0.9, GLOSS, root, 0, 0.008); ext(poly([[0.47, 0.76], [0.4, 1.0], [0.33, 1.02], [0.3, 0.9], [0.34, 0.76]]), 0.34, PLASTIC, root, 0, 0.02); for (const s of [-1, 1]) for (const y of [0.84, 1.1]) for (const z of [0.1, 0.24, 0.38]) { const q = cyl(0.009, 0.012, S, root, 0.5 - (y - 0.76) * 0.165 - 0.004, y, s * z, 6); q.rotation.set(0, 0, Math.PI / 2); }
+{ const q = print(0.16, 0.1, plate, root); q.position.set(0.463, 1.02, -0.3); q.rotation.set(0, Math.PI / 2, 0); } ext(poly([[0.41, 0.98], [0.22, 1.3], [0.235, 1.35], [0.3, 1.37], [0.47, 1.12]]), 0.12, IRON, root, 0, 0.03); box(0.09, 0.1, 0.24, PLASTIC, root, 0.34, 1.22, 0, 0.02).rotation.z = 0.5; for (const z of [-0.1, 0.1]) box(0.09, 0.012, 0.075, K, root, 0.26, 0.86, z, 0.004).rotation.z = 0.5;
+const col = new THREE.Group(); col.position.set(0.245, 1.375, 0); col.rotation.z = rad(27); root.add(col); add(new THREE.TorusGeometry(0.155, 0.014, 12, 44), SEAT, col).rotation.x = Math.PI / 2; for (let i = 0; i < 3; i++) { const o = box(0.15, 0.01, 0.03, G, col, 0.075 * Math.cos(i * 2.094), 0, -0.075 * Math.sin(i * 2.094), 0.002); o.rotation.y = i * 2.094; } cyl(0.035, 0.03, K, col, 0, 0.004).rotation.x = 0; { const k = add(new THREE.SphereGeometry(0.024, 20, 14), K, col, -0.11, 0.045, 0.09); cyl(0.009, 0.04, K, col, -0.11, 0.02, 0.09, 12).rotation.x = 0; }
+const stick = (x, z, h, a, c) => { const g = new THREE.Group(); g.position.set(x, 0.78, z); g.rotation.z = a; root.add(g); cyl(0.008, h, IRON, g, 0, h / 2, 0, 12).rotation.x = 0; add(new THREE.CapsuleGeometry(0.018, 0.045, 6, 18), c, g, 0, h + 0.02, 0); for (let i = 0; i < 4; i++) cyl(0.03 - i * 0.005, 0.014, SEAT, g, 0, 0.01 + i * 0.014, 0, 20).rotation.x = 0; return g; };
 const levers = [0.26, 0.31, 0.36].map((z) => stick(0.18, z, 0.5, 0.08, K));
 
 // ---- Overhead guard: a thick line followed round each side, joined by cross bars
 const strip = (pts, w) => { const c = new THREE.CatmullRomCurve3(pts.map((p) => V(...p)), false, 'catmullrom', 0.25), n = 70, a = [], b = []; for (let i = 0; i <= n; i++) { const p = c.getPoint(i / n), t = c.getTangent(i / n); a.push([p.x - t.y * w / 2, p.y + t.x * w / 2]); b.unshift([p.x + t.y * w / 2, p.y - t.x * w / 2]); } return poly([...a, ...b]); };
 for (const s of [-1, 1]) {
-  ext(strip([[0.47, 0.76], [0.4, 1.05], [0.2, 1.92], [0.13, 2.05], [0.0, 2.1], [-0.4, 2.1], [-0.86, 2.07]], 0.07), 0.06, GLOSS, root, s * 0.46, 0.012);
-  ext(strip([[-0.86, 1.12], [-0.85, 1.5], [-0.82, 2.06]], 0.075), 0.06, GLOSS, root, s * 0.46, 0.012);
-  const lamp = new THREE.Group(); lamp.position.set(0.31, 1.84, s * 0.49); root.add(lamp); box(0.05, 0.1, 0.11, K, lamp, 0, 0, 0, 0.008); box(0.012, 0.085, 0.095, LAMP, lamp, 0.028, 0, 0, 0.003); box(0.05, 0.065, 0.1, K, lamp, 0.02, -0.11, 0, 0.006); box(0.012, 0.05, 0.085, AMBER, lamp, 0.048, -0.11, 0, 0.003);
-  tube([V(0.27, 1.9, s * 0.48), V(0.34, 1.98, s * 0.53), V(0.36, 2.0, s * 0.55)], 0.008, K, root); box(0.02, 0.13, 0.1, K, root, 0.365, 1.99, s * 0.58, 0.008);
+  ext(strip([[0.47, 0.76], [0.4, 1.05], [0.2, 1.92], [0.13, 2.05], [0.0, 2.1], [-0.4, 2.1], [-0.92, 2.085]], 0.085), 0.075, GLOSS, root, s * 0.46, 0.022);
+  ext(strip([[-0.9, 1.1], [-0.885, 1.5], [-0.83, 2.06]], 0.1), 0.07, GLOSS, root, s * 0.46, 0.02); box(0.16, 0.07, 0.11, GLOSS, root, -0.89, 1.17, s * 0.46, 0.012); for (let i = 0; i < 8; i++) box(0.05, 0.008, 0.003, DARK, root, -0.852 - i * 0.002, 1.94 - i * 0.022, s * 0.4965, 0);
+  for (const q of [lamp(0.27, 2.02, s * 0.47, root, 1.0)]) q.rotation.z = -0.12;
+  { const g = new THREE.Group(); g.position.set(0.335, 1.86, s * 0.47); root.add(g); box(0.05, 0.035, 0.05, K, g, -0.02, 0, 0, 0.006); box(0.045, 0.085, 0.1, K, g, 0.015, 0, 0, 0.014); box(0.012, 0.068, 0.082, AMBER, g, 0.038, 0, 0, 0.005); for (let i = 0; i < 5; i++) box(0.005, 0.06, 0.003, AMBER, g, 0.045, 0, -0.03 + i * 0.015, 0); }
+  tube([V(0.25, 1.94, s * 0.49), V(0.33, 2.05, s * 0.55), V(0.36, 2.02, s * 0.58)], 0.008, K, root); { const q = soft(-0.014, 0.014, -0.075, 0.075, -0.055, 0.055, 0.012, K, null, root); q.position.set(0.365, 1.96, s * 0.6); box(0.003, 0.125, 0.09, S, root, 0.3485, 1.96, s * 0.6, 0.001); }
 }
-for (const x of [-0.84, -0.66, -0.5, -0.34, -0.18, -0.02]) { const o = box(x < -0.8 ? 0.07 : 0.025, 0.05, 0.9, GLOSS, root, x, 2.1, 0, 0.006); o.rotation.z = -0.35; } box(0.06, 0.05, 0.9, GLOSS, root, 0.135, 2.04, 0, 0.008);
+soft(-0.93, -0.26, 2.075, 2.125, -0.44, 0.44, 0.02, GLOSS, null, root); for (let i = 0; i < 3; i++) soft(-0.86, -0.34, 2.115, 2.137, -0.3 + i * 0.24, -0.18 + i * 0.24, 0.01, GLOSS, null, root);
+for (const [x, y] of [[-0.17, 2.1], [-0.07, 2.098], [0.03, 2.085], [0.12, 2.045], [0.19, 1.985]]) { const o = box(0.05, 0.022, 0.9, GLOSS, root, x, y, 0, 0.006); o.rotation.z = x > 0.05 ? -0.75 : -0.35; }
 
-// ---- Beacon, tail lamps, mirrors, extinguisher, belt, plate and grab handles
-const flash = beacon(root, -0.62, 2.14, 0.3, 1.15), REDL = mat('#7d0b10', 0.15, { clean: true, clearcoat: 1, emissive: '#ff1a10', emissiveIntensity: 0 }), WHITEL = mat('#e9edf0', 0.1, { clean: true, clearcoat: 1, emissive: '#ffffff', emissiveIntensity: 0 });
-for (const s of [-1, 1]) { box(0.03, 0.2, 0.09, K, root, -1.437, 0.98, s * 0.42, 0.006); box(0.012, 0.07, 0.07, REDL, root, -1.455, 1.03, s * 0.42, 0.003); box(0.012, 0.05, 0.07, WHITEL, root, -1.455, 0.965, s * 0.42, 0.003); box(0.012, 0.035, 0.07, AMBER, root, -1.455, 0.917, s * 0.42, 0.003); tube([V(0.12, 1.75, s * 0.5), V(0.1, 1.79, s * 0.535), V(0.06, 1.8, s * 0.54), V(-0.02, 1.5, s * 0.5)].slice(0, 3), 0.01, K, root); }
-{ const RD = mat('#c1121b', 0.3, { clearcoat: 0.8 }); cyl(0.05, 0.27, RD, root, -0.86, 1.42, 0.55, 28).rotation.x = 0; add(new THREE.SphereGeometry(0.05, 24, 12, 0, 6.283, 0, 1.571), RD, root, -0.86, 1.555, 0.55); cyl(0.016, 0.05, K, root, -0.86, 1.62, 0.55, 14).rotation.x = 0; box(0.07, 0.014, 0.022, K, root, -0.835, 1.65, 0.55, 0.003); box(0.004, 0.1, 0.06, LAMP, root, -0.909, 1.42, 0.55, 0.001); for (const y of [1.34, 1.5]) { const o = cyl(0.053, 0.016, K, root, -0.86, y, 0.55, 28); o.rotation.x = 0; } }
-box(0.012, 0.09, 0.36, YEL, root, -1.442, 0.58, 0, 0.003); for (let i = 0; i < 6; i++) box(0.014, 0.045, 0.02, K, root, -1.443, 0.58, -0.13 + i * 0.052, 0);
-tube([V(-0.6, 1.26, 0.24), V(-0.45, 1.27, 0.16), V(-0.32, 1.26, 0.04)], 0.014, mat('#e0601a', 0.8), root); box(0.06, 0.03, 0.045, P, root, -0.29, 1.255, 0.02, 0.005);
-for (const s of [-1, 1]) tube([V(0.3, 1.45, s * 0.5), V(0.34, 1.45, s * 0.52), V(0.41, 1.15, s * 0.52), V(0.4, 1.13, s * 0.5)], 0.011, YEL, root);
-tube([V(-1.3, 1.1, -0.35), V(-1.33, 1.22, -0.36), V(-1.42, 1.27, -0.36)], 0.028, IRON, root);
+// ---- Tail lamps, tow pin, belt and grab handles
+const REDL = mat('#7d0b10', 0.15, { clean: true, clearcoat: 1, emissive: '#ff1a10', emissiveIntensity: 0 }), WHITEL = mat('#e9edf0', 0.1, { clean: true, clearcoat: 1, emissive: '#ffffff', emissiveIntensity: 0 });
+for (const s of [-1, 1]) { box(0.03, 0.2, 0.09, K, root, -1.415, 0.98, s * 0.28, 0.006); box(0.012, 0.07, 0.07, REDL, root, -1.433, 1.03, s * 0.28, 0.003); box(0.012, 0.05, 0.07, WHITEL, root, -1.433, 0.965, s * 0.28, 0.003); box(0.012, 0.035, 0.07, AMBER, root, -1.433, 0.917, s * 0.28, 0.003); }
+cyl(0.02, 0.28, S, root, -1.425, 0.44, 0, 20).rotation.x = 0; cyl(0.032, 0.02, S, root, -1.425, 0.585, 0, 20).rotation.x = 0;
+tube([V(-0.6, 1.3, 0.24), V(-0.45, 1.3, 0.16), V(-0.32, 1.295, 0.04)], 0.012, mat('#e0601a', 0.8), root); box(0.06, 0.03, 0.045, K, root, -0.29, 1.295, 0.02, 0.005);
+for (const s of [-1, 1]) tube([V(0.3, 1.45, s * 0.5), V(0.34, 1.45, s * 0.52), V(0.41, 1.15, s * 0.52), V(0.4, 1.13, s * 0.5)], 0.011, K, root);
 
 // ---- Mast. Tilts about its foot; the inner frame rises at half the speed of the carriage
 const MX = 0.86, MY = 0.3, mast = new THREE.Group(); mast.position.set(MX, MY, 0); root.add(mast);
 for (const s of [-1, 1]) {
   box(0.125, 1.92, 0.05, GLOSS, mast, 0, 0.8, s * 0.35, 0.006); box(0.02, 1.92, 0.085, GLOSS, mast, -0.055, 0.8, s * 0.325, 0.004); box(0.02, 1.92, 0.085, GLOSS, mast, 0.053, 0.8, s * 0.325, 0.004);
-  box(0.002, 0.13, 0.07, STICK, mast, 0.0645, 1.25, s * 0.325, 0.0005);
+  { const q = print(0.06, 0.14, (x, w, h) => { x.fillStyle = '#f6c200'; x.fillRect(0, 0, w, h); x.fillStyle = '#f4f5f5'; x.fillRect(w * 0.05, h * 0.17, w * 0.9, h * 0.81); x.fillStyle = '#14171a'; x.fillRect(w * 0.14, h * 0.05, w * 0.72, h * 0.06); for (const y of [0.36, 0.76]) { x.lineWidth = w * 0.07; x.strokeStyle = '#14171a'; x.beginPath(); x.moveTo(w * 0.42, h * (y - 0.09)); x.lineTo(w * 0.5, h * y); x.lineTo(w * 0.44, h * (y + 0.1)); x.moveTo(w * 0.5, h * y); x.lineTo(w * 0.66, h * (y + 0.04)); x.stroke(); x.strokeStyle = '#d3222a'; x.beginPath(); x.arc(w * 0.5, h * y, w * 0.33, 0, 7); x.stroke(); x.beginPath(); x.moveTo(w * 0.27, h * y - w * 0.23); x.lineTo(w * 0.73, h * y + w * 0.23); x.stroke(); } }, mast); q.position.set(0.0655, 1.25, s * 0.325); q.rotation.y = Math.PI / 2; }
+  ext(path(rr(-0.09, 0.07, -0.16, 0.2, 0.06), new THREE.Shape()), 0.03, GLOSS, mast, s * 0.385, 0.008); cyl(0.034, 0.03, S, mast, -0.01, 0.1, s * 0.405, 28); for (const y of [-0.1, 0.5, 1.55]) cyl(0.011, 0.02, S, mast, 0, y, s * 0.38, 6);
   ext(poly([[-0.2, -0.06], [-0.2, 0.05], [0.05, 0.1], [0.05, -0.1]]), 0.04, K, mast, s * 0.29, 0.006);
   cyl(0.05, 0.1, G, mast, -0.13, 0.0, s * 0.3);
 }
@@ -180,10 +199,10 @@ function draw(t) {
   // It dips when it brakes, sits back when it pulls away, and settles as it takes the weight
   const e = 0.004, pace = (u) => { u = Math.min(1 - e, Math.max(e, u)); return (rolled(u + e) - rolled(u - e)) / (2 * e * SECONDS); }, push = (pace(t + 0.006) - pace(t - 0.006)) / (0.012 * SECONDS), sec = t * SECONDS;
   root.rotation.order = 'YXZ'; root.rotation.z = Math.max(-0.014, Math.min(0.014, 0.011 * push)) - (carried ? 0.004 : 0) - 0.005 * jolt(t, 0.085, SECONDS, 8) + 0.005 * jolt(t, 0.43, SECONDS, 8); root.position.y = 0.0008 * Math.sin(sec * 58);
-  flash(sec); REDL.emissiveIntensity = push * Math.sign(pace(t) || 1) < -0.12 || Math.abs(pace(t)) < 0.02 ? 1.1 : 0.12; WHITEL.emissiveIntensity = pace(t) < -0.03 ? 1 : 0;
+  REDL.emissiveIntensity = push * Math.sign(pace(t) || 1) < -0.12 || Math.abs(pace(t)) < 0.02 ? 1.1 : 0.12; WHITEL.emissiveIntensity = pace(t) < -0.03 ? 1 : 0;
   const v = (f) => Math.max(-1, Math.min(1, (f(Math.min(1, t + 0.003)) - f(Math.max(0, t - 0.003))) * 40)); levers[0].rotation.z = 0.08 + 0.16 * v(height); levers[1].rotation.z = 0.08 + 1.2 * v(lean);
   const topY = 1.62 + inner.position.y, low = carriage.position.y + 0.55; chains.forEach((o) => { o.scale.y = Math.max(0.05, topY - low); o.position.y = (topY + low) / 2; });
-  scene.updateMatrixWorld(true); smoke(t, at(root, -1.44, 1.28, -0.36), 0.2 + 0.35 * Math.min(1, Math.abs(pace(t))) + 0.3 * Math.abs(v(height)), [-0.05, 0.34, 0]);
+  scene.updateMatrixWorld(true); smoke(t, at(root, -1.47, 0.5, -0.2), 0.2 + 0.35 * Math.min(1, Math.abs(pace(t))) + 0.3 * Math.abs(v(height)), [-0.05, 0.34, 0]);
   [-1, 1].forEach((s, i) => { aim(lift[i], at(mast, -0.085, -0.1, s * 0.27), at(mast, -0.085, 1.66 + inner.position.y, s * 0.27), 1.55); aim(tilt[i], at(root, 0.32, 0.66, s * 0.3), at(mast, -0.08, 0.42, s * 0.3), 0.26); });
   shoot(cam);
 }

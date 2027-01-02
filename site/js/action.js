@@ -5,14 +5,14 @@ import { working } from './turn.js';
 const rad = THREE.MathUtils.degToRad, mix = (a, b, u) => a + (b - a) * u, clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), smooth = (u) => u * u * (3 - 2 * u), phone = matchMedia('(max-width: 48rem)').matches;
 // r: how far away the backdrop stands. tall: its height. Both in metres, and the same as it was drawn with
 const PLACES = { site: [9.3, 7.2, 'earth'], yard: [15, 11.5, 'stone'], depot: [15, 11.5, 'concrete'], field: [15, 11.5, 'grass'], quarry: [15, 11.5, 'quarry'] };
-const UNIT = 1 / 0.58; // the diggers are drawn with 1 unit to 0.58 m, everything else with 1 unit to 1 m
 
 // ---- What each machine does. Each step: title, fact, seconds, what to draw (u runs from 0 to 1), and the camera: degrees round, closeness
-const digger = (file, make, f, lamps) => ({ place: 'site', unit: UNIT, aim: [1.25, 1.2, 0], wide: 3.7, high: 2.75, tilt: 11, load: async (c) => (await import(`./${file}.js`))[make](c, (await import('./dig-cycle.js')).digCycle(15)),
+// size: how many metres one unit stands for, so a big digger looks big beside the fence. The largest work in the quarry, which has room for them
+const digger = (file, make, f, lamps, { place = 'site', size = 0.58, high = 2.75, mid = 1.2 } = {}) => ({ place, unit: 1 / size, aim: [1.25, mid, 0], wide: 3.7, high, tilt: 11, load: async (c) => (await import(`./${file}.js`))[make](c, (await import('./dig-cycle.js')).digCycle(15)),
   steps: (rig) => { const go = (a, b) => (u) => rig.draw(mix(a, b, u)), pose = (...p) => (u) => { const k = clamp(u * 1.12) * (p.length - 1), i = Math.min(p.length - 2, Math.floor(k)), v = smooth(k - i); rig.draw(0, p[i].map((n, j) => mix(n, p[i + 1][j], v))); };
     return [...(f.up ? [['Reaching up', `Reaches up to ${f.up}`, 3.4, pose(rig.start, rig.up), 14, 0.94]] : []), ['Reaching out', `Reaches ${f.reach}`, 5, pose(f.up ? rig.up : rig.start, rig.far, rig.far, rig.start), -8, 1],
       ['Digging', `Digs down to ${f.digs}`, 5, go(0, 0.335), -26, 1.2], ['Lifting and turning', f.weight && `Weighs ${f.weight}`, 3.9, go(0.335, 0.6), -4, 1.06], ['Tipping', f.tips ? `Tips from ${f.tips}` : 'Empties onto a heap or trailer', 2.6, go(0.6, 0.775), 24, 1.12], ['Turning back', f.engine, 3.3, go(0.775, 0.9999), 8, 1], ...(lamps ? [['Work lights', 'For early starts and late finishes', 6, go(0, 0.4), -20, 1.1, 1]] : [])]; } });
-const loader = (file, make, f, lamps) => ({ place: 'yard', unit: 1, aim: [0.86, 0.72, 0], wide: 2.45, high: 1.72, tilt: 12, load: async (c) => (await import(`./${file}.js`))[make](c, true),
+const loader = (file, make, f, lamps) => ({ place: 'yard', unit: 1, aim: [0.86, 0.86, 0], wide: 2.45, high: 1.86, tilt: 12, load: async (c) => (await import(`./${file}.js`))[make](c, true),
   steps: (rig) => { const go = (a, b) => (u) => rig.draw(mix(a, b, u)); return [['Filling the bucket', `Carries up to ${f.load}`, 4.1, go(0, 0.29), -18, 1.12], ['Lifting and turning', f.power, 4.1, go(0.29, 0.615), 6, 1], ['Tipping', `Unloads from up to ${f.high}`, 2, go(0.615, 0.76), 26, 1], ['Going back for more', f.runs ?? 'On rubber tracks', 3.2, go(0.76, 0.9999), 4, 1], ...(lamps ? [['Work lights', lamps, 6, go(0, 0.42), -12, 1.06, 1]] : [])]; } });
 const MACHINES = {
   he10b: digger('excavator', 'createHE10B', { digs: '1.2 m', reach: '2.45 m', weight: '980 kg', engine: '7.5 kW diesel engine' }),
@@ -24,11 +24,11 @@ const MACHINES = {
   r15: digger('excavator', 'createR15', { up: '3.05 m', digs: '1.81 m', reach: '3.27 m', tips: '2.28 m high', weight: '1,445 kg', engine: 'Kubota D722, 10.2 kW' }, true),
   r15cab: digger('excavator', 'createR15Cab', { up: '3.05 m', digs: '1.81 m', reach: '3.27 m', tips: '2.28 m high', weight: '1,500 kg', engine: 'Kubota D722, 10.2 kW' }, true),
   r18: digger('excavator', 'createR18', { up: '3.34 m', digs: '2.63 m', reach: '3.98 m', tips: '2.05 m high', weight: '1,848 kg', engine: 'Kubota D902, 11.8 kW' }, true),
-  r22: digger('excavator', 'createR22', { up: '3.76 m', digs: '2.29 m', reach: '4.14 m', tips: '2.5 m high', weight: '2,439 kg', engine: 'Kubota D1105, 17.1 kW' }, true),
-  r32: digger('excavator', 'createR32', { up: '4.56 m', digs: '2.83 m', reach: '4.83 m', tips: '3.18 m high', weight: '3,219 kg', engine: 'Kubota V1505, 17.1 kW' }, true),
-  r57: digger('excavator', 'createR57', { up: '5.81 m', digs: '3.79 m', reach: '6.16 m', tips: '4.08 m high', weight: '5,775 kg', engine: 'Kubota V2607, 35.5 kW' }, true),
-  r65: digger('excavator', 'createR65', { up: '5.08 m', digs: '4.1 m', reach: '6.43 m', tips: '3.2 m high', weight: '6,560 kg', engine: 'Kubota V2607, 35 kW' }, true),
-  r82: digger('excavator', 'createR82', { up: '6.38 m', digs: '4.02 m', reach: '6.7 m', tips: '4.39 m high', weight: '8,275 kg', engine: 'Yanmar 4TNV94L, 36.2 kW' }, true),
+  r22: digger('excavator', 'createR22', { up: '3.76 m', digs: '2.29 m', reach: '4.14 m', tips: '2.5 m high', weight: '2,439 kg', engine: 'Kubota D1105, 17.1 kW' }, true, { size: 0.85 }),
+  r32: digger('excavator', 'createR32', { up: '4.56 m', digs: '2.83 m', reach: '4.83 m', tips: '3.18 m high', weight: '3,219 kg', engine: 'Kubota V1505, 17.1 kW' }, true, { size: 0.9, mid: 1.78, high: 3.5 }),
+  r57: digger('excavator', 'createR57', { up: '5.81 m', digs: '3.79 m', reach: '6.16 m', tips: '4.08 m high', weight: '5,775 kg', engine: 'Kubota V2607, 35.5 kW' }, true, { place: 'quarry', size: 1.2, mid: 1.32 }),
+  r65: digger('excavator', 'createR65', { up: '5.08 m', digs: '4.1 m', reach: '6.43 m', tips: '3.2 m high', weight: '6,560 kg', engine: 'Kubota V2607, 35 kW' }, true, { place: 'quarry', size: 1.2, mid: 1.32 }),
+  r82: digger('excavator', 'createR82', { up: '6.38 m', digs: '4.02 m', reach: '6.7 m', tips: '4.39 m high', weight: '8,275 kg', engine: 'Yanmar 4TNV94L, 36.2 kW' }, true, { place: 'quarry', size: 1.3, high: 3.7, mid: 2 }),
   r480: loader('loader', 'createLoader', { load: '450 kg', high: '1.8 m', power: '17 kW petrol engine' }, 'Lights and horn fitted'),
   r420: loader('r420', 'createR420', { load: '250 kg', high: '1.58 m', power: '8.5 kW petrol engine' }),
   rs03: loader('skid', 'createRS03', { load: '102 kg', high: '1.55 m', power: '8.4 kW petrol engine' }),
