@@ -612,5 +612,5 @@ a[href^="tel:"] { white-space: nowrap; }
 
 /* The London page, and the tips beside the contact and viewing forms */
 .fit { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 2rem var(--col); align-items: start; } .fit { margin-top: 1.5rem; } .fit h3 { padding-top: 0.5rem; font-size: 1.125rem; }
-.fit .ticks, .tips .ticks { columns: 1; margin-top: 0.75rem; } .widths td { white-space: nowrap; } .after { margin-top: 1.5rem; } .tips { margin-top: 2.5rem; } .contact > .wrap > :not(.sheet) h2 { font-size: 1.5rem; } .contact .tips h2 { font-size: var(--h3); } .tips p { margin-top: 0.5rem; } .tips .ticks + p { margin-top: 1rem; }
+.fit .ticks, .tips .ticks { columns: 1; margin-top: 0.75rem; } .widths td { white-space: nowrap; } .after:not(.sides *) { margin-top: 1.5rem; } .tips { margin-top: 2.5rem; } .contact > .wrap > :not(.sheet) h2 { font-size: 1.5rem; } .contact .tips h2 { font-size: var(--h3); } .tips p { margin-top: 0.5rem; } .tips .ticks + p { margin-top: 1rem; }
 @media (max-width: 56rem) { .fit { grid-template-columns: minmax(0, 1fr); } } @media (max-width: 24rem) { .widths td { white-space: normal; } }

@@ -183,7 +183,7 @@
    {
     "kind": "photo",
     "title": "Checked by us, kept in the UK",
-    "text": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe sell from London, and we’re the authorised UK supplier for Rippa.",
+    "text": "We visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe sell from London, and we’re the authorised UK supplier for Rippa.\n\n[See our reviews on Trustpilot](https://uk.trustpilot.com/review/sebmm.co.uk).",
     "button": {
      "label": "Arrange a viewing",
      "to": "viewing"
@@ -289,6 +289,10 @@
        "to": "about"
       },
       {
+       "label": "Reviews on Trustpilot",
+       "to": "https://uk.trustpilot.com/review/sebmm.co.uk"
+      },
+      {
        "label": "Contact",
        "to": "contact"
       }
@@ -350,7 +354,7 @@
    "seo": "About Us",
    "text": "New machines, sold from London.",
    "heading": "Checked by us, kept in the UK",
-   "story": "We’re SEBMM Limited, and we sell new mini diggers, skid steer loaders, tractors and attachments from London. Our customers can come and see a machine first, and we deliver across the UK.\n\nWe visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa. We also sell Huawai and Titan machines, and used excavators up to 40 tons.\n\nNot sure what you need? Tell us about the job, your access and how deep you need to dig, and we’ll suggest a machine. [See our mini diggers in London](mini-diggers-london.html).",
+   "story": "We’re SEBMM Limited, and we sell new mini diggers, skid steer loaders, tractors and attachments from London. Our customers can come and see a machine first, and we deliver across the UK.\n\nWe visit the factories in person to check every product meets our standard, and our regular stock is kept here in the UK.\n\nWe’re the authorised UK supplier for Rippa. We also sell Huawai and Titan machines, and used excavators up to 40 tons.\n\n[See our reviews on Trustpilot](https://uk.trustpilot.com/review/sebmm.co.uk).\n\nNot sure what you need? Tell us about the job, your access and how deep you need to dig, and we’ll suggest a machine. [See our mini diggers in London](mini-diggers-london.html).",
    "visit": "See one in London",
    "visit_text": "Viewings are by appointment. Tell us which machine you’d like to look at, and we’ll agree a time and send you the address.",
    "find": "Where and when",
@@ -1906,6 +1910,100 @@
     "Garden projects"
    ],
    "specs_note": "These are Rippa’s published figures for the R15-4 Eco. Rippa makes other versions too. Ask us to confirm them before you order."
+  },
+  {
+   "slug": "rippa-r15-eco-glass-cab",
+   "search": "Rippa R15 Eco Glass Cab 1.5 Ton Mini Digger for Sale",
+   "section": "diggers",
+   "in_stock": true,
+   "name": "Rippa R15 Eco Glass Cab",
+   "kind": "Mini Excavator",
+   "gist": "The R15 Eco with a closed glass cab, for working in all weathers.",
+   "price": 9500,
+   "description": "The R15 Eco with a closed glass cab, to keep the wind and rain off while you work. It digs down to 1.81 m and reaches 3.27 m.\n\nThe tracks extend from 900 to 1,200 mm, so you can go in narrow, then widen them to keep steady. The engine is a three-cylinder Kubota.",
+   "photos": [
+    {
+     "src": "img/rippa-r15-cab-white.webp",
+     "text": "R15 Eco with a glass cab (Rippa’s picture)"
+    }
+   ],
+   "specs": [
+    [
+     "Width",
+     "983 mm"
+    ],
+    [
+     "Weight",
+     "About 1,500 kg"
+    ],
+    [
+     "Digs to",
+     "1.81 m"
+    ],
+    [
+     "Reach",
+     "3.27 m"
+    ],
+    [
+     "Reaches up to",
+     "3.05 m"
+    ],
+    [
+     "Tips at",
+     "2.28 m high"
+    ],
+    [
+     "Transport height",
+     "2.36 m"
+    ],
+    [
+     "Transport length",
+     "2,321 mm"
+    ],
+    [
+     "Track width",
+     "Adjusts from 900 to 1,200 mm"
+    ],
+    [
+     "Digging force",
+     "10.4 kN"
+    ],
+    [
+     "Standard bucket",
+     "400 mm wide"
+    ],
+    [
+     "Roof",
+     "Closed glass cab"
+    ],
+    [
+     "Engine",
+     "Kubota D722, 10.2 kW"
+    ],
+    [
+     "Speeds",
+     "Two, up to 1.5 and 2.5 km/h"
+    ],
+    [
+     "Slopes",
+     "Up to 30%"
+    ],
+    [
+     "Fuel tank",
+     "20 litres"
+    ],
+    [
+     "Warranty",
+     "12 months"
+    ]
+   ],
+   "comes": [],
+   "good_for": [
+    "Levelling ground",
+    "Landscaping",
+    "Garden projects"
+   ],
+   "specs_note": "Sizes and performance are Rippa’s published figures for the R15 Eco. The weight is approximate, so ask us to confirm it before you tow."
   },
   {
    "slug": "rippa-r18-pro",

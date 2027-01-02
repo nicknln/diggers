@@ -195,7 +195,7 @@ class Site:
 
     def href(self, to):
         """Where a link named in content.json goes."""
-        return {"quote": "enquire.html"}.get(to, to + ".html")
+        return to if to.startswith("https://") else {"quote": "enquire.html"}.get(to, to + ".html")
 
     def price(self, m):
         return "Sold" if m["sold"] else f'{"From " if len(prices(m)) > 1 else ""}{pounds(min(prices(m)))} + VAT' if prices(m) else "Ask for the price"
