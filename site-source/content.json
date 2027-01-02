@@ -367,7 +367,7 @@
      "New mini diggers for sale in the UK, from micro diggers under 750 mm wide to 3.2 ton machines. Compare prices, widths and digging depths."
     ],
     "text": "Also called mini diggers. New machines from 747 kg to 3.2 tons, with delivery across the UK.",
-    "share": "img/share-hero.jpg",
+    "share": "img/share-hero-2.jpg",
     "jobs_title": "Which mini digger suits your job?",
     "jobs_text": "Start with the narrowest gap it has to get through, then check how deep you need to dig.",
     "jobs": [
@@ -824,7 +824,7 @@
     "Mini Diggers for Sale in London",
     "New mini diggers for sale in London, from {low}. Compare widths for narrow access, arrange a viewing, and collect or have it delivered."
    ],
-   "share": "img/share-hero.jpg",
+   "share": "img/share-hero-2.jpg",
    "prices": [
     "Mini Diggers and prices",
     "These are the ones with a price on the website. Each comes with a 12-month warranty."
@@ -1438,6 +1438,7 @@
   },
   {
    "slug": "rippa-r10-kubota",
+   "share_text": "Blue Rippa R10 mini excavator from the front (Rippa’s picture)",
    "search": "Rippa R10 Kubota 1 Ton Mini Digger for Sale",
    "section": "diggers",
    "in_stock": true,
@@ -3362,6 +3363,7 @@
   },
   {
    "slug": "forklift",
+   "share_text": "Red Titan 2.5 ton forklift in the yard, with its forks lowered",
    "search": "Titan 2.5 Ton Diesel Forklift for Sale",
    "section": "other",
    "in_stock": true,

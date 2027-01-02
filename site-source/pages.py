@@ -310,7 +310,7 @@ class Site:
     def shell(self, path, title, desc, body, section="", script="", image="", trail=(), facts=(), image_text=""):
         body = (self.crumbs(*trail) if trail else "") + body
         numbers = [f"{n} {e(self.d[k])}" for n, k in (("Company no.", "company_no"), ("VAT no.", "vat_no"), ("Registered office:", "registered_office")) if self.d[k]]
-        url, share = address(path), e(URL + (image or "img/share-hero.jpg"))
+        url, share = address(path), e(URL + (image or "img/share-hero-2.jpg"))
         steps = [("Home", URL), *((label, address(to) if to else url) for label, to in trail)]
         facts = [*facts, *([{"@type": "BreadcrumbList", "itemListElement": [{"@type": "ListItem", "position": i + 1, "name": unescape(label), "item": to} for i, (label, to) in enumerate(steps)]}] if trail else [])]
         facts = f'<script type="application/ld+json">{json.dumps({"@context": "https://schema.org", "@graph": facts}, ensure_ascii=False, separators=(",", ":")).replace("<", chr(92) + "u003c")}</script>' if facts else ""
@@ -354,8 +354,9 @@ class Site:
 
     def preview(self, m):
         """The picture shown when a machine's page is shared: 1200 by 630, and a .jpg because some apps can't show .webp."""
-        name = f'img/share-{m["slug"]}.jpg'
-        return name if (SITE / name).exists() else ""
+        # A changed picture gets a new name (-2), or people who have seen the old one keep getting it
+        names = [f'img/share-{m["slug"]}{n}.jpg' for n in ("-2", "")]
+        return next((x for x in names if (SITE / x).exists()), "")
 
     def search_box(self):
         """The search that opens from the menu. find.js fills in the results."""
@@ -636,7 +637,7 @@ class Site:
     <div class="acts"><a class="btn yellow" href="enquire.html{"" if sold else "?about=" + quote(m["name"])}">{"Ask what’s in stock" if sold else e(self.c["item_page"]["button"])}</a><div class="duo"><a class="btn call" href="{self.tel}" aria-label="Call us on {self.phone}">{icon("phone")}Call us</a><a class="btn wa-solid" href="{wa}">{icon("whatsapp")}WhatsApp</a></div></div>{"" if sold else f'<p class="ring-back">{self.phone}, or <a href="callback.html?about={quote(m[NAME])}">request a call back</a></p>{self.postcode(m[NAME])}'}{paper}
     {jobs}<p class="how"><a href="delivery.html">Delivery and how to order</a></p></div>
   <div class="more-about"><h2 class="vh">About the {name}</h2><p class="lines">{text}</p>{extra}</div></section>
-{both}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/see.js"></script><script src="js/spin.js"></script>' if spin else ""), self.preview(m), (("Machines", "machines.html"), *([(self.name[s], SECTIONS[s])] if len(self.by[s]) > 1 else []), (name, "")), [self.product(m)], photos[0]["text"] if photos else "")
+{both}{more}{dock}{follow}''', s, ('<script src="js/lightbox.js"></script><script src="js/gallery.js"></script>' if photos else "") + ('<script src="js/see.js"></script><script src="js/spin.js"></script>' if spin else ""), self.preview(m), (("Machines", "machines.html"), *([(self.name[s], SECTIONS[s])] if len(self.by[s]) > 1 else []), (name, "")), [self.product(m)], m.get("share_text") or (photos[0]["text"] if photos else ""))
 
     def enquire(self):
         live = [m for m in self.all if not m["sold"]]
