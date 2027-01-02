@@ -9,11 +9,12 @@ import { outdoors } from './sky.js';
 import { details, engrave } from './labels.js';
 import { createPerson } from './person.js';
 import { createRemote } from './remote.js';
+import { createSoil, tipAt, dropAt } from './tipper-soil.js';
 
 const SECONDS = 24, TIP = 48;
 
 export function createPlatform(canvas, worked = false) {
-const stage = createStage(canvas), { scene, sun, render, mat, V, K, T, G, S, DIRT, add, poly, ext, box, cyl, tube, rad, ease, hash, fbm, crumbs, put, heapOf, patch, jolt } = stage;
+const stage = createStage(canvas), { scene, sun, render, mat, V, K, T, G, S, DIRT, add, poly, ext, box, cyl, tube, rad, ease, patch, jolt } = stage;
 const { print, hose } = details({ mat, add, tube });
 sun.shadow.normalBias = 0.008;
 const P = mat('#2f3f1c', 0.36, { clearcoat: 0.45, clearcoatRoughness: 0.2 }), FLOOR = mat('#2f3f1c', 0.62, { specularIntensity: 0.5 }), BK = mat('#0b0d0f', 0.46, { clearcoat: 0.3, clearcoatRoughness: 0.3, specularIntensity: 0.6 }), IRON = mat('#1b1e21', 0.6), ALLOY = mat('#b7bcc0', 0.38, { metalness: 0.7 }), STEEL = mat('#c9cdcf', 0.4, { metalness: 0.45 }), CHROME = mat('#dfe3e6', 0.13, { metalness: 1 }),
@@ -109,22 +110,13 @@ if (!worked) return rig;
 // Someone works it by remote, standing well clear on the side it doesn't tip to
 const person = createPerson(stage, ground), STAND = [1.42, -1.5]; person.group.position.set(STAND[0], 0, STAND[1]);
 const FACE = Math.PI - 0.62; person.group.rotation.y = FACE; const watch = (x, drive, side, tip) => { const to = -Math.atan2(-STAND[1], x - STAND[0]) - FACE; person.pose({ look: clamp(Math.atan2(Math.sin(to), Math.cos(to)), -0.9, 0.9), nod: 0.24, left: [drive, side], right: [drive || tip, 0] }); };
-const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), NX = 60, NZ = 44, L2 = BL - 0.08, D2 = W2 - 0.08, sg = new THREE.PlaneGeometry(1, 1, NX, NZ), sp = sg.attributes.position, su = sg.attributes.uv, soil = add(sg, DIRT, bed), BITS = 150, bits = crumbs(BITS, bed), grid = []; DIRT.side = THREE.DoubleSide;
-for (let i = 0; i < sp.count; i++) { const u = sp.getX(i) + 0.5, v = 0.5 - sp.getY(i), x = (u - 0.5) * L2, z = -0.04 - (1 - v) * D2; grid.push([u, v, x, z]); su.setXY(i, x * 1.2, z * 1.2); }
-const top = (u, v, gone, open) => { const face = clamp((1 - v) * (60 - 56.4 * open)), lean = face * face * (3 - 2 * face); // with the side down, the soil slumps to a slope
-  const e = Math.min(1, Math.min(u, 1 - u) * 7), w = Math.min(1, Math.min(v, 1 - v) * 7), k = Math.min(e, w), full = 0.2 + 0.11 * Math.sqrt(Math.max(0, k)) * (0.75 + 0.5 * fbm(u * 6 + 3, v * 5)); const slide = clamp(1 - gone * 1.15 * (1.5 - v * 0.55)); return 0.044 + full * slide * (v > 0.5 ? lean : 1); }; // the high side empties first
-let had = ''; const setSoil = (gone, open) => { const now = gone + ' ' + open; soil.visible = bits.visible = gone < 0.995; if (!soil.visible || now === had) return; had = now; grid.forEach(([u, v, x, z], i) => sp.setXYZ(i, x, top(u, v, gone, open), z)); sp.needsUpdate = true; sg.computeVertexNormals(); for (let i = 0; i < BITS; i++) { const u = 0.04 + 0.92 * hash(i, 1), v = 0.04 + 0.92 * hash(i, 2), y = top(u, v, gone, open), size = 0.005 + 0.02 * hash(i, 3) ** 3; put(bits, i, (u - 0.5) * L2, y + size * 0.3, -0.04 - (1 - v) * D2, y < 0.06 ? 0 : size); } bits.instanceMatrix.needsUpdate = true; };
-const HZ0 = 1.18, heap = heapOf({ parent: ground, x: BX0, z: HZ0, seed: 5, count: 420, rx: 0.86, rz: 0.6, h: 0.4, grain: 0.7 });
-const FALL = 760, falling = crumbs(FALL, ground), START = 0.4, END = 0.56, drops = Array.from({ length: FALL }, (_, i) => ({ s: START + (END - START) * (hash(i, 41) + hash(i, 46)) / 2, x: BX0 + 1.14 * (hash(i, 42) - 0.5), v: 0.7 + 0.6 * hash(i, 44), w: -0.3 - 0.4 * hash(i, 47), size: 0.006 + 0.03 * hash(i, 45) ** 2.8 })), ROLL = 110, rolling = crumbs(ROLL, ground);
-const AWAY = -1.9, tipAt = (t) => ease(t, 0.33, 0.47) - ease(t, 0.62, 0.74), dropAt = (t) => ease(t, 0.23, 0.31) - ease(t, 0.76, 0.83), goneAt = (t) => ease(t, START - 0.01, END), xAt = (t) => AWAY * (1 - ease(t, 0.01, 0.2)) - AWAY * 1.0 * ease(t, 0.85, 0.995);
-const grown = (t) => 0.001 + 0.999 * ease(t, START + 0.015, END + 0.03) ** 0.6;
+const clamp = (v, a = 0, b = 1) => Math.min(b, Math.max(a, v)), AWAY = -1.9, xAt = (t) => AWAY * (1 - ease(t, 0.01, 0.2)) - AWAY * ease(t, 0.85, 0.995);
+const soil = createSoil({ stage, ground, tray: { x: BX0, y: FY + 0.045, z: HZ, wide: BL - 0.066, deep: W2 - 0.034 }, phone: matchMedia('(max-width: 48rem)').matches });
 const cam = new THREE.PerspectiveCamera(22, 4 / 3, 0.1, 100); cam.position.set(4, 3, 9); cam.lookAt(0, 0.5, 0);
-const draw = (t) => { t = clamp(t, 0, 0.9999); const x = xAt(t); root.position.set(x, 0, 0); root.rotation.z = -0.006 * jolt(t, 0.2, SECONDS, 8); roll(x); pose({ drop: dropAt(t), tip: tipAt(t) }); setSoil(goneAt(t), ease(t, 0.235, 0.31)); watch(x, clamp((xAt(t + 0.004) - xAt(t - 0.004)) * 30, -1, 1), 0, clamp((tipAt(t + 0.004) - tipAt(t - 0.004)) * 25, -1, 1)); const k = grown(t); heap.group.visible = k > 0.01; heap.group.scale.set(0.5 + 0.5 * k, k, 0.5 + 0.5 * k);
-  scene.updateMatrixWorld(true); drops.forEach((d, i) => { const age = (t - d.s) * SECONDS; let size = 0, y = 0, z = 0; if (age > 0 && age < 0.9) { const a = rad(TIP * tipAt(d.s)), y0 = FY + 0.045 + 0.07 * Math.cos(a); z = HZ + 0.07 * Math.sin(a) + d.v * age * 0.8; y = y0 + d.w * age - 4.6 * age * age; if (y > heap.height(d.x - BX0, z - HZ0) * k) size = d.size; } put(falling, i, d.x, y, z, size, age * 5); }); falling.instanceMatrix.needsUpdate = true;
-  for (let i = 0; i < ROLL; i++) { const u = (t - START - 0.04 - 0.11 * hash(i, 51)) * SECONDS / (0.6 + 0.7 * hash(i, 52)), a = hash(i, 53) * 3.6 - 0.2, q = 0.2 + (0.5 + 0.55 * hash(i, 54)) * (1 - (1 - clamp(u)) ** 2), hx = 0.86 * q * Math.cos(a), hz = 0.6 * q * Math.sin(a), size = (0.004 + 0.014 * hash(i, 55) ** 3) * (u > 0 ? 1 : 0); put(rolling, i, BX0 + hx, Math.max(0, heap.height(hx, hz)) * k + size * 0.5, HZ0 + hz, size, q * 14); } rolling.instanceMatrix.needsUpdate = true;
-  shoot(cam); };
+const draw = (t) => { t = clamp(t, 0, 0.9999); const x = xAt(t); root.position.set(x, 0, 0); root.rotation.z = -0.006 * jolt(t, 0.2, SECONDS, 8); roll(x); pose({ drop: dropAt(t), tip: tipAt(t) }); watch(x, clamp((xAt(t + 0.004) - xAt(t - 0.004)) * 30, -1, 1), 0, clamp((tipAt(t + 0.004) - tipAt(t - 0.004)) * 25, -1, 1));
+  soil.group.visible = true; soil.draw(t, rad(TIP * (t < 0.64 ? tipAt(t) : 1))); soil.group.position.x = t < 0.225 ? x : 0; soil.group.rotation.z = t < 0.225 ? root.rotation.z : 0; scene.updateMatrixWorld(true); shoot(cam); };
 // Turns on the spot: one track runs forward and the other back
-const spin = (u) => { draw(0); root.position.x = 0; heap.group.visible = false; const a = -2 * Math.PI * u; root.rotation.set(0, a, 0); roll([-a * TZ, a * TZ]); watch(0, 0.5 * Math.sin(Math.PI * u) ** 0.5, Math.sin(Math.PI * u) ** 0.5, 0); scene.updateMatrixWorld(true); shoot(cam); };
+const spin = (u) => { draw(0); root.position.x = 0; soil.group.visible = false; const a = -2 * Math.PI * u; root.rotation.set(0, a, 0); roll([-a * TZ, a * TZ]); watch(0, 0.5 * Math.sin(Math.PI * u) ** 0.5, Math.sin(Math.PI * u) ** 0.5, 0); scene.updateMatrixWorld(true); shoot(cam); };
 Object.assign(sun.shadow.camera, { left: -4, right: 4, top: 4, bottom: -4 }); sun.shadow.camera.updateProjectionMatrix();
 real({ scene, frame: root, clean: true });
 return { ...rig, person, draw: (t) => { root.rotation.set(0, 0, 0); draw(t); }, spin };

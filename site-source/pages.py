@@ -296,7 +296,7 @@ class Site:
             icon = '<svg viewBox="0 0 20 20" aria-hidden="true"><path d="M2.5 5.5h3l1.5-2h6l1.5 2h3v10h-15zM10 13.2a3 3 0 1 0 0-6 3 3 0 0 0 0 6z"/></svg>'
             see = f'<button type="button" class="see-it" data-see="{key}" data-name="{e(m["name"])}">' + SEE.replace("in action", f'in action<span class="vh">: {e(m["name"])}</span>') + "</button>"
             photo = f'<button type="button" class="album" data-name="{e(m["name"])}" data-to="{m["slug"]}.html" data-photos="{seen}"><img src="img/{key}-3d.webp" alt="" width="1200" height="900"{LAZY}><span>{icon}<span class="many">{many} photo{"" if many == 1 else "s"}</span><span class="vh"> of the {e(m["name"])}</span></span></button>{see}<span class="vh" role="status"></span>'
-        return f'<li class="card"><div class="photo">{photo}</div><h3><a href="{m["slug"]}.html">{e(m["name"])}</a></h3>{self.cost(m)}{f"<dl>{facts}</dl>" if facts else ""}</li>'
+        return f'<li class="card"><div class="photo">{photo}</div><h3><a href="{m["slug"]}.html">{e(m["name"])}</a></h3>{self.cost(m)}{f"<dl>{facts}</dl>" if facts else ""}<span class="go" aria-hidden="true">See details<svg viewBox="0 0 24 24"><path d="M5 12h14M13 6l6 6-6 6"/></svg></span></li>'
 
     def cards(self, machines, album=False):
         return f'<ul class="cards">{"".join(self.card(m, album) for m in machines)}</ul>'

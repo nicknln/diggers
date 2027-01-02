@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
 import { join } from './join.js';
+import { pour } from './pour.js';
 
 
 
@@ -48,12 +49,14 @@ const cutPile = (t) => {
     return Math.max(0.03, y) + Math.max(0, Math.abs(z - 0.03) - 0.24) * 1.3 + 0.07 * (noise(x * 9, z * 9) - 0.4) + 0.03 * noise(x * 27, z * 27) + 0.62 * refill; });
 };
 // Loose soil in the air: most when the bucket tips, a little dribbling off as it lifts
-const FALL = 170, falling = crumbs(FALL, digger);
+const FALL = 30, falling = crumbs(FALL, digger);
 const drops = Array.from({ length: FALL }, (_, i) => { const tip = i >= 30; return { s: tip ? 0.625 + 0.085 * hash(i, 21) : 0.29 + 0.13 * hash(i, 21), z: (hash(i, 22) - 0.5) * 0.38, back: (hash(i, 23) - 0.5) * 0.22, vx: -0.35 * hash(i, 24), size: tip ? 0.008 + 0.036 * hash(i, 25) ** 3 : 0.006 + 0.01 * hash(i, 25), end: tip ? 0.3 : 0.05 }; });
 // Engine, dust and the crumbs that roll down the new heap
 const smoke = exhaust(digger, SECONDS), TX = HEAP * Math.cos(SWING), TZ = -HEAP * Math.sin(SWING);
 const billow = dust(digger, SECONDS, '#a98d6d', [...Array.from({ length: 26 }, (_, i) => [0.655 + 0.07 * hash(i, 81), TX + 0.5 * (hash(i, 82) - 0.5), 0.12 + 0.25 * hash(i, 83), TZ + 0.5 * (hash(i, 84) - 0.5), 0.5 + 0.35 * hash(i, 85), 0.34]), ...Array.from({ length: 10 }, (_, i) => [0.1 + 0.14 * hash(i, 86), PX - 0.3 + 0.5 * hash(i, 87), 0.3, 0.4 * (hash(i, 88) - 0.5), 0.34, 0.2])]);
-const ROLL = 90, rolling = crumbs(ROLL, digger); rolling.userData.shade = true;
+const size = (t) => 0.5 + 0.34 * ease(t, 0.645, 0.77);
+const inBucket = (t, x, y) => { const a = rad(curve(t, 3)), c = Math.cos(a), s = Math.sin(a); return [curve(t, 1) + x * c - y * s, curve(t, 2) + x * s + y * c]; };
+const falls = pour({ stage: { DIRT, hash }, parent: digger, seconds: 19.4, from: 0.635, to: 0.715, count: 900, wide: 0.34, thick: 0.16, open: -1, heap: tipped, rx: RX, rz: 0.76, grown: size, size: [0.012, 0.055], mouth: (t) => ({ x: 0, z: 0, turn: turn(t), lip: inBucket(t, -0.5, -0.27), back: inBucket(t, -0.1, -0.24) }) });
 for (const s of [-1, 1]) prints(digger, -1.95, -0.4, s * SIDE, 0.38, 0.137, 0.34);
 const start = [curve(0, 1), curve(0, 2), curve(0, 3), 0], up = [FX + 0.58 * (B + D), FY + 0.77 * (B + D), 20, 0], far = [FX + 0.95 * (B + D), 1.12, 62, 0];
 function draw(t, hold) {
@@ -64,10 +67,10 @@ function draw(t, hold) {
   upper.rotation.y = SWING * hs; const deg = 180 / Math.PI, near = (v) => v - 360 * Math.round((v - 90) / 360);
   const fill = Math.min(1, Math.max(0, curve(t, 4))); heap.visible = fill > 0.04; heap.scale.set(0.55 + 0.45 * fill, Math.max(0.05, fill), 0.7 + 0.3 * fill);
   cutPile(t);
-  const grown = 0.6 + 0.14 * (ease(t, 0.65, 0.78) + (t < 0.6 ? 1 - ease(t, 0, 0.5) : 0)); tipped.group.scale.set(grown, grown * 0.95, grown);
+  const grown = size(t); tipped.group.scale.set(grown, grown * 0.95, grown);
   // The body leans as it pulls, rocks when the swing stops, and trembles with the engine
   const pull = ease(t, 0.1, 0.2) - ease(t, 0.3, 0.4), sec = t * SECONDS; upper.rotation.z = -0.011 * pull - 0.007 * jolt(t, 0.4, SECONDS); upper.rotation.x = 0.009 * jolt(t, 0.585, SECONDS, 7) - 0.009 * jolt(t, 0.965, SECONDS, 7); upper.position.y = 0.0016 * Math.sin(sec * 62);
-  for (let i = 0; i < ROLL; i++) { const s = 0.665 + 0.07 * hash(i, 51), u = (t - s) * SECONDS / (0.7 + 0.7 * hash(i, 52)), a = hash(i, 53) * 6.283, k = Math.min(1, Math.max(0, u)), q = 0.1 + (0.45 + 0.62 * hash(i, 54)) * (1 - (1 - k) ** 2), x = q * RX * Math.cos(a), z = q * 0.76 * Math.sin(a), size = (0.007 + 0.02 * hash(i, 55) ** 3) * (u > 0 ? 1 - ease(t, 0.9, 1) : 0); put(rolling, i, TX + x * grown, Math.max(0, tipped.height(x, z)) * grown * 0.95 + size * 0.5, TZ + z * grown, size, q * 14); } rolling.instanceMatrix.needsUpdate = true;
+  falls.draw(t);
   set(a * deg, (d - a) * deg, Math.min(140, near(ha - d * deg))); scene.updateMatrixWorld(true); smoke(t, at(upper, -1.02, 1.3, -0.3), 0.3 + 0.55 * pull + 0.3 * (ease(t, 0.36, 0.44) - ease(t, 0.52, 0.6))); billow(t);
   drops.forEach((d, i) => { const age = (t - d.s) * SECONDS; let size = 0, x = 0, y = 0, z = 0;
     if (age > 0 && age < 0.8) { const [tx, ty] = teeth(d.s), h = turn(d.s), fx = tx + d.back + 0.1 + d.vx * age; y = ty + 0.06 - 4.2 * age * age; if (y > d.end) { size = d.size; x = fx * Math.cos(h) + d.z * Math.sin(h); z = d.z * Math.cos(h) - fx * Math.sin(h); } }

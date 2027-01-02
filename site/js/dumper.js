@@ -1,5 +1,6 @@
 // Titan tracked dumper, modelled from the yard photos. 1 unit = 1 metre.
 import * as THREE from 'three';
+import { pour } from './pour.js';
 import { createStage } from './machine-kit.js';
 import { turntable } from './turn.js';
 import { real } from './real.js';
@@ -124,17 +125,17 @@ function working() {
   const AWAY = -3.3, clamp = (u) => Math.min(1, Math.max(0, u)), go = (t) => AWAY * ((1 - clamp(t / 0.19)) ** 2 + clamp((t - 0.655) / 0.3) ** 2);
   const up = (t) => ease(t, 0.2, 0.36) - ease(t, 0.64, 0.79), over = (t) => ease(t, 0.375, 0.5) - ease(t, 0.575, 0.67), out = (t) => t > 0.97 ? 0 : ease(t, 0.415, 0.545);
   const lip = (t) => { const a = -0.96 * over(t); return [HINGE[0] + 0.34 * Math.cos(a) - 0.33 * Math.sin(a), HINGE[1] + RISE * up(t) + 0.34 * Math.sin(a) + 0.33 * Math.cos(a)]; };
-  const PX = 1.74, heap = heapOf({ parent: ground, x: PX, z: 0, seed: 9, count: 380, rx: 0.6, rz: 0.66, h: 0.44, grain: 0.7 }), grown = (t) => 0.8 + 0.13 * (ease(t, 0.45, 0.56) + (t < 0.44 ? 1 - ease(t, 0, 0.42) : 0));
-  const FALL = 520, falling = crumbs(FALL, ground), drops = Array.from({ length: FALL }, (_, i) => ({ s: 0.43 + 0.115 * (hash(i, 41) + hash(i, 46)) / 2, z: 0.6 * (hash(i, 42) - 0.5), vx: 1.25 + 0.75 * hash(i, 44), vy: -0.35 - 0.3 * hash(i, 47), size: 0.006 + 0.03 * hash(i, 45) ** 2.8 }));
-  const ROLL = 90, rolling = crumbs(ROLL, ground), smoke = exhaust(ground, SECONDS, '#74787c');
+  const PX = 1.74, heap = heapOf({ parent: ground, x: PX, z: 0, seed: 9, count: 380, rx: 0.6, rz: 0.66, h: 0.44, grain: 0.7 }), grown = (t) => 0.64 + 0.36 * (ease(t, 0.435, 0.57) + (!canvas.own && t < 0.44 ? 1 - ease(t, 0, 0.42) : 0));
+  const edge = (t, x, y) => { const a = -0.96 * over(t), c = Math.cos(a), s = Math.sin(a), u = x - HINGE[0], v = y - HINGE[1]; return [HINGE[0] + u * c - v * s, HINGE[1] + RISE * up(t) + u * s + v * c]; };
+  const falls = pour({ stage: { DIRT, hash }, parent: ground, seconds: canvas.own ? 20 : SECONDS, loops: !canvas.own, from: 0.428, to: 0.535, count: 1700, size: [0.011, 0.05], wide: 0.6, thick: 0.13, heap, rx: 0.6, rz: 0.66, grown, mouth: (t) => ({ x: go(t), z: 0, turn: 0, lip: edge(t, ...F), back: edge(t, ...B1) }) });
+  const smoke = exhaust(ground, SECONDS, '#74787c');
   const billow = dust(ground, SECONDS, '#a98d6d', Array.from({ length: 30 }, (_, i) => [0.455 + 0.085 * hash(i, 81), PX + 0.4 * (hash(i, 82) - 0.5), 0.12 + 0.2 * hash(i, 83), 0.6 * (hash(i, 84) - 0.5), 0.34 + 0.25 * hash(i, 85), 0.34]));
   for (const s of [-1, 1]) prints(ground, -3.2, 0.5, s * TZ * 0.6, 0.18, 0.068, 0.15); floor(0, 0.3);
   const draw = (t) => { t = ((t % 1) + 1) % 1; const x = go(t), sec = t * SECONDS, k = over(t), laden = 1 - out(t);
     root.position.set(x, 0.0008 * Math.sin(sec * 70), 0); root.rotation.z = -0.008 * k * laden + 0.012 * jolt(t, 0.185, SECONDS, 8) + 0.008 * jolt(t, 0.5, SECONDS, 9);
     lugs.forEach(([b, d]) => { const [a, y, q] = onTrack((((d + x / 0.6) % per) + per) % per, R + 0.016); b.position.x = a; b.position.y = y; b.rotation.z = q; }); hubs.forEach((h) => { h.rotation.z = -x / 0.6 / R; });
     scene.updateMatrixWorld(true); moving.pose({ lift: up(t), tip: k }); setSoil(out(t)); heap.group.scale.setScalar(grown(t));
-    drops.forEach((d, i) => { const age = (t - d.s) * SECONDS; let size = 0, px = 0, y = 0; if (age > 0 && age < 1) { const [lx, ly] = lip(d.s); px = lx - 0.04 + d.vx * age * Math.exp(-0.5 * age); y = ly + 0.02 + d.vy * age - 4.6 * age * age; if (y > Math.max(0, heap.height(px - PX, d.z)) * grown(t)) size = d.size; } put(falling, i, px, y, d.z, size, age * 5); }); falling.instanceMatrix.needsUpdate = true;
-    for (let i = 0; i < ROLL; i++) { const u = (t - 0.47 - 0.08 * hash(i, 51)) * SECONDS / (0.6 + 0.7 * hash(i, 52)), a = hash(i, 53) * 6.283, q = 0.1 + (0.55 + 0.68 * hash(i, 54)) * (1 - (1 - clamp(u)) ** 2), hx = 0.6 * q * Math.cos(a), hz = 0.66 * q * Math.sin(a), size = (0.004 + 0.014 * hash(i, 55) ** 3) * (u > 0 ? 1 - ease(t, 0.9, 1) : 0); put(rolling, i, PX + hx * grown(t), Math.max(0, heap.height(hx, hz)) * grown(t) + size * 0.5, hz * grown(t), size, q * 14); } rolling.instanceMatrix.needsUpdate = true;
+    falls.draw(t);
     const pace = Math.abs(go(t + 0.004) - go(t - 0.004)) * 60; smoke(t, at(root, -0.62, 0.62, 0.22), 0.16 + 0.2 * Math.min(1, pace) + 0.25 * (ease(t, 0.2, 0.24) - ease(t, 0.33, 0.36)), [-0.14, 0.3, 0]); billow(t);
     shoot(cam); };
   real({ scene, frame: root, clean: true });

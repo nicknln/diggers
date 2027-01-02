@@ -1,5 +1,6 @@
 // Huawai Dozer R420, modelled from the yard photo. The tracks, arms and controls are laid out like the R480; the yellow body is its own.
 import * as THREE from 'three';
+import { pour } from './pour.js';
 import { turntable } from './turn.js';
 import { real } from './real.js';
 import { outdoors } from './sky.js';
@@ -154,7 +155,7 @@ for (const s of [-1, 1]) { ext(poly([[-0.58, 0.58], [-0.42, 0.58], [-0.43, 0.68]
 if (worked) {
 // ---- Soil
 const PX = 2.12, TURN = rad(-44), HEAPX = 1.76, pile = heapOf({ parent: ground, x: PX, z: 0, seed: 3, count: 420, rx: 0.62, rz: 0.72, h: 0.46, grain: 0.62 });
-const tipped = heapOf({ parent: ground, x: HEAPX * Math.cos(TURN), z: -HEAPX * Math.sin(TURN), seed: 14, count: 260, rx: 0.46, rz: 0.46, h: 0.32, grain: 0.62 });
+const tipped = heapOf({ parent: ground, x: HEAPX * Math.cos(TURN), z: -HEAPX * Math.sin(TURN), seed: 14, count: 200, rx: 0.5, rz: 0.62, h: 0.46, grain: 0.62 }); tipped.group.rotation.y = TURN;
 
 // ---- The cycle, as eased moves over 0..1
 const REACH = 0.62;
@@ -164,7 +165,7 @@ const heading = (t) => TURN * (ease(t, 0.36, 0.53) - ease(t, 0.8, 0.96));
 const raise = (t) => rad(8 * ease(t, 0.18, 0.29) + 50 * ease(t, 0.36, 0.58) - 58 * ease(t, 0.8, 0.98));
 const pitch = (t) => rad(38 * ease(t, 0.15, 0.28) - 8 * ease(t, 0.4, 0.56) - 78 * ease(t, 0.62, 0.7) + 48 * ease(t, 0.75, 0.93));
 // Bucket lip in the ground's coordinates
-const lip = (t) => { const r = raise(t), p = pitch(t), c = Math.cos(r), s = Math.sin(r), x = AX + TIP[0] * c - TIP[1] * s + LIP * Math.cos(p) - floorY * Math.sin(p), y = AY + TIP[0] * s + TIP[1] * c + LIP * Math.sin(p) + floorY * Math.cos(p); return [x, y]; };
+const along = (t, u) => { const r = raise(t), p = pitch(t), c = Math.cos(r), s = Math.sin(r), x = AX + TIP[0] * c - TIP[1] * s + u * Math.cos(p) - floorY * Math.sin(p), y = AY + TIP[0] * s + TIP[1] * c + u * Math.sin(p) + floorY * Math.cos(p); return [x, y]; }; const lip = (t) => along(t, LIP);
 const REST = lip(0)[0];
 let cutState = '';
 const cutPile = (t) => {
@@ -173,15 +174,16 @@ const cutPile = (t) => {
   if (reached < -0.75 || back === 1) return pile.shape(() => 9);
   pile.shape((x, z) => Math.max(0.0, (x - reached + 0.05 * (noise(z * 8, 3) - 0.5)) * 1.25) + Math.max(0, Math.abs(z) - 0.53) * 1.3 + 0.025 * noise(x * 14, z * 14) + 0.012 * noise(x * 40, z * 40) + 0.55 * back);
 };
-const grown0 = (t) => 0.72 + 0.2 * (ease(t, 0.665, 0.77) + (t < 0.6 ? 1 - ease(t, 0, 0.5) : 0));
-const FALL = 380, falling = crumbs(FALL, ground);
+const LOOPS = !canvas.own; // the home page plays this round and round, "See it in action" plays it once
+const grown0 = (t) => 0.66 + 0.3 * (ease(t, 0.645, 0.77) + (LOOPS && t < 0.6 ? 1 - ease(t, 0, 0.5) : 0));
+const FALL = 30, falling = crumbs(FALL, ground);
 const drops = Array.from({ length: FALL }, (_, i) => { const tip = i >= 30; return { s: tip ? 0.646 + 0.06 * hash(i, 41) : 0.27 + 0.12 * hash(i, 41), z: (hash(i, 42) - 0.5) * 1.0, back: -0.16 * hash(i, 43), vx: 0.3 * hash(i, 44), size: tip ? 0.005 + 0.028 * hash(i, 45) ** 2.6 : 0.004 + 0.006 * hash(i, 45), end: tip ? 0.12 : 0.01 }; });
 
 const cam = new THREE.PerspectiveCamera(10.7, 4 / 3, 0.1, 100); cam.position.set(0.86, 4.05, 15.5); cam.lookAt(0.86, 0.77, 0);
 // Engine, dust and crumbs rolling off the new heap
 const smoke = exhaust(ground, SECONDS), HX2 = HEAPX * Math.cos(TURN), HZ2 = -HEAPX * Math.sin(TURN);
 const billow = dust(ground, SECONDS, '#a98d6d', [...Array.from({ length: 28 }, (_, i) => [0.665 + 0.05 * hash(i, 81), HX2 + 0.4 * (hash(i, 82) - 0.5), 0.08 + 0.2 * hash(i, 83), HZ2 + 0.6 * (hash(i, 84) - 0.5), 0.34 + 0.25 * hash(i, 85), 0.36]), ...Array.from({ length: 12 }, (_, i) => [0.11 + 0.1 * hash(i, 86), PX - 0.5 + 0.3 * hash(i, 87), 0.06, 1.0 * (hash(i, 88) - 0.5), 0.26, 0.24])]);
-const ROLL = 90, rolling = crumbs(ROLL, ground);
+const falls = pour({ stage: { DIRT, hash }, parent: ground, seconds: LOOPS ? SECONDS : 20.7, loops: LOOPS, from: 0.638, to: 0.722, count: 2000, size: [0.011, 0.052], wide: 2 * ZE - 0.02, thick: 0.13, heap: tipped, yaw: TURN, rx: 0.5, rz: 0.62, grown: grown0, mouth: (t) => { const n = nudge(t), [x, y] = along(t, LIP), [x0, y0] = along(t, 0.14); return { x: drive(t), z: 0, turn: heading(t), lip: [x + n, y], back: [x0 + n, y0] }; } });
 for (const s of [-1, 1]) prints(ground, -1.12, 1.35, s * TZ, 0.2, 0.072, 0.2);
 function draw(t) {
   t = ((t % 1) + 1) % 1;
@@ -189,11 +191,11 @@ function draw(t) {
   const n = nudge(t); root.position.set(go + n * Math.cos(h), 0, -n * Math.sin(h)); root.rotation.y = h; arms.rotation.z = r; bucket.rotation.z = pitch(t) - r;
   // It noses down as it digs in, squats with the load, and rocks when it stops
   const laden = ease(t, 0.2, 0.3) - ease(t, 0.64, 0.71), sec = t * SECONDS; root.rotation.z = -0.012 * laden + 0.012 * (ease(t, 0.1, 0.17) - ease(t, 0.2, 0.28)) + 0.012 * jolt(t, 0.4, SECONDS, 8) - 0.014 * jolt(t, 0.6, SECONDS, 8) + 0.01 * jolt(t, 0.7, SECONDS, 9); root.position.y = 0.0009 * Math.sin(sec * 66);
-  for (let i = 0; i < ROLL; i++) { const s0 = 0.67 + 0.05 * hash(i, 51), u = (t - s0) * SECONDS / (0.6 + 0.7 * hash(i, 52)), a = hash(i, 53) * 6.283, k = Math.min(1, Math.max(0, u)), q = 0.1 + (0.5 + 0.68 * hash(i, 54)) * (1 - (1 - k) ** 2), x = 0.46 * q * Math.cos(a), z = 0.46 * q * Math.sin(a), size = (0.004 + 0.014 * hash(i, 55) ** 3) * (u > 0 ? 1 - ease(t, 0.9, 1) : 0); put(rolling, i, HX2 + x * grown0(t), Math.max(0, tipped.height(x, z)) * grown0(t) + size * 0.5, HZ2 + z * grown0(t), size, q * 14); } rolling.instanceMatrix.needsUpdate = true;
+  falls.draw(t);
   sides.forEach(({ lugs, sprocket, s }) => { const d = go + n + s * TZ * h; sprocket.rotation.z = -d / 0.13; lugs.forEach(([o, at0]) => { const [x, y, q] = onBelt(at0 - d); o.position.x = x + 0.012 * Math.sin(q); o.position.y = y - 0.012 * Math.cos(q); o.rotation.z = q; }); });
-  setLoad(ease(t, 0.06, 0.25), Math.min(rad(34), Math.max(rad(-8), pitch(t))), ease(t, 0.632, 0.712));
+  setLoad(ease(t, 0.06, 0.25), Math.min(rad(34), Math.max(rad(-8), pitch(t))), ease(t, 0.626, 0.732));
   cutPile(t);
-  const grown = 0.72 + 0.2 * (ease(t, 0.665, 0.77) + (t < 0.6 ? 1 - ease(t, 0, 0.5) : 0)); tipped.group.scale.set(grown, grown, grown);
+  const grown = grown0(t); tipped.group.scale.set(grown, grown, grown);
   drops.forEach((d, i) => { const age = (t - d.s) * SECONDS; let size = 0, x = 0, y = 0, z = 0;
     if (age > 0 && age < 0.9) { const [lx, ly] = lip(d.s), a = heading(d.s), f = lx + nudge(d.s) + d.back + d.vx * age; y = ly + 0.03 - 4.4 * age * age; if (y > d.end) { size = d.size; x = drive(d.s) + f * Math.cos(a) + d.z * Math.sin(a); z = d.z * Math.cos(a) - f * Math.sin(a); } }
     put(falling, i, x, y, z, size, age * 5); }); falling.instanceMatrix.needsUpdate = true;

@@ -988,14 +988,14 @@
    "description": "Our narrowest excavator, for back gardens, patios, drains and pipe repairs where a gate is the only way in. It’s 747 mm wide, runs on rubber tracks and digs down to 1.26 m.\n\nThe boom swings 70° to each side, so it can dig right beside a wall without you having to keep moving the machine. LED work lights help when it gets dark.\n\nThe engine is a water-cooled Kubota that uses about 0.8 to 1.2 litres of diesel an hour.",
    "photos": [
     {
-     "src": "img/d-r06-1.webp",
-     "text": "Blue Rippa R06 Eco with its arm out",
+     "src": "img/d-r06-10-trim.webp",
+     "text": "R06 Eco with its bucket curled in",
+     "whole": true,
      "thumb": "img/r06-side.webp"
     },
     {
-     "src": "img/d-r06-10-trim.webp",
-     "text": "R06 Eco with its bucket curled in",
-     "whole": true
+     "src": "img/d-r06-1.webp",
+     "text": "Blue Rippa R06 Eco with its arm out"
     },
     {
      "src": "img/d-r06-11.webp",
@@ -3408,14 +3408,14 @@
    "description": "A 2.5 ton lift truck with an overhead guard, front lights and a load guard behind the forks. It runs on a four-cylinder Xinchai diesel engine. Ask us for the lift height and weight.",
    "photos": [
     {
-     "src": "img/forklift-side.webp",
-     "text": "Red Titan forklift from the side, with its forks lowered",
+     "src": "img/forklift-front.webp",
+     "text": "Red Titan forklift from the front, with its forks lowered",
+     "whole": true,
      "thumb": "img/forklift.webp"
     },
     {
-     "src": "img/forklift-front.webp",
-     "text": "Forklift mast and forks",
-     "whole": true
+     "src": "img/forklift-side.webp",
+     "text": "Red Titan forklift from the side, with its forks lowered"
     },
     {
      "src": "img/forklift-engine.webp",
